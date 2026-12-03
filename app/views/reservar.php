@@ -25,6 +25,9 @@ $serviceOptions = [
     'Silencio & Tierra — Valle de Bravo' => 'Retiro Silencio & Tierra — Valle de Bravo (Desde $19,400 MXN)',
     'Agua & Raíz — Sierra Norte, Oaxaca' => 'Retiro Agua & Raíz — Oaxaca (Desde $20,900 MXN)',
     'Solsticio de Calma — Tepoztlán' => 'Retiro Solsticio de Calma — Tepoztlán (Desde $18,600 MXN)',
+    'Ocaso & Mar — Pie de la Cuesta, Acapulco' => 'Retiro Ocaso & Mar — Pie de la Cuesta, Acapulco (Desde $18,900 MXN)',
+    'Bosque & Niebla — Ruta de la Montaña, Hidalgo' => 'Retiro Bosque & Niebla — Ruta de la Montaña, Hidalgo (Desde $18,200 MXN)',
+    'Río & Selva — Tlapacoyan, Veracruz' => 'Retiro Río & Selva — Tlapacoyan, Veracruz (Desde $19,500 MXN)',
     'Solo Pedido de Tienda Botánica' => 'Finalizar únicamente pedido del carrito de tienda',
 ];
 if ($modo === 'pedido' && $preselected === '') {

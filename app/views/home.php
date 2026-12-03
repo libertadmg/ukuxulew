@@ -6,7 +6,7 @@ ux_header(
 );
 global $UX_PRODUCTS, $UX_RETREATS;
 $featuredProducts = ['infusion-digestiva-agni', 'elixir-adaptogeno-ashwagandha', 'aceite-corporal-abhyanga'];
-$nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'];
+$nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RETREATS);
 ?>
 
 <!-- 1. Hero Editorial -->
