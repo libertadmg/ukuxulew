@@ -70,6 +70,7 @@ return [
         '/retiros/*'                 => true,
         '/tienda'                    => true,
         '/tienda/*'                  => true,
+        '/filosofia'                 => true,
         '/quienes-somos'             => true,
         '/contacto'                  => true,
         '/reservar'                  => true,

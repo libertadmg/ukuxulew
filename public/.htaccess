@@ -1,0 +1,14 @@
+# Respaldo de enrutamiento limpio (LiteSpeed / Apache) si el DocumentRoot apunta a public/
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # No reescribir archivos estáticos reales ni el propio index.php
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # Enviar cualquier ruta limpia (incluyendo POST /api/intencion) a index.php
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>

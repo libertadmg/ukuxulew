@@ -53,6 +53,12 @@ function ux_stars(int $count = 5): string {
     return $out . '</div>';
 }
 
+function ux_asset_url(string $relativePath): string {
+    $full = dirname(__DIR__) . '/public' . $relativePath;
+    $v = is_file($full) ? (string) filemtime($full) : '1';
+    return $relativePath . '?v=' . $v;
+}
+
 function ux_header(string $title, string $description, string $activeSection = ''): void {
     $isNutricion = str_starts_with($activeSection, 'nutricion');
     $isServicios = str_starts_with($activeSection, 'servicios');
@@ -71,10 +77,10 @@ function ux_header(string $title, string $description, string $activeSection = '
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css">
-  <link id="ux-theme-stylesheet" rel="stylesheet" href="/assets/css/themes/<?= htmlspecialchars($requestedTheme) ?>.css">
+  <link rel="stylesheet" href="<?= htmlspecialchars(ux_asset_url('/assets/css/styles.css')) ?>">
+  <link id="ux-theme-stylesheet" rel="stylesheet" href="<?= htmlspecialchars(ux_asset_url('/assets/css/themes/' . $requestedTheme . '.css')) ?>">
   <?php if (function_exists('ux_mw_is_enabled_globally') && (ux_mw_is_enabled_globally() || $activeSection === 'confirmacion')): ?>
-  <link rel="stylesheet" href="/assets/css/intent-middleware.css">
+  <link rel="stylesheet" href="<?= htmlspecialchars(ux_asset_url('/assets/css/intent-middleware.css')) ?>">
   <?php endif; ?>
   <script>
     (function () {
@@ -151,6 +157,7 @@ function ux_header(string $title, string $description, string $activeSection = '
 
         <a href="/retiros" class="nav-link <?= $activeSection === 'retiros' ? 'active' : '' ?>">Retiros</a>
         <a href="/tienda" class="nav-link <?= $activeSection === 'tienda' ? 'active' : '' ?>">Tienda</a>
+        <a href="/filosofia" class="nav-link <?= $activeSection === 'filosofia' ? 'active' : '' ?>">Filosofía</a>
         <a href="/quienes-somos" class="nav-link <?= $activeSection === 'quienes-somos' ? 'active' : '' ?>">Quiénes Somos</a>
         <a href="/contacto" class="nav-link <?= $activeSection === 'contacto' ? 'active' : '' ?>">Contacto</a>
       </nav>
@@ -305,6 +312,7 @@ function ux_footer(string $activeSection = ''): void {
             <li><a href="/retiros">Catálogo de Retiros</a></li>
             <li><a href="/retiros/silencio-y-tierra-valle-de-bravo">Silencio &amp; Tierra · Valle de Bravo</a></li>
             <li><a href="/tienda">Tienda Botánica</a></li>
+            <li><a href="/filosofia">Filosofía y Saberes</a></li>
             <li><a href="/quienes-somos">Quiénes Somos</a></li>
             <li><a href="/reservar">Agendar Consulta</a></li>
           </ul>
@@ -359,6 +367,7 @@ function ux_footer(string $activeSection = ''): void {
       <a href="/servicios/habitos-rutinas" class="sub-link <?= $activeSection === 'servicios-habitos' ? 'active' : '' ?>">Hábitos y Rutinas</a>
       <a href="/retiros" class="<?= $activeSection === 'retiros' ? 'active' : '' ?>">Retiros</a>
       <a href="/tienda" class="<?= $activeSection === 'tienda' ? 'active' : '' ?>">Tienda</a>
+      <a href="/filosofia" class="<?= $activeSection === 'filosofia' ? 'active' : '' ?>">Filosofía</a>
       <a href="/quienes-somos" class="<?= $activeSection === 'quienes-somos' ? 'active' : '' ?>">Quiénes Somos</a>
       <a href="/contacto" class="<?= $activeSection === 'contacto' ? 'active' : '' ?>">Contacto</a>
     </nav>
@@ -401,9 +410,9 @@ function ux_footer(string $activeSection = ''): void {
 
   <?php if (function_exists('ux_mw_client_config') && ux_mw_route_enabled()): ?>
   <script>window.UX_INTENT_MIDDLEWARE = <?= json_encode(ux_mw_client_config(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;</script>
-  <script src="/assets/js/intent-middleware.js"></script>
+  <script src="<?= htmlspecialchars(ux_asset_url('/assets/js/intent-middleware.js')) ?>"></script>
   <?php endif; ?>
-  <script src="/assets/js/app.js"></script>
+  <script src="<?= htmlspecialchars(ux_asset_url('/assets/js/app.js')) ?>"></script>
 </body>
 </html>
 <?php

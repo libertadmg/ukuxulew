@@ -33,6 +33,7 @@ $staticRoutes = [
     '/servicios/habitos-rutinas' => 'servicio-habitos.php',
     '/retiros' => 'retiros.php',
     '/tienda' => 'tienda.php',
+    '/filosofia' => 'filosofia.php',
     '/quienes-somos' => 'quienes-somos.php',
     '/contacto' => 'contacto.php',
     '/reservar' => 'reservar.php',

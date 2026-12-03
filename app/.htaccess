@@ -1,0 +1,14 @@
+# Defensa en profundidad (LiteSpeed / Apache):
+# Deniega cualquier acceso HTTP directo a /app/ (storage, leads, secrets.local.php)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^ - [F,L]
+</IfModule>
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

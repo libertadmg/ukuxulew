@@ -536,11 +536,13 @@ function ux_mw_dispatch_notifications(string $kind, array $record): void {
         return;
     }
 
-    // Evita que PHP-FPM aborte el envío si el navegador cambia de página inmediatamente
+    // Evita que PHP-FPM / LSPHP aborte el envío si el navegador cambia de página inmediatamente
     @ignore_user_abort(true);
 
-    // Libera inmediatamente al visitante bajo PHP-FPM (0 ms de espera percibida)
-    if (function_exists('fastcgi_finish_request')) {
+    // Libera inmediatamente al visitante bajo LiteSpeed (LSPHP) o PHP-FPM (0 ms de espera percibida)
+    if (function_exists('litespeed_finish_request')) {
+        @litespeed_finish_request();
+    } elseif (function_exists('fastcgi_finish_request')) {
         @fastcgi_finish_request();
     }
 
