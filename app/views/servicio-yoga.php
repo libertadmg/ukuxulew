@@ -97,7 +97,7 @@ ux_header(
       <article class="card plan-card">
         <span class="plan-duration">Flexible</span>
         <h3>Clase Suelta</h3>
-        <p class="text-secondary" style="font-size:0.9rem;">Ideal para probar nuestra sala o sumarte semanas puntuales.</p>
+        <p class="plan-intro">Ideal para probar nuestra sala o sumarte semanas puntuales.</p>
         <div class="plan-price"><?= ux_mxn(380) ?> <span>/ clase</span></div>
         <ul class="plan-features">
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Tapete, bolsters de lino e infusión tibia incluidos</span></li>
@@ -109,7 +109,7 @@ ux_header(
         <span class="plan-tag">Más elegido</span>
         <span class="plan-duration">Sin plazo forzoso</span>
         <h3>Membresía Ukux Ilimitada</h3>
-        <p class="text-secondary" style="font-size:0.9rem;">Acceso completo a clases presenciales en Roma Norte, en directo y grabadas.</p>
+        <p class="plan-intro">Acceso completo a clases presenciales en Roma Norte, en directo y grabadas.</p>
         <div class="plan-price"><?= ux_mxn(1850) ?> <span>/ mes</span></div>
         <ul class="plan-features">
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Clases ilimitadas en sala y en vivo online</span></li>
@@ -122,7 +122,7 @@ ux_header(
       <article class="card plan-card">
         <span class="plan-duration">Vigencia 3 meses</span>
         <h3>Bono 8 Clases</h3>
-        <p class="text-secondary" style="font-size:0.9rem;">Combina práctica presencial y en línea a tu propio ritmo.</p>
+        <p class="plan-intro">Combina práctica presencial y en línea a tu propio ritmo.</p>
         <div class="plan-price"><?= ux_mxn(2600) ?> <span>/ bono</span></div>
         <ul class="plan-features">
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Válido para Hatha, Yin y Pranayama</span></li>

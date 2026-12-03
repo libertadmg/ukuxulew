@@ -1,8 +1,15 @@
 /* ==========================================================================
-   Ukux Ulew — Interacciones compartidas (Carrito MXN, Menú, Filtros, FAQ, Checkout)
+   Ukux Ulew — Interacciones compartidas (Temas CSS, Carrito MXN, Menú, Filtros, FAQ)
    ========================================================================== */
 
 (function () {
+  const THEME_KEY = 'ukux_ulew_theme';
+  const THEMES = {
+    organico: 'Claro · Orgánico',
+    nocturno: 'Oscuro · Santuario Nocturno',
+    editorial: 'Editorial · Tierra & Cal'
+  };
+
   const CART_KEY = 'ukux_ulew_cart_mxn_v1';
   const FREE_SHIPPING_MIN = 1500;
   const SHIPPING_FEE = 145;
@@ -25,6 +32,54 @@
       url: '/tienda/elixir-adaptogeno-ashwagandha'
     }
   ];
+
+  function showToast(message) {
+    let toast = document.getElementById('ux-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'ux-toast';
+      toast.className = 'toast';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  /* ========================================================================
+     Selector Multi-Tema (intercambio puro de hoja CSS)
+     ======================================================================== */
+
+  function syncThemeButtons(theme) {
+    document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+      const isActive = btn.dataset.setTheme === theme;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+  }
+
+  function applyTheme(theme, notify) {
+    if (!THEMES[theme]) theme = 'organico';
+    const link = document.getElementById('ux-theme-stylesheet');
+    if (link) {
+      link.setAttribute('href', `/assets/css/themes/${theme}.css`);
+    }
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (_) {}
+    syncThemeButtons(theme);
+    if (notify) {
+      showToast(`Diseño aplicado: ${THEMES[theme]}`);
+    }
+  }
+
+  syncThemeButtons(document.documentElement.getAttribute('data-theme') || 'organico');
+
+  /* ========================================================================
+     Carrito MXN
+     ======================================================================== */
 
   function formatMXN(amount) {
     return '$' + Number(amount).toLocaleString('es-MX') + ' MXN';
@@ -49,20 +104,6 @@
 
   let cart = loadCart();
 
-  function showToast(message) {
-    let toast = document.getElementById('ux-toast');
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.id = 'ux-toast';
-      toast.className = 'toast';
-      document.body.appendChild(toast);
-    }
-    toast.textContent = message;
-    toast.classList.add('show');
-    clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(() => toast.classList.remove('show'), 3000);
-  }
-
   function renderCart() {
     const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
     const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
@@ -76,7 +117,7 @@
 
     const itemsHTML =
       cart.length === 0
-        ? '<p class="text-secondary" style="padding: 24px 0; text-align:center;">Tu carrito botánico está vacío. Explora nuestras fórmulas en <a href="/tienda" style="color:var(--primary);text-decoration:underline;">la tienda</a>.</p>'
+        ? '<p class="cart-empty-msg">Tu carrito botánico está vacío. Explora nuestras fórmulas en <a href="/tienda" class="text-link-primary">la tienda</a>.</p>'
         : cart
             .map(
               (item) => `
@@ -84,14 +125,14 @@
             <img src="${item.image}" alt="${item.name}">
             <div>
               <h5><a href="${item.url || '/tienda'}">${item.name}</a></h5>
-              <span class="text-secondary" style="font-size:0.84rem;">${formatMXN(item.price)}</span>
+              <span class="cart-item-price">${formatMXN(item.price)}</span>
               <div class="cart-qty">
                 <button class="qty-btn" type="button" data-qty-delta="-1" data-id="${item.id}" aria-label="Disminuir">−</button>
-                <span style="font-size:0.86rem; min-width:18px; text-align:center;">${item.qty}</span>
+                <span class="cart-qty-value">${item.qty}</span>
                 <button class="qty-btn" type="button" data-qty-delta="1" data-id="${item.id}" aria-label="Aumentar">+</button>
               </div>
             </div>
-            <button type="button" class="icon-close-btn" style="width:30px;height:30px;" data-remove-id="${item.id}" aria-label="Eliminar">×</button>
+            <button type="button" class="icon-close-btn cart-remove-btn" data-remove-id="${item.id}" aria-label="Eliminar">×</button>
           </div>`
             )
             .join('');
@@ -141,6 +182,12 @@
   }
 
   document.addEventListener('click', (e) => {
+    const themeBtn = e.target.closest('[data-set-theme]');
+    if (themeBtn) {
+      applyTheme(themeBtn.dataset.setTheme, true);
+      return;
+    }
+
     const addBtn = e.target.closest('[data-add-cart]');
     if (addBtn) {
       const qtyInput = document.getElementById('product-qty');
@@ -222,7 +269,7 @@
       const tipo = reserveForm.querySelector('select[name="tipo"]').value;
       const feedback = document.getElementById('reserve-feedback');
       if (feedback) {
-        feedback.style.display = 'block';
+        feedback.classList.add('visible');
         feedback.innerHTML = `<strong>¡Solicitud recibida, ${nombre}!</strong> Hemos registrado tu reserva para <em>${tipo}</em>. En menos de 24 horas hábiles recibirás tu confirmación y enlace de pago seguro en MXN.`;
       }
       showToast('Reserva registrada con éxito en Ukux Ulew.');

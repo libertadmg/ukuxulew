@@ -373,10 +373,31 @@ h4 {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
+  color: var(--primary);
 }
 
+.brand-logo svg,
 .brand-logo img {
-  height: 30px;
+  height: 28px;
+  width: auto;
+  display: block;
+}
+
+.brand-logo-sm svg,
+.brand-logo-sm img {
+  height: 22px;
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  color: var(--bg-main);
+  margin-bottom: 16px;
+}
+
+.footer-logo svg,
+.footer-logo img {
+  height: 28px;
   width: auto;
   display: block;
 }
@@ -1690,8 +1711,294 @@ h4 {
 }
 
 /* ==========================================================================
+   Selector de Temas (Panel Superior y Drawer Móvil)
+   ========================================================================== */
+
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border-color);
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+  white-space: nowrap;
+}
+
+.theme-btn:hover {
+  color: var(--text-main);
+}
+
+.theme-btn.active {
+  background-color: var(--primary);
+  color: var(--bg-card);
+}
+
+.theme-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mobile-theme-block {
+  padding: 14px 0 18px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 10px;
+}
+
+.mobile-theme-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.mobile-theme-block .theme-switcher {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.mobile-theme-block .theme-btn {
+  flex: 1;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Clases Semánticas y Utilitarias (0 estilos inline en HTML)
+   ========================================================================== */
+
+.icon-chevron {
+  width: 14px;
+  height: 14px;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-group-center {
+  justify-content: center;
+}
+
+.link-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.section-pb-sm {
+  padding-bottom: 56px;
+}
+
+.section-pt-xs {
+  padding-top: 8px;
+}
+
+.section-header-center {
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.section-header-tight {
+  margin-bottom: 36px;
+}
+
+.eyebrow-center {
+  justify-content: center;
+}
+
+.lead-center {
+  margin: 0 auto 28px;
+}
+
+.not-found-box {
+  text-align: center;
+  max-width: 620px;
+}
+
+.grid-align-start {
+  align-items: start;
+}
+
+.grid-align-stretch {
+  align-items: stretch;
+}
+
+.retreat-card-flush {
+  margin-bottom: 0;
+}
+
+.form-heading {
+  font-size: 1.9rem;
+  margin-bottom: 8px;
+}
+
+.plan-intro {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.meta-note {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.text-accent-strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.text-link-primary {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.info-box {
+  padding: 24px;
+}
+
+.info-box-lg {
+  padding: 32px 28px;
+}
+
+.info-box-title {
+  margin-bottom: 10px;
+}
+
+.features-plain {
+  border-top: none;
+  padding-top: 8px;
+  margin-bottom: 0;
+  gap: 10px;
+}
+
+.feature-text-lg {
+  font-size: 0.98rem;
+  color: var(--text-main);
+}
+
+.product-title-detail {
+  font-size: clamp(2.1rem, 4vw, 3rem);
+}
+
+.product-price-detail {
+  margin: 10px 0 18px;
+}
+
+.product-purchase-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.qty-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.qty-input {
+  width: 76px;
+  padding: 11px 14px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+.reserve-feedback {
+  display: none;
+  padding: 18px 20px;
+  margin-top: 18px;
+  background-color: var(--bg-alt);
+  border-color: var(--primary);
+  font-size: 0.92rem;
+}
+
+.reserve-feedback.visible {
+  display: block;
+}
+
+.drawer-title {
+  font-size: 1.55rem;
+}
+
+.drawer-cta {
+  margin-top: 20px;
+}
+
+.cart-items-compact {
+  max-height: 320px;
+  margin-bottom: 16px;
+}
+
+.cart-summary-flush {
+  margin-top: 0;
+}
+
+.cart-empty-msg {
+  padding: 24px 0;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.cart-item-price {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.cart-qty-value {
+  font-size: 0.86rem;
+  min-width: 18px;
+  text-align: center;
+}
+
+.cart-remove-btn {
+  width: 30px;
+  height: 30px;
+}
+
+.mb-sm { margin-bottom: 18px; }
+.mb-md { margin-bottom: 24px; }
+.mb-lg { margin-bottom: 48px; }
+.mt-xs { margin-top: 8px; }
+.mt-sm { margin-top: 20px; }
+.mt-md { margin-top: 28px; }
+
+/* ==========================================================================
    Responsividad
    ========================================================================== */
+
+@media (max-width: 1220px) {
+  .theme-switcher-desktop .theme-btn span {
+    display: none;
+  }
+  .theme-switcher-desktop .theme-btn {
+    padding: 7px 9px;
+  }
+}
 
 @media (max-width: 1120px) {
   .container {
@@ -1699,7 +2006,8 @@ h4 {
   }
 
   .main-nav,
-  .header-cta-desktop {
+  .header-cta-desktop,
+  .theme-switcher-desktop {
     display: none;
   }
 
@@ -1800,5 +2108,67 @@ h4 {
   .cta-banner,
   .contact-form-card {
     padding: 32px 22px;
+  }
+}
+
+/* ==========================================================================
+   Botón Flotante de WhatsApp (Ubicación absoluta en esquina inferior derecha)
+   ========================================================================== */
+
+.whatsapp-float-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 170;
+}
+
+.whatsapp-float-btn {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px 12px 14px;
+  border-radius: var(--radius-pill);
+  background-color: #25D366;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 28px -6px rgba(20, 40, 28, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.whatsapp-float-btn:hover {
+  background-color: #1EBE5D;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -6px rgba(20, 40, 28, 0.4);
+}
+
+.whatsapp-float-btn:active {
+  transform: translateY(0);
+}
+
+.whatsapp-float-icon {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .whatsapp-float-btn {
+    right: 16px;
+    bottom: 16px;
+    padding: 12px;
+  }
+
+  .whatsapp-float-label {
+    display: none;
   }
 }

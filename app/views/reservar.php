@@ -38,7 +38,7 @@ if ($modo === 'pedido' && $preselected === '') {
       <a href="/">Inicio</a> <span>/</span> <span>Reservar &amp; Checkout</span>
     </nav>
 
-    <div class="section-header" style="margin-bottom: 40px;">
+    <div class="section-header section-header-tight">
       <span class="eyebrow">Agenda &amp; Checkout Unificado &bull; MXN</span>
       <h1 class="display-title">Agenda tu consulta o <em>finaliza tu pedido</em></h1>
       <p class="lead">Un solo espacio sereno para reservar consultas, programas, retiros y confirmar los productos de tu carrito botánico en pesos mexicanos (MXN).</p>
@@ -47,10 +47,24 @@ if ($modo === 'pedido' && $preselected === '') {
     <div class="contact-grid">
       <!-- Formulario Unificado -->
       <div class="card contact-form-card">
-        <h2 style="font-size: 1.85rem; margin-bottom: 8px;">Datos de tu reserva o pedido</h2>
-        <p class="text-secondary" style="font-size:0.9rem;">Recibirás confirmación inmediata por correo y WhatsApp con opciones de pago (tarjeta, transferencia SPEI o 3 MSI).</p>
+        <?php if (function_exists('ux_mw_scope_enabled') && ux_mw_scope_enabled('form_reservar', '/reservar')):
+          $mwItemLabel = $preselected !== '' ? ($serviceOptions[$preselected] ?? $preselected) : 'Consulta, Retiro o Pedido Ukux Ulew';
+          ux_mw_render_phone_capture_form([
+              'heading'      => 'Déjanos tu teléfono celular para agendar o pedir',
+              'intro'        => 'Por el momento estamos atendiendo todas las reservas y pedidos de forma directa y personalizada. Solo compártenos tu celular y uno de nuestros representantes se pondrá en contacto contigo.',
+              'button_label' => 'Solicitar contacto de un representante',
+              'intent_type'  => $modo === 'pedido' ? 'pedido_tienda' : 'reserva',
+              'scope'        => 'form_reservar',
+              'item_name'    => $mwItemLabel,
+              'source_path'  => $_SERVER['REQUEST_URI'] ?? '/reservar',
+              'action_label' => 'Formulario /reservar',
+              'show_context' => true,
+          ]);
+        else: ?>
+        <h2 class="form-heading">Datos de tu reserva o pedido</h2>
+        <p class="plan-intro">Recibirás confirmación inmediata por correo y WhatsApp con opciones de pago (tarjeta, transferencia SPEI o 3 MSI).</p>
 
-        <div id="reserve-feedback" class="card" style="display:none; padding:18px 20px; margin-top:18px; background:var(--bg-alt); border-color:var(--primary); font-size:0.92rem;"></div>
+        <div id="reserve-feedback" class="card reserve-feedback"></div>
 
         <form id="unified-reserve-form" class="form-grid">
           <div class="form-row-2">
@@ -100,20 +114,21 @@ if ($modo === 'pedido' && $preselected === '') {
 
           <button type="submit" class="btn btn-primary btn-full">Confirmar Solicitud en MXN</button>
         </form>
+        <?php endif; ?>
       </div>
 
       <!-- Resumen del Carrito en Vivo -->
       <div class="contact-info-stack">
-        <div class="card" style="padding: 32px 28px;">
+        <div class="card info-box-lg">
           <span class="eyebrow">Resumen de Tienda</span>
-          <h3 style="margin-bottom: 18px;">Tu Carrito Botánico</h3>
-          <div data-cart-list class="cart-items" style="max-height: 320px; margin-bottom: 16px;"></div>
-          <div class="cart-summary" style="margin-top:0;">
+          <h3 class="mb-sm">Tu Carrito Botánico</h3>
+          <div data-cart-list class="cart-items cart-items-compact"></div>
+          <div class="cart-summary cart-summary-flush">
             <div class="summary-row"><span class="text-secondary">Subtotal</span><strong data-cart-subtotal>$0 MXN</strong></div>
             <div class="summary-row"><span class="text-secondary">Envío (cortesía desde $1,500 MXN)</span><span data-cart-shipping>Cortesía</span></div>
             <div class="summary-row summary-total"><span>Total productos</span><span data-cart-total>$0 MXN</span></div>
           </div>
-          <a href="/tienda" class="link-arrow" style="margin-top:8px;">Seguir explorando la tienda <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          <a href="/tienda" class="link-arrow mt-xs">Seguir explorando la tienda <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
         </div>
 
         <div class="card contact-info-card">
@@ -123,7 +138,7 @@ if ($modo === 'pedido' && $preselected === '') {
           </div>
           <div class="contact-row">
             <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20.5l1.5-4.9A8.4 8.4 0 1 1 21 11.5z" /></svg>
-            <div><strong>¿Prefieres reservar por WhatsApp?</strong><span><a href="<?= UX_BRAND['whatsapp'] ?>" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:underline;">Escríbenos al <?= UX_BRAND['phone'] ?></a></span></div>
+            <div><strong>¿Prefieres reservar por WhatsApp?</strong><span><a href="<?= UX_BRAND['whatsapp'] ?>" target="_blank" rel="noopener" class="text-link-primary">Escríbenos al <?= UX_BRAND['phone'] ?></a></span></div>
           </div>
         </div>
       </div>

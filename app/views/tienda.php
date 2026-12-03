@@ -7,9 +7,9 @@ ux_header(
 global $UX_PRODUCTS;
 ?>
 
-<section class="section section-main" style="padding-bottom: 48px;">
+<section class="section section-main section-pb-sm">
   <div class="container">
-    <div class="section-header" style="margin-bottom: 36px;">
+    <div class="section-header section-header-tight">
       <span class="eyebrow">Boticario &amp; Bienestar</span>
       <h1 class="display-title">Boticario &amp; <em>Tienda Consciente</em></h1>
       <p class="lead">Formulaciones botánicas puras elaboradas en lotes pequeños con ingredientes orgánicos certificados. Precios en pesos mexicanos (MXN) y envío de cortesía desde $1,500 MXN.</p>
@@ -71,17 +71,17 @@ global $UX_PRODUCTS;
 <!-- Ritual Mensual -->
 <section class="section section-alt">
   <div class="container">
-    <article class="card retreat-card" style="margin-bottom:0;">
+    <article class="card retreat-card retreat-card-flush">
       <div class="retreat-media">
         <img src="/assets/images/tienda-ritual-mensual.jpg" alt="Ritual Mensual Ukux Ulew con tetera artesanal y guía estacional">
       </div>
       <div class="retreat-content">
         <span class="eyebrow">Suscripción Estacional</span>
         <h2 class="section-title">Ritual Mensual <em>Ukux Ulew</em></h2>
-        <p class="text-secondary" style="margin-bottom: 24px;">
+        <p class="text-secondary mb-md">
           Recibe cada mes en casa dos infusiones botánicas de estación, un elixir o aceite de edición limitada y nuestro cuadernillo impreso con recetas y prácticas de calma. Pausa cuando desees.
         </p>
-        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:16px;">
+        <div class="btn-group">
           <button
             type="button"
             class="btn btn-accent"
@@ -92,7 +92,7 @@ global $UX_PRODUCTS;
             data-image="/assets/images/tienda-ritual-mensual.jpg"
             data-url="/tienda"
           >Añadir Suscripción · <?= ux_mxn(980) ?>/mes</button>
-          <span class="text-secondary" style="font-size:0.86rem;">Envío sostenible incluido</span>
+          <span class="meta-note">Envío sostenible incluido</span>
         </div>
       </div>
     </article>

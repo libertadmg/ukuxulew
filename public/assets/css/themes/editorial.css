@@ -1,0 +1,175 @@
+/* ==========================================================================
+   Tema 3: Editorial Kinfolk / Tierra & Cal (Cambio Estructural Rotundo CSS)
+   Geometría afilada (0px-2px), tipografía de revista, cero sombras flotantes,
+   retículas marcadas de 1px y composición Hero invertida.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+  --bg-main: #FBF9F4;          /* Papel marfil */
+  --bg-alt: #EFE8DC;           /* Arcilla clara */
+  --bg-card: #FBF9F4;          /* Papel limpio */
+  --primary: #181A19;          /* Tinta obsidiana */
+  --primary-hover: #323634;
+  --accent: #B4583A;           /* Barro mexicano */
+  --accent-hover: #96452B;
+  --turmeric: #B4583A;
+  --text-main: #181A19;
+  --text-secondary: #535652;
+  --border-color: rgba(24, 26, 25, 0.24);
+
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-card: 2px;
+  --radius-input: 0px;
+  --radius-pill: 0px;
+  --shadow-soft: none;
+  --shadow-hover: 5px 5px 0px rgba(24, 26, 25, 0.88);
+}
+
+.site-header {
+  background-color: rgba(251, 249, 244, 0.97);
+  border-bottom: 1px solid #181A19;
+}
+
+.brand-logo {
+  color: #181A19;
+}
+
+/* Reacomodo estructural del Hero: imagen editorial primero a la izquierda */
+@media (min-width: 901px) {
+  .hero-grid {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 56px;
+  }
+
+  .hero-media {
+    order: -1;
+  }
+}
+
+.hero-img-frame,
+.hero-img-frame.arch {
+  border-radius: 0;
+  border: 1px solid #181A19;
+}
+
+.floating-note {
+  left: auto;
+  right: -20px;
+  bottom: -20px;
+  border-radius: 0;
+  border: 1px solid #181A19;
+  box-shadow: 4px 4px 0px #B4583A;
+}
+
+.display-title {
+  letter-spacing: -0.02em;
+}
+
+.display-title em,
+.section-title em {
+  color: var(--accent);
+}
+
+.section-header {
+  border-left: 2px solid var(--accent);
+  padding-left: 22px;
+}
+
+.section-header-center {
+  border-left: none;
+  padding-left: 0;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 20px;
+}
+
+/* Botones rectangulares arquitectónicos */
+.btn {
+  border-radius: 0;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  padding: 14px 26px;
+}
+
+.btn-sm {
+  padding: 10px 18px;
+  font-size: 0.72rem;
+}
+
+.nav-link-featured {
+  border-radius: 0;
+  background-color: transparent;
+  border: 1px solid #181A19;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+}
+
+.theme-switcher,
+.theme-btn,
+.filter-pill,
+.chip,
+.tag-soft,
+.badge,
+.plan-tag,
+.sort-control select,
+.newsletter-form input,
+.cart-btn,
+.menu-toggle,
+.icon-close-btn,
+.social-btn,
+.icon-circle,
+.qty-btn,
+.toast {
+  border-radius: 0;
+}
+
+.card {
+  border: 1px solid rgba(24, 26, 25, 0.26);
+}
+
+.card-interactive:hover {
+  transform: translate(-3px, -3px);
+  border-color: #181A19;
+  box-shadow: 5px 5px 0px #181A19;
+}
+
+.plan-card.featured {
+  border: 1.5px solid #181A19;
+  box-shadow: 6px 6px 0px var(--accent);
+}
+
+.cta-banner {
+  border-radius: 0;
+  border: 1px solid #181A19;
+  background-color: #EFE8DC;
+}
+
+.site-footer {
+  background-color: #181A19;
+  color: #FBF9F4;
+  border-top: 3px solid var(--accent);
+}
+
+.footer-logo {
+  color: #FBF9F4;
+}
+
+.whatsapp-float-btn {
+  border-radius: 0;
+  border: 1px solid #181A19;
+  box-shadow: 4px 4px 0px #181A19;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+}
+
+.whatsapp-float-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #181A19;
+}

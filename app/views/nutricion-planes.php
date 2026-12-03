@@ -6,7 +6,7 @@ ux_header(
 );
 ?>
 
-<section class="section section-main" style="padding-bottom: 56px;">
+<section class="section section-main section-pb-sm">
   <div class="container">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
       <a href="/">Inicio</a> <span>/</span> <a href="/nutricion">Nutrición</a> <span>/</span> <span>Planes 1 a 1</span>
@@ -18,7 +18,7 @@ ux_header(
       <a href="/nutricion/programas" class="filter-pill">Programas Detox &amp; Ayurveda</a>
     </div>
 
-    <div class="section-header" style="margin-bottom: 44px;">
+    <div class="section-header section-header-tight">
       <span class="eyebrow">Acompañamiento Individual</span>
       <h1 class="display-title">Planes de Alimentación y <em>Consultas 1 a 1</em></h1>
       <p class="lead">Todas nuestras consultas están disponibles de manera presencial en Roma Norte, CDMX y en línea para cualquier ciudad. Precios en pesos mexicanos (MXN).</p>
@@ -28,7 +28,7 @@ ux_header(
       <article class="card plan-card">
         <span class="plan-duration">Sesión Única &bull; 90 min</span>
         <h3>Consulta Nutricional Inicial</h3>
-        <p class="text-secondary" style="font-size:0.9rem;">Diagnóstico integral, lectura de analíticas y entrega de tu primer mapa alimentario personalizado.</p>
+        <p class="plan-intro">Diagnóstico integral, lectura de analíticas y entrega de tu primer mapa alimentario personalizado.</p>
         <div class="plan-price"><?= ux_mxn(1950) ?> <span>/ evaluación completa</span></div>
         <ul class="plan-features">
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Historia clínica integrativa y lectura constitucional</span></li>
@@ -43,7 +43,7 @@ ux_header(
         <span class="plan-tag">Más elegido</span>
         <span class="plan-duration">Acompañamiento &bull; 12 Semanas</span>
         <h3>Programa Raíz — 12 Semanas</h3>
-        <p class="text-secondary" style="font-size:0.9rem;">Transformación sostenida con seguimiento quincenal, recetario de estación y soporte continuo.</p>
+        <p class="plan-intro">Transformación sostenida con seguimiento quincenal, recetario de estación y soporte continuo.</p>
         <div class="plan-price"><?= ux_mxn(7800) ?> <span>/ pago único o 3 MSI</span></div>
         <ul class="plan-features">
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Sesión inicial de 90 min + 5 sesiones quincenales de seguimiento</span></li>
@@ -57,7 +57,7 @@ ux_header(
       <article class="card plan-card">
         <span class="plan-duration">Continuidad &bull; 60 min</span>
         <h3>Consulta de Seguimiento</h3>
-        <p class="text-secondary" style="font-size:0.9rem;">Para pacientes que ya realizaron su evaluación inicial y desean ajustar su alimentación por estación.</p>
+        <p class="plan-intro">Para pacientes que ya realizaron su evaluación inicial y desean ajustar su alimentación por estación.</p>
         <div class="plan-price"><?= ux_mxn(1650) ?> <span>/ sesión</span></div>
         <ul class="plan-features">
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Revisión de evolución digestiva, energía y analíticas</span></li>
@@ -73,8 +73,8 @@ ux_header(
 <!-- FAQ Nutrición -->
 <section class="section section-alt">
   <div class="container">
-    <div class="section-header" style="margin: 0 auto 40px; text-align: center;">
-      <span class="eyebrow" style="justify-content:center;">Preguntas Frecuentes</span>
+    <div class="section-header section-header-center">
+      <span class="eyebrow eyebrow-center">Preguntas Frecuentes</span>
       <h2 class="section-title">Sobre nuestras <em>consultas 1 a 1</em></h2>
     </div>
 

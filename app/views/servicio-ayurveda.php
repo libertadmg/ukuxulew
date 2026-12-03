@@ -89,7 +89,7 @@ ux_header(
       <article class="card plan-card">
         <span class="plan-duration">Online o CDMX &bull; 90 min</span>
         <h3>Consulta Constitucional Ayurvédica</h3>
-        <p class="text-secondary" style="font-size:0.9rem;">Diagnóstico completo de Prakriti/Vikriti y mapa de alimentación, especias y fitoterapia.</p>
+        <p class="plan-intro">Diagnóstico completo de Prakriti/Vikriti y mapa de alimentación, especias y fitoterapia.</p>
         <div class="plan-price"><?= ux_mxn(2100) ?> <span>/ sesión</span></div>
         <ul class="plan-features">
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Lectura constitucional y evaluación de Agni</span></li>
@@ -103,7 +103,7 @@ ux_header(
         <span class="plan-tag">Experiencia Sensorial</span>
         <span class="plan-duration">Presencial CDMX &bull; 75 min</span>
         <h3>Masaje Abhyanga &amp; Shirodhara</h3>
-        <p class="text-secondary" style="font-size:0.9rem;">Masaje corporal con aceite medicinal tibio seguido de hilo continuo de aceite en la frente.</p>
+        <p class="plan-intro">Masaje corporal con aceite medicinal tibio seguido de hilo continuo de aceite en la frente.</p>
         <div class="plan-price"><?= ux_mxn(1850) ?> <span>/ terapia</span></div>
         <ul class="plan-features">
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Aceite orgánico macerado elegido para tu dosha</span></li>
@@ -116,7 +116,7 @@ ux_header(
       <article class="card plan-card">
         <span class="plan-duration">Acompañamiento &bull; 4 Semanas</span>
         <h3>Protocolo Estacional Ritucharya</h3>
-        <p class="text-secondary" style="font-size:0.9rem;">Transición suave entre estaciones para depurar toxinas metabólicas y renovar energía.</p>
+        <p class="plan-intro">Transición suave entre estaciones para depurar toxinas metabólicas y renovar energía.</p>
         <div class="plan-price"><?= ux_mxn(3400) ?> <span>/ protocolo</span></div>
         <ul class="plan-features">
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>2 sesiones individuales + ajuste de cambio de estación</span></li>

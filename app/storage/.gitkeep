@@ -1,0 +1,2 @@
+# Directorio de almacenamiento de leads y eventos del middleware de lanzamiento temprano.
+# Los archivos *.jsonl y *.csv se excluyen de Git mediante .gitignore.

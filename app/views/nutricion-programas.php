@@ -6,7 +6,7 @@ ux_header(
 );
 ?>
 
-<section class="section section-main" style="padding-bottom: 56px;">
+<section class="section section-main section-pb-sm">
   <div class="container">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
       <a href="/">Inicio</a> <span>/</span> <a href="/nutricion">Nutrición</a> <span>/</span> <span>Programas Detox &amp; Ayurveda</span>
@@ -18,7 +18,7 @@ ux_header(
       <a href="/nutricion/programas" class="filter-pill active">Programas Detox &amp; Ayurveda</a>
     </div>
 
-    <div class="section-header" style="margin-bottom: 44px;">
+    <div class="section-header section-header-tight">
       <span class="eyebrow">Protocolos Guiados</span>
       <h1 class="display-title">Programas Detox y <em>Nutrición Ayurvédica</em></h1>
       <p class="lead">Protocolos cálidos y fisiológicos —sin jugos extremos ni ayunos agresivos— diseñados para desinflamar, depurar suavemente y fortalecer tu digestión.</p>
@@ -28,7 +28,7 @@ ux_header(
       <article class="card plan-card">
         <span class="plan-duration">Protocolo Estacional &bull; 14 Días</span>
         <h3>Detox Ayurvédico Kitchari</h3>
-        <p class="text-secondary" style="font-size:0.9rem;">Depuración tibia de cambio de estación con comidas de fácil asimilación, caldos especiados e infusiones carminativas.</p>
+        <p class="plan-intro">Depuración tibia de cambio de estación con comidas de fácil asimilación, caldos especiados e infusiones carminativas.</p>
         <div class="plan-price"><?= ux_mxn(2950) ?> <span>/ programa completo</span></div>
         <ul class="plan-features">
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Guía diaria de 3 fases: preparación, reinicio y reintroducción</span></li>
@@ -42,7 +42,7 @@ ux_header(
         <span class="plan-tag">Más elegido</span>
         <span class="plan-duration">Protocolo Digestivo &bull; 6 Semanas</span>
         <h3>Reinicio Digestivo &amp; Microbiota</h3>
-        <p class="text-secondary" style="font-size:0.9rem;">Programa antiinflamatorio suave enfocado en distensión abdominal, digestión lenta y reparación intestinal.</p>
+        <p class="plan-intro">Programa antiinflamatorio suave enfocado en distensión abdominal, digestión lenta y reparación intestinal.</p>
         <div class="plan-price"><?= ux_mxn(4800) ?> <span>/ protocolo completo</span></div>
         <ul class="plan-features">
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>3 sesiones individuales (inicio, semana 3 y cierre)</span></li>
@@ -56,7 +56,7 @@ ux_header(
       <article class="card plan-card">
         <span class="plan-duration">Salud Femenina &bull; 8 Semanas</span>
         <h3>Nutrición &amp; Equilibrio Hormonal</h3>
-        <p class="text-secondary" style="font-size:0.9rem;">Alimentación sincronizada con tu ciclo, regulación glucémica y soporte adaptógeno para energía estable.</p>
+        <p class="plan-intro">Alimentación sincronizada con tu ciclo, regulación glucémica y soporte adaptógeno para energía estable.</p>
         <div class="plan-price"><?= ux_mxn(5600) ?> <span>/ programa completo</span></div>
         <ul class="plan-features">
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>4 sesiones individuales + lectura de marcadores hormonales</span></li>

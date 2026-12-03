@@ -1,7 +1,49 @@
 <?php
 /**
- * Ukux Ulew — Layout Global (Header Sticky, Dropdown Servicios, Cross-Linking y Footer)
+ * Ukux Ulew — Layout Global (Logo SVG currentColor, Selector de Temas, Navbar, Cross-Linking y Footer)
  */
+
+function ux_logo_svg(): string {
+    static $cached = null;
+    if ($cached !== null) {
+        return $cached;
+    }
+    $path = dirname(__DIR__) . '/public/assets/images/ukux-logo.svg';
+    if (!is_file($path)) {
+        return '<span>' . htmlspecialchars(UX_BRAND['name']) . '</span>';
+    }
+    $svg = file_get_contents($path);
+    $svg = preg_replace('/<\?xml[^>]*\?>\s*/i', '', $svg);
+    $svg = preg_replace('/<!DOCTYPE[^>]*>\s*/i', '', $svg);
+    $svg = preg_replace('/<!--.*?-->\s*/s', '', $svg);
+    $svg = str_replace('fill="#000000"', 'fill="currentColor"', $svg);
+    $svg = preg_replace(
+        '/<svg\b([^>]*)>/i',
+        '<svg$1 class="ukux-logo-svg" role="img" aria-label="' . htmlspecialchars(UX_BRAND['name']) . '">',
+        $svg,
+        1
+    );
+    $cached = trim($svg);
+    return $cached;
+}
+
+function ux_theme_switcher_markup(string $extraClass = ''): string {
+    return '
+      <div class="theme-switcher ' . htmlspecialchars($extraClass) . '" role="group" aria-label="Cambiar diseño visual">
+        <button type="button" class="theme-btn active" data-set-theme="organico" title="Diseño Claro (Orgánico)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          <span>Claro</span>
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="nocturno" title="Diseño Oscuro (Santuario Nocturno)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+          <span>Oscuro</span>
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="editorial" title="Diseño Editorial (Revista Tierra y Cal)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" /><path d="M9 4v16M9 10h12" /></svg>
+          <span>Editorial</span>
+        </button>
+      </div>';
+}
 
 function ux_stars(int $count = 5): string {
     $out = '<div class="stars" aria-label="' . $count . ' de 5 estrellas">';
@@ -14,9 +56,13 @@ function ux_stars(int $count = 5): string {
 function ux_header(string $title, string $description, string $activeSection = ''): void {
     $isNutricion = str_starts_with($activeSection, 'nutricion');
     $isServicios = str_starts_with($activeSection, 'servicios');
+    $allowedThemes = ['organico', 'nocturno', 'editorial'];
+    $requestedTheme = isset($_GET['tema']) && in_array($_GET['tema'], $allowedThemes, true)
+        ? $_GET['tema']
+        : 'organico';
     ?>
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es-MX" data-theme="<?= htmlspecialchars($requestedTheme) ?>">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,6 +72,26 @@ function ux_header(string $title, string $description, string $activeSection = '
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/styles.css">
+  <link id="ux-theme-stylesheet" rel="stylesheet" href="/assets/css/themes/<?= htmlspecialchars($requestedTheme) ?>.css">
+  <?php if (function_exists('ux_mw_is_enabled_globally') && (ux_mw_is_enabled_globally() || $activeSection === 'confirmacion')): ?>
+  <link rel="stylesheet" href="/assets/css/intent-middleware.css">
+  <?php endif; ?>
+  <script>
+    (function () {
+      var valid = ['organico', 'nocturno', 'editorial'];
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get('tema');
+      var saved = null;
+      try { saved = localStorage.getItem('ukux_ulew_theme'); } catch (e) {}
+      var active = (q && valid.indexOf(q) !== -1) ? q : ((saved && valid.indexOf(saved) !== -1) ? saved : '<?= htmlspecialchars($requestedTheme) ?>');
+      if (q && valid.indexOf(q) !== -1) {
+        try { localStorage.setItem('ukux_ulew_theme', q); } catch (e) {}
+      }
+      document.documentElement.setAttribute('data-theme', active);
+      var link = document.getElementById('ux-theme-stylesheet');
+      if (link) link.href = '/assets/css/themes/' + active + '.css';
+    })();
+  </script>
 </head>
 <body>
 
@@ -33,14 +99,14 @@ function ux_header(string $title, string $description, string $activeSection = '
   <header class="site-header">
     <div class="container header-inner">
       <a href="/" class="brand-logo" aria-label="<?= UX_BRAND['name'] ?> — Inicio">
-        <img src="<?= UX_BRAND['logo_sage'] ?>" alt="<?= UX_BRAND['name'] ?>">
+        <?= ux_logo_svg() ?>
       </a>
 
       <nav class="main-nav" aria-label="Navegación principal">
         <div class="nav-dropdown">
           <a href="/nutricion" class="nav-link nav-link-featured <?= $isNutricion ? 'active' : '' ?>">
             <span>Nutrición</span>
-            <svg class="icon" style="width:14px;height:14px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            <svg class="icon icon-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
           </a>
           <div class="nav-dropdown-menu" role="menu">
             <a href="/nutricion" class="dropdown-item <?= $activeSection === 'nutricion' ? 'active' : '' ?>">
@@ -61,7 +127,7 @@ function ux_header(string $title, string $description, string $activeSection = '
         <div class="nav-dropdown">
           <a href="/servicios" class="nav-link <?= $isServicios ? 'active' : '' ?>">
             <span>Servicios</span>
-            <svg class="icon" style="width:14px;height:14px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            <svg class="icon icon-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
           </a>
           <div class="nav-dropdown-menu" role="menu">
             <a href="/servicios" class="dropdown-item <?= $activeSection === 'servicios' ? 'active' : '' ?>">
@@ -90,6 +156,7 @@ function ux_header(string $title, string $description, string $activeSection = '
       </nav>
 
       <div class="header-actions">
+        <?= ux_theme_switcher_markup('theme-switcher-desktop') ?>
         <a href="/reservar" class="btn btn-primary btn-sm header-cta-desktop">Agendar Consulta</a>
         <button type="button" class="cart-btn" data-open-cart aria-label="Abrir carrito">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -126,7 +193,7 @@ function ux_related_block(array $productSlugs, string $retreatSlug, string $bgCl
             <h2 class="section-title">Productos y <em>Retiros Relacionados</em></h2>
             <p class="lead">Extiende los beneficios de tus sesiones con fórmulas de nuestro boticario y nuestras inmersiones presenciales.</p>
           </div>
-          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <div class="btn-group">
             <a href="/tienda" class="btn btn-outline btn-sm">Ir a la Tienda</a>
             <a href="/retiros" class="btn btn-primary btn-sm">Ver Retiros</a>
           </div>
@@ -194,16 +261,30 @@ function ux_footer(string $activeSection = ''): void {
       <div class="footer-grid">
         <div>
           <a href="/" class="footer-logo" aria-label="<?= UX_BRAND['name'] ?>">
-            <img src="<?= UX_BRAND['logo_linen'] ?>" alt="<?= UX_BRAND['name'] ?>">
+            <?= ux_logo_svg() ?>
           </a>
           <p class="footer-desc">
             Nutrición holística, Ayurveda y salud integral desde el corazón de la tierra. Recibe cartas mensuales con recetas medicinales y fechas de retiros.
           </p>
+          <?php if (function_exists('ux_mw_scope_enabled') && ux_mw_scope_enabled('form_newsletter')): ?>
+          <form action="<?= htmlspecialchars(ux_mw_config()['api_endpoint'] ?? '/api/intencion') ?>" method="POST" class="newsletter-form" data-mw-contact-form aria-label="Registro por teléfono celular o correo electrónico">
+            <input type="hidden" name="stage" value="submit_footer_contact">
+            <input type="hidden" name="scope" value="form_newsletter">
+            <input type="hidden" name="intent_type" value="newsletter">
+            <input type="hidden" name="item_name" value="Suscripción y novedades Ukux Ulew">
+            <input type="hidden" name="source_path" value="<?= htmlspecialchars(ux_mw_current_path()) ?>">
+            <input type="hidden" name="action_label" value="Footer · Registrarme">
+            <input type="text" name="contacto" autocomplete="on" placeholder="Celular (10 dígitos) o correo" required aria-label="Teléfono celular o correo electrónico">
+            <button type="submit" class="btn btn-accent btn-sm">Registrarme</button>
+          </form>
+          <div class="newsletter-msg" data-mw-form-error aria-live="polite"></div>
+          <?php else: ?>
           <form class="newsletter-form" aria-label="Suscripción a newsletter">
             <input type="email" placeholder="Tu correo electrónico" required aria-label="Correo electrónico">
             <button type="submit" class="btn btn-accent btn-sm">Suscribirme</button>
           </form>
           <div class="newsletter-msg" aria-live="polite"></div>
+          <?php endif; ?>
         </div>
 
         <div class="footer-col">
@@ -261,8 +342,12 @@ function ux_footer(string $activeSection = ''): void {
 
   <aside id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Menú móvil">
     <div class="drawer-header">
-      <a href="/" class="brand-logo"><img src="<?= UX_BRAND['logo_sage'] ?>" alt="<?= UX_BRAND['name'] ?>" style="height:24px;"></a>
+      <a href="/" class="brand-logo brand-logo-sm" aria-label="<?= UX_BRAND['name'] ?>"><?= ux_logo_svg() ?></a>
       <button type="button" class="icon-close-btn" data-close-overlay aria-label="Cerrar menú">&times;</button>
+    </div>
+    <div class="mobile-theme-block">
+      <span class="mobile-theme-label">Diseño visual</span>
+      <?= ux_theme_switcher_markup() ?>
     </div>
     <nav class="mobile-nav-links">
       <a href="/nutricion" class="<?= $activeSection === 'nutricion' ? 'active' : '' ?>">Nutrición Holística</a>
@@ -277,14 +362,14 @@ function ux_footer(string $activeSection = ''): void {
       <a href="/quienes-somos" class="<?= $activeSection === 'quienes-somos' ? 'active' : '' ?>">Quiénes Somos</a>
       <a href="/contacto" class="<?= $activeSection === 'contacto' ? 'active' : '' ?>">Contacto</a>
     </nav>
-    <div style="margin-top: 20px;">
+    <div class="drawer-cta">
       <a href="/reservar" class="btn btn-primary btn-full">Agendar Consulta</a>
     </div>
   </aside>
 
   <aside id="cart-drawer" class="cart-drawer" aria-label="Carrito de compra">
     <div class="drawer-header">
-      <h3 style="font-size: 1.55rem;">Tu Carrito Ukux Ulew</h3>
+      <h3 class="drawer-title">Tu Carrito Ukux Ulew</h3>
       <button type="button" class="icon-close-btn" data-close-overlay aria-label="Cerrar carrito">&times;</button>
     </div>
     <div data-cart-list class="cart-items"></div>
@@ -296,6 +381,28 @@ function ux_footer(string $activeSection = ''): void {
     </div>
   </aside>
 
+  <!-- Botón Flotante de Contacto por WhatsApp (5584628220) -->
+  <div class="whatsapp-float-layer" aria-hidden="false">
+    <a
+      href="https://wa.me/525584628220?text=Hola%20Ukux%20Ulew%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="whatsapp-float-btn"
+      data-mw-direct-whatsapp="1"
+      aria-label="Contactar por WhatsApp al 55 8462 8220"
+      title="Escríbenos por WhatsApp · 55 8462 8220"
+    >
+      <svg class="whatsapp-float-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16.01 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 28.8l6.58-1.72a12.76 12.76 0 0 0 6.33 1.67h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05A12.72 12.72 0 0 0 16.01 3.2zm0 23.38h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-3.9 1.02 1.04-3.8-.25-.4a10.56 10.56 0 0 1-1.63-5.68c0-5.85 4.76-10.61 10.62-10.61 2.84 0 5.5 1.1 7.5 3.11a10.55 10.55 0 0 1 3.11 7.5c0 5.86-4.76 10.62-10.68 10.57zm5.82-7.95c-.32-.16-1.88-.93-2.18-1.03-.29-.11-.5-.16-.72.16-.21.32-.82 1.03-1.01 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.14 3.09 1.3 3.3.16.21 2.25 3.44 5.45 4.82.76.33 1.36.53 1.82.68.76.24 1.46.21 2.01.13.61-.09 1.88-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z" />
+      </svg>
+      <span class="whatsapp-float-label">WhatsApp</span>
+    </a>
+  </div>
+
+  <?php if (function_exists('ux_mw_client_config') && ux_mw_route_enabled()): ?>
+  <script>window.UX_INTENT_MIDDLEWARE = <?= json_encode(ux_mw_client_config(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;</script>
+  <script src="/assets/js/intent-middleware.js"></script>
+  <?php endif; ?>
   <script src="/assets/js/app.js"></script>
 </body>
 </html>

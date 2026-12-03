@@ -16,8 +16,21 @@ ux_header(
 
     <div class="contact-grid">
       <div class="card contact-form-card">
-        <h2 style="font-size: 1.9rem; margin-bottom: 8px;">Envíanos un mensaje</h2>
-        <p class="text-secondary" style="font-size: 0.9rem;">Te respondemos personalmente en menos de 24 horas hábiles.</p>
+        <?php if (function_exists('ux_mw_scope_enabled') && ux_mw_scope_enabled('form_contacto', '/contacto')):
+          ux_mw_render_phone_capture_form([
+              'heading'      => 'Déjanos tu teléfono celular',
+              'intro'        => 'Compártenos tu número celular y uno de nuestros representantes se pondrá en contacto contigo para resolver tus dudas sobre consultas, retiros o pedidos.',
+              'button_label' => 'Solicitar llamada o WhatsApp',
+              'intent_type'  => 'contacto',
+              'scope'        => 'form_contacto',
+              'item_name'    => 'Contacto general Ukux Ulew',
+              'source_path'  => '/contacto',
+              'action_label' => 'Formulario /contacto',
+              'show_context' => false,
+          ]);
+        else: ?>
+        <h2 class="form-heading">Envíanos un mensaje</h2>
+        <p class="plan-intro">Te respondemos personalmente en menos de 24 horas hábiles.</p>
 
         <form id="contact-form" class="form-grid">
           <div class="form-field">
@@ -44,6 +57,7 @@ ux_header(
           </div>
           <button type="submit" class="btn btn-primary btn-full">Enviar Mensaje</button>
         </form>
+        <?php endif; ?>
       </div>
 
       <div class="contact-info-stack">
@@ -56,7 +70,7 @@ ux_header(
             <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20.5l1.5-4.9A8.4 8.4 0 1 1 21 11.5z" /></svg>
             <div>
               <strong>WhatsApp Directo</strong>
-              <span><a href="<?= UX_BRAND['whatsapp'] ?>" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:underline;"><?= UX_BRAND['phone'] ?> — Abrir chat</a></span>
+              <span><a href="<?= UX_BRAND['whatsapp'] ?>" target="_blank" rel="noopener" class="text-link-primary"><?= UX_BRAND['phone'] ?> — Abrir chat</a></span>
             </div>
           </div>
           <div class="contact-row">
@@ -80,8 +94,8 @@ ux_header(
 <!-- Preguntas Frecuentes + Información Legal -->
 <section class="section section-alt">
   <div class="container">
-    <div class="section-header" style="margin: 0 auto 40px; text-align:center;">
-      <span class="eyebrow" style="justify-content:center;">Preguntas Frecuentes</span>
+    <div class="section-header section-header-center">
+      <span class="eyebrow eyebrow-center">Preguntas Frecuentes</span>
       <h2 class="section-title">Dudas sobre <em>reservas, envíos y citas</em></h2>
     </div>
 

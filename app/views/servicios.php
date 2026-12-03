@@ -6,7 +6,7 @@ ux_header(
 );
 ?>
 
-<section class="section section-main" style="padding-bottom: 56px;">
+<section class="section section-main section-pb-sm">
   <div class="container">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
       <a href="/">Inicio</a> <span>/</span> <span>Servicios</span>
@@ -18,7 +18,7 @@ ux_header(
       <p class="lead">Explora nuestras cuatro áreas clínicas y contemplativas. Cada servicio se adapta a tu momento vital, disponible presencialmente en CDMX y online.</p>
     </div>
 
-    <div class="grid-2" style="align-items: stretch;">
+    <div class="grid-2 grid-align-stretch">
       <article class="card card-interactive product-card">
         <a href="/nutricion" class="product-media">
           <span class="badge badge-accent">Pilar Principal</span>

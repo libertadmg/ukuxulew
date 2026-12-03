@@ -4,6 +4,7 @@
  */
 
 require_once __DIR__ . '/data.php';
+require_once __DIR__ . '/middleware/intent_middleware.php';
 require_once __DIR__ . '/layout.php';
 
 $rawPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
@@ -14,6 +15,11 @@ if ($path === '/index.php') {
 // Normalize trailing /index.php if accessed via physical directory shim
 if (str_ends_with($path, '/index.php')) {
     $path = substr($path, 0, -10) ?: '/';
+}
+
+// Middleware de captura de intenciones (Hito de Lanzamiento Temprano)
+if (ux_mw_handle_request($path)) {
+    return;
 }
 
 $staticRoutes = [
@@ -59,11 +65,11 @@ http_response_code(404);
 ux_header('Página no encontrada — Ukux Ulew', 'La página solicitada no existe.', '');
 ?>
 <section class="section section-main">
-  <div class="container" style="text-align:center; max-width:620px;">
-    <span class="eyebrow" style="justify-content:center;">Error 404</span>
+  <div class="container not-found-box">
+    <span class="eyebrow eyebrow-center">Error 404</span>
     <h1 class="display-title">Esta ruta no existe <em>todavía</em></h1>
-    <p class="lead" style="margin: 0 auto 28px;">Te invitamos a volver al inicio o explorar nuestras consultas de nutrición, servicios, retiros y tienda botánica.</p>
-    <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+    <p class="lead lead-center">Te invitamos a volver al inicio o explorar nuestras consultas de nutrición, servicios, retiros y tienda botánica.</p>
+    <div class="btn-group btn-group-center">
       <a href="/" class="btn btn-primary">Volver al Inicio</a>
       <a href="/tienda" class="btn btn-outline">Ir a la Tienda</a>
     </div>

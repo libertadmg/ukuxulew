@@ -83,7 +83,7 @@ ux_header(
         <span class="eyebrow">Personalizado</span>
         <h3>Planes de Alimentación y Consultas 1 a 1</h3>
         <p>Acompañamiento clínico individual en CDMX u online: desde una Consulta Nutricional Inicial ($1,950 MXN) hasta nuestro Programa Raíz de 12 Semanas ($7,800 MXN).</p>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div class="btn-group">
           <a href="/nutricion/planes" class="btn btn-primary btn-sm">Ver Planes 1 a 1</a>
           <a href="/reservar?servicio=Consulta+Nutricional+Inicial" class="btn btn-outline btn-sm">Agendar ahora</a>
         </div>
@@ -93,7 +93,7 @@ ux_header(
         <span class="eyebrow">Protocolos Guiados</span>
         <h3>Programas Detox y Nutrición Ayurvédica</h3>
         <p>Protocolos enfocados de 14 días a 8 semanas para desinflamar, reiniciar tu microbiota y renovar tu energía con menús de kitchari, caldos e infusiones (desde $2,950 MXN).</p>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div class="btn-group">
           <a href="/nutricion/programas" class="btn btn-primary btn-sm">Ver Programas Detox</a>
           <a href="/reservar?servicio=Reinicio+Digestivo+6+Semanas" class="btn btn-outline btn-sm">Inscribirme</a>
         </div>

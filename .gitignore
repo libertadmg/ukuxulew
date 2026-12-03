@@ -5,3 +5,8 @@ Thumbs.db
 .env.*
 vendor/
 node_modules/
+app/storage/*.json
+app/storage/*.jsonl
+app/storage/*.csv
+app/storage/*.log
+app/middleware/secrets.local.php

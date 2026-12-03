@@ -53,16 +53,16 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'];
 <!-- 2. Pilar Principal: Nutrición Holística -->
 <section class="section section-alt">
   <div class="container">
-    <div class="grid-2" style="margin-bottom: 48px;">
+    <div class="grid-2 mb-lg">
       <div>
         <span class="eyebrow">Pilar Principal &bull; Nutrición</span>
         <h2 class="section-title">Nutrición <em>Holística</em> sin rigidez ni culpa</h2>
       </div>
       <div>
-        <p class="lead" style="margin-bottom: 24px;">
+        <p class="lead mb-md">
           Entendemos el alimento como medicina cotidiana. Combinamos nutrición clínica integrativa con principios ayurvédicos y cocina de temporada para restaurar tu microbiota, tu energía y tu equilibrio hormonal.
         </p>
-        <div style="display:flex; flex-wrap:wrap; gap:18px;">
+        <div class="link-group">
           <a href="/nutricion" class="link-arrow">Ver metodología <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
           <a href="/nutricion/planes" class="link-arrow">Planes 1 a 1 <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
           <a href="/nutricion/programas" class="link-arrow">Programas Detox <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
@@ -199,16 +199,16 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'];
         <div class="retreat-meta">
           <span>&bull; <?= htmlspecialchars($nextRetreat['spots']) ?></span>
           <span>&bull; Desde <?= ux_mxn($nextRetreat['price_double']) ?></span>
-          <span style="color: var(--accent); font-weight: 600;">&bull; <?= htmlspecialchars($nextRetreat['badge']) ?></span>
+          <span class="text-accent-strong">&bull; <?= htmlspecialchars($nextRetreat['badge']) ?></span>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <div class="btn-group">
           <a href="/retiros/<?= $nextRetreat['slug'] ?>" class="btn btn-primary">Ver detalles del retiro</a>
           <a href="/reservar?servicio=<?= urlencode($nextRetreat['name']) ?>" class="btn btn-outline">Reservar plaza</a>
         </div>
       </div>
     </article>
 
-    <div class="section-header" style="margin-bottom: 36px;">
+    <div class="section-header section-header-tight">
       <span class="eyebrow">Comunidad</span>
       <h2 class="section-title">Voces que <em>confían en Ukux Ulew</em></h2>
     </div>
@@ -251,10 +251,10 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'];
 </section>
 
 <!-- 6. CTA Final -->
-<section class="section section-main" style="padding-top: 8px;">
+<section class="section section-main section-pt-xs">
   <div class="container">
     <div class="cta-banner">
-      <span class="eyebrow" style="justify-content:center;">Tu Primer Paso</span>
+      <span class="eyebrow eyebrow-center">Tu Primer Paso</span>
       <h2 class="section-title">Comienza tu proceso de <em>salud integral</em></h2>
       <p class="lead">Agenda una consulta inicial de 90 minutos ($1,950 MXN) y recibe tu mapa nutricional bio-individual.</p>
       <a href="/reservar?servicio=Consulta+Nutricional+Inicial" class="btn btn-accent">Agendar Consulta Inicial</a>

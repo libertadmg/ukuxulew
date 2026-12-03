@@ -1,0 +1,17 @@
+/* ==========================================================================
+   Tema 1: Orgánico Cálido (Claro — Identidad Base Ukux Ulew)
+   ========================================================================== */
+
+:root {
+  --bg-main: #F7F4EF;
+  --bg-alt: #EDE7DD;
+  --bg-card: #FCFBF8;
+  --primary: #3B5249;
+  --primary-hover: #2C3E37;
+  --accent: #C27D5C;
+  --accent-hover: #AA6949;
+  --turmeric: #D4A359;
+  --text-main: #262A28;
+  --text-secondary: #5C635E;
+  --border-color: #DCD4C8;
+}

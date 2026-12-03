@@ -7,7 +7,7 @@ ux_header(
 );
 ?>
 
-<section class="hero section-main" style="padding-bottom: 64px;">
+<section class="hero section-main section-pb-sm">
   <div class="container">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
       <a href="/">Inicio</a> <span>/</span> <a href="/retiros">Retiros</a> <span>/</span> <span><?= htmlspecialchars($retreat['name']) ?></span>
@@ -19,7 +19,7 @@ ux_header(
         <h1 class="display-title"><?= htmlspecialchars($retreat['name']) ?></h1>
         <p class="lead"><?= htmlspecialchars($retreat['long_desc']) ?></p>
 
-        <div class="hero-meta" style="margin-top: 28px;">
+        <div class="hero-meta mt-md">
           <div class="hero-meta-item">
             <strong><?= ux_mxn($retreat['price_double']) ?></strong>
             <span>Habitación doble compartida</span>
@@ -51,15 +51,15 @@ ux_header(
 
 <!-- Qué incluye + Reserva directa -->
 <section class="section section-alt">
-  <div class="container grid-2" style="align-items: start;">
+  <div class="container grid-2 grid-align-start">
     <div>
       <span class="eyebrow">Experiencia Todo Incluido</span>
       <h2 class="section-title">Qué incluye tu <em>estancia</em></h2>
-      <ul class="plan-features" style="border-top:none; padding-top:12px;">
+      <ul class="plan-features features-plain">
         <?php foreach ($retreat['includes'] as $inc): ?>
         <li>
           <svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg>
-          <span style="font-size:0.98rem; color:var(--text-main);"><?= htmlspecialchars($inc) ?></span>
+          <span class="feature-text-lg"><?= htmlspecialchars($inc) ?></span>
         </li>
         <?php endforeach; ?>
       </ul>
@@ -69,7 +69,7 @@ ux_header(
       <span class="plan-tag"><?= htmlspecialchars($retreat['badge']) ?></span>
       <span class="plan-duration">Aparta con el 30%</span>
       <h3>Reserva tu lugar en <?= htmlspecialchars($retreat['name']) ?></h3>
-      <p class="text-secondary" style="font-size:0.92rem; margin-bottom:16px;">Puedes liquidar el resto hasta 21 días antes del inicio. Incluye opción de facturación en México y plan de pagos sin intereses.</p>
+      <p class="plan-intro mb-sm">Puedes liquidar el resto hasta 21 días antes del inicio. Incluye opción de facturación en México y plan de pagos sin intereses.</p>
       <div class="plan-price"><?= ux_mxn($retreat['price_double']) ?> <span>/ doble &bull; <?= ux_mxn($retreat['price']) ?> individual</span></div>
       <a href="/reservar?servicio=<?= urlencode($retreat['name']) ?>" class="btn btn-primary btn-full">Ir a Reserva &amp; Checkout</a>
     </div>
@@ -79,8 +79,8 @@ ux_header(
 <!-- Itinerario tipo -->
 <section class="section section-main">
   <div class="container">
-    <div class="section-header" style="margin: 0 auto 44px; text-align:center;">
-      <span class="eyebrow" style="justify-content:center;">Itinerario Tipo</span>
+    <div class="section-header section-header-center">
+      <span class="eyebrow eyebrow-center">Itinerario Tipo</span>
       <h2 class="section-title">Un día en <em><?= htmlspecialchars($retreat['name']) ?></em></h2>
     </div>
     <div class="timeline-list">

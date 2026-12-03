@@ -110,7 +110,7 @@ ux_header(
     <div>
       <span class="eyebrow">03 / Casa-Estudio CDMX</span>
       <h2 class="section-title">Nuestro espacio en <em>Roma Norte</em></h2>
-      <p class="lead" style="margin-bottom: 20px;">
+      <p class="lead mb-md">
         Ubicada en <strong><?= UX_BRAND['address'] ?></strong>, nuestra casa reúne consultorios de nutrición y Ayurveda, sala íntima de yoga y boticario físico donde puedes conocer y probar nuestras formulaciones.
       </p>
       <a href="/contacto" class="link-arrow">Ver ubicación y horarios <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
