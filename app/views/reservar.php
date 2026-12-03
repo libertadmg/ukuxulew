@@ -38,7 +38,7 @@ if ($modo === 'pedido' && $preselected === '') {
 <section class="section section-main">
   <div class="container">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
-      <a href="/">Inicio</a> <span>/</span> <span>Reservar &amp; Checkout</span>
+      <a href="<?= htmlspecialchars(ux_url('/')) ?>">Inicio</a> <span>/</span> <span>Reservar &amp; Checkout</span>
     </nav>
 
     <div class="section-header section-header-tight">
@@ -59,7 +59,7 @@ if ($modo === 'pedido' && $preselected === '') {
               'intent_type'  => $modo === 'pedido' ? 'pedido_tienda' : 'reserva',
               'scope'        => 'form_reservar',
               'item_name'    => $mwItemLabel,
-              'source_path'  => $_SERVER['REQUEST_URI'] ?? '/reservar',
+              'source_path'  => ux_mw_normalize_source_path($_SERVER['REQUEST_URI'] ?? '/reservar'),
               'action_label' => 'Formulario /reservar',
               'show_context' => true,
           ]);
@@ -131,7 +131,7 @@ if ($modo === 'pedido' && $preselected === '') {
             <div class="summary-row"><span class="text-secondary">Envío (cortesía desde $1,500 MXN)</span><span data-cart-shipping>Cortesía</span></div>
             <div class="summary-row summary-total"><span>Total productos</span><span data-cart-total>$0 MXN</span></div>
           </div>
-          <a href="/tienda" class="link-arrow mt-xs">Seguir explorando la tienda <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          <a href="<?= htmlspecialchars(ux_url('/tienda')) ?>" class="link-arrow mt-xs">Seguir explorando la tienda <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
         </div>
 
         <div class="card contact-info-card">

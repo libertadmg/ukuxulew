@@ -10,7 +10,7 @@ ux_header(
 <section class="hero section-main section-pb-sm">
   <div class="container">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
-      <a href="/">Inicio</a> <span>/</span> <a href="/retiros">Retiros</a> <span>/</span> <span><?= htmlspecialchars($retreat['name']) ?></span>
+      <a href="<?= htmlspecialchars(ux_url('/')) ?>">Inicio</a> <span>/</span> <a href="<?= htmlspecialchars(ux_url('/retiros')) ?>">Retiros</a> <span>/</span> <span><?= htmlspecialchars($retreat['name']) ?></span>
     </nav>
 
     <div class="hero-grid">
@@ -35,14 +35,14 @@ ux_header(
         </div>
 
         <div class="hero-actions">
-          <a href="/reservar?servicio=<?= urlencode($retreat['name']) ?>" class="btn btn-primary">Reservar mi plaza</a>
+          <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=' . urlencode($retreat['name']))) ?>" class="btn btn-primary">Reservar mi plaza</a>
           <a href="<?= UX_BRAND['whatsapp'] ?>?text=<?= urlencode('Hola Ukux Ulew, quiero el dossier del retiro ' . $retreat['name']) ?>" target="_blank" rel="noopener" class="btn btn-outline">Pedir dossier por WhatsApp</a>
         </div>
       </div>
 
       <div class="hero-media">
         <div class="hero-img-frame landscape">
-          <img src="<?= $retreat['hero_image'] ?>" alt="<?= htmlspecialchars($retreat['name']) ?>">
+          <img src="<?= htmlspecialchars(ux_asset_url($retreat['hero_image'])) ?>" alt="<?= htmlspecialchars($retreat['name']) ?>">
         </div>
       </div>
     </div>
@@ -71,7 +71,7 @@ ux_header(
       <h3>Reserva tu lugar en <?= htmlspecialchars($retreat['name']) ?></h3>
       <p class="plan-intro mb-sm">Puedes liquidar el resto hasta 21 días antes del inicio. Incluye opción de facturación en México y plan de pagos sin intereses.</p>
       <div class="plan-price"><?= ux_mxn($retreat['price_double']) ?> <span>/ doble &bull; <?= ux_mxn($retreat['price']) ?> individual</span></div>
-      <a href="/reservar?servicio=<?= urlencode($retreat['name']) ?>" class="btn btn-primary btn-full">Ir a Reserva &amp; Checkout</a>
+      <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=' . urlencode($retreat['name']))) ?>" class="btn btn-primary btn-full">Ir a Reserva &amp; Checkout</a>
     </div>
   </div>
 </section>

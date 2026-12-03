@@ -19,6 +19,9 @@ function ux_mw_config(): array {
 
 function ux_mw_normalize_path(string $raw): string {
     $path = parse_url($raw, PHP_URL_PATH) ?: '/';
+    if (function_exists('ux_strip_base_path')) {
+        $path = ux_strip_base_path($path);
+    }
     $path = '/' . trim($path, '/');
     if ($path === '/index.php') {
         $path = '/';
@@ -29,7 +32,29 @@ function ux_mw_normalize_path(string $raw): string {
     return $path;
 }
 
+function ux_mw_normalize_source_path(string $raw): string {
+    $raw = trim($raw);
+    if ($raw === '' || !str_starts_with($raw, '/')) {
+        return '/';
+    }
+    $path = parse_url($raw, PHP_URL_PATH) ?: '/';
+    $query = parse_url($raw, PHP_URL_QUERY);
+    if (function_exists('ux_strip_base_path')) {
+        $path = ux_strip_base_path($path);
+    }
+    $path = '/' . trim($path, '/');
+    if ($path === '/index.php') {
+        $path = '/';
+    } elseif (str_ends_with($path, '/index.php')) {
+        $path = substr($path, 0, -10) ?: '/';
+    }
+    return $path . ($query !== null && $query !== '' ? '?' . $query : '');
+}
+
 function ux_mw_current_path(): string {
+    if (function_exists('ux_request_path')) {
+        return ux_request_path();
+    }
     return ux_mw_normalize_path($_SERVER['REQUEST_URI'] ?? '/');
 }
 
@@ -81,11 +106,15 @@ function ux_mw_client_config(?string $currentPath = null): array {
         $activeScopes[$k] = $routeOn && (bool) $v;
     }
 
+    $apiEndpoint     = $cfg['api_endpoint'] ?? '/api/intencion';
+    $confirmationUrl = $cfg['confirmation_url'] ?? '/confirmacion';
+
     return [
         'enabled'          => $routeOn,
+        'basePath'         => function_exists('ux_base_path') ? ux_base_path() : '',
         'route'            => $path,
-        'apiEndpoint'      => $cfg['api_endpoint'] ?? '/api/intencion',
-        'confirmationUrl'  => $cfg['confirmation_url'] ?? '/confirmacion',
+        'apiEndpoint'      => function_exists('ux_url') ? ux_url($apiEndpoint) : $apiEndpoint,
+        'confirmationUrl'  => function_exists('ux_url') ? ux_url($confirmationUrl) : $confirmationUrl,
         'logPassiveEvents' => $routeOn && !empty($cfg['log_passive_events']),
         'scopes'           => $activeScopes,
     ];
@@ -320,7 +349,7 @@ function ux_mw_handle_request(string $path): bool {
         if ($itemQty < 1) {
             $itemQty = 1;
         }
-        $sourcePath  = ux_mw_clean_str($payload['source_path'] ?? '/', 180);
+        $sourcePath  = ux_mw_normalize_source_path(ux_mw_clean_str($payload['source_path'] ?? '/', 180));
         $targetUrl   = ux_mw_clean_str($payload['target_url'] ?? '', 220);
         $actionLabel = ux_mw_clean_str($payload['action_label'] ?? '', 120);
         $scope       = ux_mw_clean_str($payload['scope'] ?? '', 60);
@@ -367,7 +396,7 @@ function ux_mw_handle_request(string $path): bool {
                     ], JSON_UNESCAPED_UNICODE);
                     return true;
                 }
-                $back = $sourcePath !== '' && str_starts_with($sourcePath, '/') ? $sourcePath : '/';
+                $back = function_exists('ux_url') ? ux_url($sourcePath) : $sourcePath;
                 $sep = str_contains($back, '?') ? '&' : '?';
                 header('Location: ' . $back . $sep . 'mw_error=contacto');
                 return true;
@@ -434,7 +463,7 @@ function ux_mw_handle_request(string $path): bool {
                 ]
             );
 
-            $redirectUrl = $confirmPath . '?folio=' . urlencode($folio);
+            $redirectUrl = (function_exists('ux_url') ? ux_url($confirmPath) : $confirmPath) . '?folio=' . urlencode($folio);
             if (ux_mw_expects_json()) {
                 header('Content-Type: application/json; charset=utf-8');
                 echo json_encode([
@@ -465,7 +494,7 @@ function ux_mw_handle_request(string $path): bool {
                 ], JSON_UNESCAPED_UNICODE);
                 return true;
             }
-            $back = $sourcePath !== '' && str_starts_with($sourcePath, '/') ? $sourcePath : '/';
+            $back = function_exists('ux_url') ? ux_url($sourcePath) : $sourcePath;
             $sep = str_contains($back, '?') ? '&' : '?';
             header('Location: ' . $back . $sep . 'mw_error=telefono');
             return true;
@@ -516,7 +545,7 @@ function ux_mw_handle_request(string $path): bool {
             ]
         );
 
-        $redirectUrl = $confirmPath . '?folio=' . urlencode($folio);
+        $redirectUrl = (function_exists('ux_url') ? ux_url($confirmPath) : $confirmPath) . '?folio=' . urlencode($folio);
 
         if (ux_mw_expects_json()) {
             header('Content-Type: application/json; charset=utf-8');
@@ -544,7 +573,8 @@ function ux_mw_handle_request(string $path): bool {
  */
 function ux_mw_render_phone_capture_form(array $opts): void {
     $cfg = ux_mw_config();
-    $endpoint     = $cfg['api_endpoint'] ?? '/api/intencion';
+    $rawEndpoint  = $cfg['api_endpoint'] ?? '/api/intencion';
+    $endpoint     = function_exists('ux_url') ? ux_url($rawEndpoint) : $rawEndpoint;
     $heading      = $opts['heading'] ?? 'Déjanos tu teléfono celular';
     $intro        = $opts['intro'] ?? 'Estamos afinando nuestra experiencia en línea. Compártenos tu número celular y uno de nuestros representantes se pondrá en contacto contigo a la brevedad.';
     $buttonLabel  = $opts['button_label'] ?? 'Solicitar contacto inmediato';

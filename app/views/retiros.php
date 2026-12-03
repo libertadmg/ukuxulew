@@ -17,13 +17,13 @@ global $UX_RETREATS;
       </p>
       <div class="hero-actions">
         <a href="#catalogo-retiros" class="btn btn-primary">Ver Próximas Fechas</a>
-        <a href="/reservar?servicio=Silencio+%26+Tierra+%E2%80%94+Valle+de+Bravo" class="btn btn-outline">Apartar Plaza</a>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Silencio+%26+Tierra+%E2%80%94+Valle+de+Bravo')) ?>" class="btn btn-outline">Apartar Plaza</a>
       </div>
     </div>
 
     <div class="hero-media">
       <div class="hero-img-frame landscape">
-        <img src="/assets/images/retiros-hero.jpg" alt="Santuario arquitectónico rodeado de naturaleza al amanecer">
+        <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/retiros-hero.jpg')) ?>" alt="Santuario arquitectónico rodeado de naturaleza al amanecer">
       </div>
       <div class="floating-note">
         <div class="note-label">Grupos Íntimos</div>
@@ -45,17 +45,17 @@ global $UX_RETREATS;
     <div class="grid-3">
       <?php foreach ($UX_RETREATS as $r): ?>
       <article class="card card-interactive product-card">
-        <a href="/retiros/<?= $r['slug'] ?>" class="product-media">
+        <a href="<?= htmlspecialchars(ux_url('/retiros/' . $r['slug'])) ?>" class="product-media">
           <span class="badge <?= $r['badge_accent'] ? 'badge-accent' : '' ?>"><?= htmlspecialchars($r['badge']) ?></span>
-          <img src="<?= $r['image'] ?>" alt="<?= htmlspecialchars($r['name']) ?>">
+          <img src="<?= htmlspecialchars(ux_asset_url($r['image'])) ?>" alt="<?= htmlspecialchars($r['name']) ?>">
         </a>
         <div class="product-body">
           <div class="product-cat"><?= htmlspecialchars($r['dates']) ?></div>
-          <h2 class="product-title"><a href="/retiros/<?= $r['slug'] ?>"><?= htmlspecialchars($r['name']) ?></a></h2>
+          <h2 class="product-title"><a href="<?= htmlspecialchars(ux_url('/retiros/' . $r['slug'])) ?>"><?= htmlspecialchars($r['name']) ?></a></h2>
           <p class="product-desc"><?= htmlspecialchars($r['short_desc']) ?></p>
           <div class="product-footer">
             <span class="product-price"><small>Desde</small> <?= ux_mxn($r['price_double']) ?></span>
-            <a href="/retiros/<?= $r['slug'] ?>" class="btn btn-primary btn-sm">Ver retiro</a>
+            <a href="<?= htmlspecialchars(ux_url('/retiros/' . $r['slug'])) ?>" class="btn btn-primary btn-sm">Ver retiro</a>
           </div>
         </div>
       </article>

@@ -13,9 +13,34 @@
   }
 
   const scopes = cfg.scopes || {};
-  const API_URL = cfg.apiEndpoint || '/api/intencion';
-  const CONFIRM_URL = cfg.confirmationUrl || '/confirmacion';
+  const BASE_PATH = (cfg.basePath != null ? String(cfg.basePath) : (document.documentElement.dataset.basePath || '')).replace(/\/+$/, '');
+  const API_URL = cfg.apiEndpoint || `${BASE_PATH}/api/intencion`;
+  const CONFIRM_URL = cfg.confirmationUrl || `${BASE_PATH}/confirmacion`;
   const CART_KEY = 'ukux_ulew_cart_mxn_v1';
+
+  function currentSourcePath() {
+    let p = window.location.pathname || '/';
+    if (BASE_PATH && (p === BASE_PATH || p.startsWith(BASE_PATH + '/'))) {
+      p = p.slice(BASE_PATH.length) || '/';
+    }
+    return p + window.location.search;
+  }
+
+  function isReservarLink(anchor) {
+    if (!anchor) return false;
+    const href = anchor.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || /^(?:mailto|tel|javascript):/i.test(href)) {
+      return false;
+    }
+    try {
+      const url = new URL(href, window.location.href);
+      if (url.origin !== window.location.origin) return false;
+      const expected = `${BASE_PATH}/reservar`;
+      return url.pathname === expected || url.pathname.startsWith(expected + '/');
+    } catch (_) {
+      return false;
+    }
+  }
 
   let activeIntent = null;
 
@@ -50,7 +75,7 @@
       item_price: intent.item_price || '',
       item_qty: intent.item_qty || 1,
       action_label: intent.action_label || '',
-      source_path: window.location.pathname + window.location.search,
+      source_path: currentSourcePath(),
       target_url: intent.target_url || '',
       theme: currentTheme(),
     });
@@ -215,7 +240,7 @@
       item_price: intent.item_price || '',
       item_qty: intent.item_qty || 1,
       action_label: intent.action_label || '',
-      source_path: window.location.pathname + window.location.search,
+      source_path: currentSourcePath(),
       target_url: intent.target_url || '',
       cart_summary: intent.cart_summary || readCartSummary(),
       theme: currentTheme(),
@@ -275,7 +300,7 @@
             item_price: addBtn.dataset.price ? `$${Number(addBtn.dataset.price).toLocaleString('es-MX')} MXN` : '',
             item_qty: qty,
             action_label: addBtn.textContent.trim(),
-            target_url: addBtn.dataset.url || '/tienda',
+            target_url: addBtn.dataset.url || `${BASE_PATH}/tienda`,
           });
           return;
         }
@@ -283,12 +308,13 @@
 
       // 1b. Enlaces de Agendar / Reservar / Comprar ahora (/reservar...)
       if (scopes.action_reservar_links) {
-        const resLink = e.target.closest('a[href^="/reservar"]');
+        const candidateLink = e.target.closest('a[href]');
+        const resLink = isReservarLink(candidateLink) ? candidateLink : null;
         if (resLink) {
           e.preventDefault();
           e.stopImmediatePropagation();
-          const href = resLink.getAttribute('href') || '/reservar';
-          const url = new URL(href, window.location.origin);
+          const href = resLink.getAttribute('href') || `${BASE_PATH}/reservar`;
+          const url = new URL(href, window.location.href);
           const servicio = url.searchParams.get('servicio');
           const modo = url.searchParams.get('modo');
           let itemName = servicio || '';
@@ -324,7 +350,7 @@
             intent_type: 'recurso_gratuito',
             item_name: 'Guía de 7 Micro-Rituales Matutinos',
             action_label: guideBtn.textContent.trim(),
-            target_url: window.location.pathname,
+            target_url: currentSourcePath(),
           });
           return;
         }
@@ -422,7 +448,7 @@
               intent_type: form.querySelector('input[name="intent_type"]')?.value || 'newsletter',
               item_name: form.querySelector('input[name="item_name"]')?.value || 'Suscripción y novedades Ukux Ulew',
               action_label: form.querySelector('input[name="action_label"]')?.value || 'Footer · Registrarme',
-              source_path: window.location.pathname + window.location.search,
+              source_path: currentSourcePath(),
               theme: currentTheme(),
             }),
           });

@@ -1,2 +1,2 @@
 <?php
-require '/var/www/framedev/app/router.php';
+require dirname(__DIR__, 2) . '/app/router.php';

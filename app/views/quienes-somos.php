@@ -15,14 +15,14 @@ ux_header(
         <em>Ukux Ulew</em> significa «Corazón de la Tierra». Nacimos en México para tender un puente honesto entre la nutrición clínica integrativa, el Ayurveda tradicional y los ritmos naturales del cuerpo.
       </p>
       <div class="hero-actions">
-        <a href="/reservar" class="btn btn-primary">Agendar Consulta</a>
+        <a href="<?= htmlspecialchars(ux_url('/reservar')) ?>" class="btn btn-primary">Agendar Consulta</a>
         <a href="#equipo" class="btn btn-outline">Conocer al Equipo</a>
       </div>
     </div>
 
     <div class="hero-media">
       <div class="hero-img-frame landscape">
-        <img src="/assets/images/quienes-hero.jpg" alt="Casa-Estudio Ukux Ulew con arquitectura orgánica, cerámica artesanal y luz natural">
+        <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/quienes-hero.jpg')) ?>" alt="Casa-Estudio Ukux Ulew con arquitectura orgánica, cerámica artesanal y luz natural">
       </div>
       <div class="floating-note">
         <div class="note-label">Corazón de la Tierra</div>
@@ -74,7 +74,7 @@ ux_header(
 
     <div class="grid-3">
       <article class="card team-card">
-        <div class="team-media"><img src="/assets/images/equipo-clara.jpg" alt="Dra. Clara Mendoza — Nutrición Holística"></div>
+        <div class="team-media"><img src="<?= htmlspecialchars(ux_asset_url('/assets/images/equipo-clara.jpg')) ?>" alt="Dra. Clara Mendoza — Nutrición Holística"></div>
         <div class="team-body">
           <div class="team-role">Fundadora &amp; Nutrición Holística</div>
           <h3>Dra. Clara Mendoza</h3>
@@ -82,7 +82,7 @@ ux_header(
         </div>
       </article>
       <article class="card team-card">
-        <div class="team-media"><img src="/assets/images/equipo-maya.jpg" alt="Dra. Maya Serrano — Ayurveda y Fitoterapia"></div>
+        <div class="team-media"><img src="<?= htmlspecialchars(ux_asset_url('/assets/images/equipo-maya.jpg')) ?>" alt="Dra. Maya Serrano — Ayurveda y Fitoterapia"></div>
         <div class="team-body">
           <div class="team-role">Ayurveda &amp; Fitoterapia</div>
           <h3>Dra. Maya Serrano</h3>
@@ -90,7 +90,7 @@ ux_header(
         </div>
       </article>
       <article class="card team-card">
-        <div class="team-media"><img src="/assets/images/equipo-ines.jpg" alt="Inés Valdivia — Yoga Restaurativo y Pranayama"></div>
+        <div class="team-media"><img src="<?= htmlspecialchars(ux_asset_url('/assets/images/equipo-ines.jpg')) ?>" alt="Inés Valdivia — Yoga Restaurativo y Pranayama"></div>
         <div class="team-body">
           <div class="team-role">Yoga Restaurativo &amp; Pranayama</div>
           <h3>Inés Valdivia</h3>
@@ -105,7 +105,7 @@ ux_header(
 <section class="section section-alt">
   <div class="container grid-2">
     <div class="hero-img-frame landscape">
-      <img src="/assets/images/quienes-espacio.jpg" alt="Casa-Estudio Ukux Ulew en Roma Norte, Ciudad de México">
+      <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/quienes-espacio.jpg')) ?>" alt="Casa-Estudio Ukux Ulew en Roma Norte, Ciudad de México">
     </div>
     <div>
       <span class="eyebrow">03 / Casa-Estudio CDMX</span>
@@ -113,7 +113,7 @@ ux_header(
       <p class="lead mb-md">
         Ubicada en <strong><?= UX_BRAND['address'] ?></strong>, nuestra casa reúne consultorios de nutrición y Ayurveda, sala íntima de yoga y boticario físico donde puedes conocer y probar nuestras formulaciones.
       </p>
-      <a href="/contacto" class="link-arrow">Ver ubicación y horarios <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+      <a href="<?= htmlspecialchars(ux_url('/contacto')) ?>" class="link-arrow">Ver ubicación y horarios <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
     </div>
   </div>
 </section>

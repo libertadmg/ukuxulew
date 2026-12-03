@@ -9,7 +9,7 @@ ux_header(
 <section class="hero section-main">
   <div class="container">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
-      <a href="/">Inicio</a> <span>/</span> <a href="/servicios">Servicios</a> <span>/</span> <span>Yoga</span>
+      <a href="<?= htmlspecialchars(ux_url('/')) ?>">Inicio</a> <span>/</span> <a href="<?= htmlspecialchars(ux_url('/servicios')) ?>">Servicios</a> <span>/</span> <span>Yoga</span>
     </nav>
 
     <div class="hero-grid">
@@ -20,14 +20,14 @@ ux_header(
           Prácticas lentas y respetuosas que priorizan el aliento (Pranayama), la movilidad articular y la regulación del sistema nervioso en nuestra sala de Roma Norte y en directo online.
         </p>
         <div class="hero-actions">
-          <a href="/reservar?servicio=Clase+de+Prueba+de+Yoga" class="btn btn-primary">Reservar Clase de Prueba</a>
+          <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Clase+de+Prueba+de+Yoga')) ?>" class="btn btn-primary">Reservar Clase de Prueba</a>
           <a href="#horarios" class="btn btn-outline">Ver Horarios</a>
         </div>
       </div>
 
       <div class="hero-media">
         <div class="hero-img-frame landscape">
-          <img src="/assets/images/yoga-hero.jpg" alt="Estudio minimalista de yoga con esterilla de lino natural y luz cálida de mañana">
+          <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/yoga-hero.jpg')) ?>" alt="Estudio minimalista de yoga con esterilla de lino natural y luz cálida de mañana">
         </div>
       </div>
     </div>
@@ -102,7 +102,7 @@ ux_header(
         <ul class="plan-features">
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Tapete, bolsters de lino e infusión tibia incluidos</span></li>
         </ul>
-        <a href="/reservar?servicio=Clase+de+Prueba+de+Yoga" class="btn btn-outline btn-full">Reservar Clase</a>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Clase+de+Prueba+de+Yoga')) ?>" class="btn btn-outline btn-full">Reservar Clase</a>
       </article>
 
       <article class="card plan-card featured">
@@ -116,7 +116,7 @@ ux_header(
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Biblioteca con +60 prácticas y audios de Pranayama</span></li>
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>10% de cortesía en talleres y retiros Ukux Ulew</span></li>
         </ul>
-        <a href="/reservar?servicio=Membres%C3%ADa+Ukux+Ilimitada" class="btn btn-primary btn-full">Unirme a la Membresía</a>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Membres%C3%ADa+Ukux+Ilimitada')) ?>" class="btn btn-primary btn-full">Unirme a la Membresía</a>
       </article>
 
       <article class="card plan-card">
@@ -128,7 +128,7 @@ ux_header(
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Válido para Hatha, Yin y Pranayama</span></li>
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Reprogramación libre con 12 h de aviso</span></li>
         </ul>
-        <a href="/reservar?servicio=Bono+8+Clases+de+Yoga" class="btn btn-outline btn-full">Adquirir Bono</a>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Bono+8+Clases+de+Yoga')) ?>" class="btn btn-outline btn-full">Adquirir Bono</a>
       </article>
     </div>
   </div>

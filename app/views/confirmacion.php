@@ -62,9 +62,9 @@ if (!str_starts_with($sourcePath, '/')) {
       <?php endif; ?>
 
       <div class="btn-group btn-group-center mt-md">
-        <a href="<?= htmlspecialchars($sourcePath) ?>" class="btn btn-primary">Volver donde estaba</a>
-        <a href="/" class="btn btn-outline">Ir al Inicio</a>
-        <a href="/tienda" class="btn btn-outline">Explorar Tienda</a>
+        <a href="<?= htmlspecialchars(ux_url($sourcePath)) ?>" class="btn btn-primary">Volver donde estaba</a>
+        <a href="<?= htmlspecialchars(ux_url('/')) ?>" class="btn btn-outline">Ir al Inicio</a>
+        <a href="<?= htmlspecialchars(ux_url('/tienda')) ?>" class="btn btn-outline">Explorar Tienda</a>
       </div>
 
       <p class="meta-note mt-sm">

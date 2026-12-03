@@ -4,11 +4,33 @@
 
 (function () {
   const THEME_KEY = 'ukux_ulew_theme';
+  const BASE_PATH = (document.documentElement.dataset.basePath || '').replace(/\/+$/, '');
   const THEMES = {
     organico: 'Claro · Orgánico',
     nocturno: 'Oscuro · Santuario Nocturno',
     editorial: 'Editorial · Tierra & Cal'
   };
+
+  function uxUrl(path) {
+    if (!path) return BASE_PATH || '/';
+    if (/^(?:https?:)?\/\//i.test(path) || /^(?:mailto|tel|javascript|data):/i.test(path) || path.startsWith('#')) {
+      return path;
+    }
+    const clean = '/' + String(path).replace(/^\/+/, '');
+    if (BASE_PATH && (clean === BASE_PATH || clean.startsWith(BASE_PATH + '/'))) {
+      return clean;
+    }
+    return clean === '/' ? (BASE_PATH ? `${BASE_PATH}/` : '/') : `${BASE_PATH}${clean}`;
+  }
+
+  function stripBasePath(path) {
+    if (!path) return '';
+    const str = String(path);
+    if (BASE_PATH && (str === BASE_PATH || str.startsWith(BASE_PATH + '/'))) {
+      return str.slice(BASE_PATH.length) || '/';
+    }
+    return str;
+  }
 
   const CART_KEY = 'ukux_ulew_cart_mxn_v1';
   const FREE_SHIPPING_MIN = 1500;
@@ -63,7 +85,7 @@
     if (!THEMES[theme]) theme = 'organico';
     const link = document.getElementById('ux-theme-stylesheet');
     if (link) {
-      link.setAttribute('href', `/assets/css/themes/${theme}.css`);
+      link.setAttribute('href', uxUrl(`/assets/css/themes/${theme}.css`));
     }
     document.documentElement.setAttribute('data-theme', theme);
     try {
@@ -117,14 +139,14 @@
 
     const itemsHTML =
       cart.length === 0
-        ? '<p class="cart-empty-msg">Tu carrito botánico está vacío. Explora nuestras fórmulas en <a href="/tienda" class="text-link-primary">la tienda</a>.</p>'
+        ? `<p class="cart-empty-msg">Tu carrito botánico está vacío. Explora nuestras fórmulas en <a href="${uxUrl('/tienda')}" class="text-link-primary">la tienda</a>.</p>`
         : cart
             .map(
               (item) => `
           <div class="cart-item">
-            <img src="${item.image}" alt="${item.name}">
+            <img src="${uxUrl(item.image)}" alt="${item.name}">
             <div>
-              <h5><a href="${item.url || '/tienda'}">${item.name}</a></h5>
+              <h5><a href="${uxUrl(item.url || '/tienda')}">${item.name}</a></h5>
               <span class="cart-item-price">${formatMXN(item.price)}</span>
               <div class="cart-qty">
                 <button class="qty-btn" type="button" data-qty-delta="-1" data-id="${item.id}" aria-label="Disminuir">−</button>
@@ -196,8 +218,8 @@
         id: addBtn.dataset.id,
         name: addBtn.dataset.name,
         price: Number(addBtn.dataset.price),
-        image: addBtn.dataset.image,
-        url: addBtn.dataset.url || '/tienda',
+        image: stripBasePath(addBtn.dataset.image || ''),
+        url: stripBasePath(addBtn.dataset.url || '/tienda'),
         qty
       });
       return;

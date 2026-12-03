@@ -9,7 +9,7 @@ ux_header(
 <section class="section section-main section-pb-sm">
   <div class="container">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
-      <a href="/">Inicio</a> <span>/</span> <span>Servicios</span>
+      <a href="<?= htmlspecialchars(ux_url('/')) ?>">Inicio</a> <span>/</span> <span>Servicios</span>
     </nav>
 
     <div class="section-header">
@@ -20,65 +20,65 @@ ux_header(
 
     <div class="grid-2 grid-align-stretch">
       <article class="card card-interactive product-card">
-        <a href="/nutricion" class="product-media">
+        <a href="<?= htmlspecialchars(ux_url('/nutricion')) ?>" class="product-media">
           <span class="badge badge-accent">Pilar Principal</span>
-          <img src="/assets/images/hero-nutricion.jpg" alt="Nutrición Holística Ukux Ulew">
+          <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/hero-nutricion.jpg')) ?>" alt="Nutrición Holística Ukux Ulew">
         </a>
         <div class="product-body">
           <div class="product-cat">Alimentación &amp; Microbiota</div>
-          <h2 class="product-title"><a href="/nutricion">Nutrición Holística</a></h2>
+          <h2 class="product-title"><a href="<?= htmlspecialchars(ux_url('/nutricion')) ?>">Nutrición Holística</a></h2>
           <p class="product-desc">Consultas 1 a 1 bio-individuales, Programa Raíz de 12 semanas y protocolos de reinicio digestivo y detox ayurvédico.</p>
           <div class="product-footer">
             <span class="product-price">Desde <?= ux_mxn(1950) ?></span>
-            <a href="/nutricion" class="btn btn-primary btn-sm">Explorar Nutrición</a>
+            <a href="<?= htmlspecialchars(ux_url('/nutricion')) ?>" class="btn btn-primary btn-sm">Explorar Nutrición</a>
           </div>
         </div>
       </article>
 
       <article class="card card-interactive product-card">
-        <a href="/servicios/ayurveda" class="product-media">
+        <a href="<?= htmlspecialchars(ux_url('/servicios/ayurveda')) ?>" class="product-media">
           <span class="badge">Medicina Ancestral</span>
-          <img src="/assets/images/ayurveda-hero.jpg" alt="Ayurveda Ukux Ulew">
+          <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/ayurveda-hero.jpg')) ?>" alt="Ayurveda Ukux Ulew">
         </a>
         <div class="product-body">
           <div class="product-cat">Doshas &amp; Terapias</div>
-          <h2 class="product-title"><a href="/servicios/ayurveda">Ayurveda</a></h2>
+          <h2 class="product-title"><a href="<?= htmlspecialchars(ux_url('/servicios/ayurveda')) ?>">Ayurveda</a></h2>
           <p class="product-desc">Lectura constitucional (Vata, Pitta, Kapha), masaje Abhyanga &amp; Shirodhara y protocolos estacionales Ritucharya.</p>
           <div class="product-footer">
             <span class="product-price">Desde <?= ux_mxn(1850) ?></span>
-            <a href="/servicios/ayurveda" class="btn btn-primary btn-sm">Ver Ayurveda</a>
+            <a href="<?= htmlspecialchars(ux_url('/servicios/ayurveda')) ?>" class="btn btn-primary btn-sm">Ver Ayurveda</a>
           </div>
         </div>
       </article>
 
       <article class="card card-interactive product-card">
-        <a href="/servicios/yoga" class="product-media">
+        <a href="<?= htmlspecialchars(ux_url('/servicios/yoga')) ?>" class="product-media">
           <span class="badge">Presencial &amp; Online</span>
-          <img src="/assets/images/yoga-hero.jpg" alt="Yoga Consciente Ukux Ulew">
+          <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/yoga-hero.jpg')) ?>" alt="Yoga Consciente Ukux Ulew">
         </a>
         <div class="product-body">
           <div class="product-cat">Movimiento &amp; Pranayama</div>
-          <h2 class="product-title"><a href="/servicios/yoga">Yoga Consciente</a></h2>
+          <h2 class="product-title"><a href="<?= htmlspecialchars(ux_url('/servicios/yoga')) ?>">Yoga Consciente</a></h2>
           <p class="product-desc">Clases en grupos reducidos de Hatha Orgánico, Yin restaurativo, respiración guiada y yoga terapéutico 1 a 1.</p>
           <div class="product-footer">
             <span class="product-price">Desde <?= ux_mxn(380) ?></span>
-            <a href="/servicios/yoga" class="btn btn-primary btn-sm">Ver Yoga</a>
+            <a href="<?= htmlspecialchars(ux_url('/servicios/yoga')) ?>" class="btn btn-primary btn-sm">Ver Yoga</a>
           </div>
         </div>
       </article>
 
       <article class="card card-interactive product-card">
-        <a href="/servicios/habitos-rutinas" class="product-media">
+        <a href="<?= htmlspecialchars(ux_url('/servicios/habitos-rutinas')) ?>" class="product-media">
           <span class="badge">Dinacharya</span>
-          <img src="/assets/images/habitos-hero.jpg" alt="Hábitos y Rutinas Ukux Ulew">
+          <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/habitos-hero.jpg')) ?>" alt="Hábitos y Rutinas Ukux Ulew">
         </a>
         <div class="product-body">
           <div class="product-cat">Coaching &amp; Sueño</div>
-          <h2 class="product-title"><a href="/servicios/habitos-rutinas">Hábitos y Rutinas</a></h2>
+          <h2 class="product-title"><a href="<?= htmlspecialchars(ux_url('/servicios/habitos-rutinas')) ?>">Hábitos y Rutinas</a></h2>
           <p class="product-desc">Auditoría de ritmos circadianos, programa de 21 días Dinacharya realista y mentoring de salud integral.</p>
           <div class="product-footer">
             <span class="product-price">Desde <?= ux_mxn(1750) ?></span>
-            <a href="/servicios/habitos-rutinas" class="btn btn-primary btn-sm">Ver Hábitos</a>
+            <a href="<?= htmlspecialchars(ux_url('/servicios/habitos-rutinas')) ?>" class="btn btn-primary btn-sm">Ver Hábitos</a>
           </div>
         </div>
       </article>

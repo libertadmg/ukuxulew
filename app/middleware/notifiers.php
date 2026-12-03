@@ -282,7 +282,7 @@ function ux_mw_send_via_smtp_attempt(array $s, array $mail, string $connectIp, i
         return ['ok' => false, 'retryable' => true, 'error' => "Saludo inesperado: " . trim($greeting)];
     }
 
-    $ehloHost = $_SERVER['SERVER_NAME'] ?? 'ukuxulew.com';
+    $ehloHost = $_SERVER['SERVER_NAME'] ?? ($_SERVER['HTTP_HOST'] ?? 'localhost');
     [$ok, , $resp] = ux_mw_smtp_cmd($fp, "EHLO {$ehloHost}", [250]);
     if (!$ok) {
         fclose($fp);

@@ -19,8 +19,8 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
         En Ukux Ulew acompañamos tu salud integral uniendo nutrición holística bio-individual, medicina ayurvédica, yoga consciente y rituales cotidianos diseñados para perdurar.
       </p>
       <div class="hero-actions">
-        <a href="/reservar?servicio=Consulta+Nutricional+Inicial" class="btn btn-primary">Agendar Consulta</a>
-        <a href="/nutricion" class="btn btn-outline">Explorar Nutrición</a>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Consulta+Nutricional+Inicial')) ?>" class="btn btn-primary">Agendar Consulta</a>
+        <a href="<?= htmlspecialchars(ux_url('/nutricion')) ?>" class="btn btn-outline">Explorar Nutrición</a>
       </div>
       <div class="hero-meta">
         <div class="hero-meta-item">
@@ -40,7 +40,7 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
 
     <div class="hero-media">
       <div class="hero-img-frame arch">
-        <img src="/assets/images/hero-inicio.jpg" alt="Alimentos botánicos orgánicos, higos frescos, hierbas y matcha ceremonial en cerámica artesanal">
+        <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/hero-inicio.jpg')) ?>" alt="Alimentos botánicos orgánicos, higos frescos, hierbas y matcha ceremonial en cerámica artesanal">
       </div>
       <div class="floating-note">
         <div class="note-label">Ritual Ukux Ulew</div>
@@ -63,9 +63,9 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
           Entendemos el alimento como medicina cotidiana. Combinamos nutrición clínica integrativa con principios ayurvédicos y cocina de temporada para restaurar tu microbiota, tu energía y tu equilibrio hormonal.
         </p>
         <div class="link-group">
-          <a href="/nutricion" class="link-arrow">Ver metodología <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-          <a href="/nutricion/planes" class="link-arrow">Planes 1 a 1 <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-          <a href="/nutricion/programas" class="link-arrow">Programas Detox <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          <a href="<?= htmlspecialchars(ux_url('/nutricion')) ?>" class="link-arrow">Ver metodología <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          <a href="<?= htmlspecialchars(ux_url('/nutricion/planes')) ?>" class="link-arrow">Planes 1 a 1 <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          <a href="<?= htmlspecialchars(ux_url('/nutricion/programas')) ?>" class="link-arrow">Programas Detox <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
         </div>
       </div>
     </div>
@@ -99,7 +99,7 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
         <h2 class="section-title">Cuatro caminos hacia el <em>equilibrio</em></h2>
         <p class="lead">Unimos disciplinas complementarias para sostener la claridad mental, el movimiento armónico y la calma cotidiana.</p>
       </div>
-      <a href="/servicios" class="btn btn-outline btn-sm">Ver todos los servicios</a>
+      <a href="<?= htmlspecialchars(ux_url('/servicios')) ?>" class="btn btn-outline btn-sm">Ver todos los servicios</a>
     </div>
 
     <div class="grid-4">
@@ -109,7 +109,7 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
         </div>
         <h3>Ayurveda</h3>
         <p>Consultas constitucionales de Doshas, fitoterapia botánica y terapias Abhyanga para armonizar cuerpo y mente.</p>
-        <a href="/servicios/ayurveda" class="link-arrow">Descubrir <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <a href="<?= htmlspecialchars(ux_url('/servicios/ayurveda')) ?>" class="link-arrow">Descubrir <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
       </article>
 
       <article class="card card-interactive pillar-card">
@@ -118,7 +118,7 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
         </div>
         <h3>Yoga Consciente</h3>
         <p>Clases presenciales en Roma Norte, sesiones en vivo online y yoga terapéutico enfocado en regular tu sistema nervioso.</p>
-        <a href="/servicios/yoga" class="link-arrow">Descubrir <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <a href="<?= htmlspecialchars(ux_url('/servicios/yoga')) ?>" class="link-arrow">Descubrir <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
       </article>
 
       <article class="card card-interactive pillar-card">
@@ -127,7 +127,7 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
         </div>
         <h3>Hábitos y Rutinas</h3>
         <p>Coaching de Dinacharya, higiene del sueño y micro-rituales realistas que transforman tu semana laboral.</p>
-        <a href="/servicios/habitos-rutinas" class="link-arrow">Descubrir <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <a href="<?= htmlspecialchars(ux_url('/servicios/habitos-rutinas')) ?>" class="link-arrow">Descubrir <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
       </article>
 
       <article class="card card-interactive pillar-card">
@@ -136,7 +136,7 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
         </div>
         <h3>Retiros Presenciales</h3>
         <p>Inmersiones de 4 días en Valle de Bravo, Oaxaca y Tepoztlán con cocina medicinal y silencio en naturaleza.</p>
-        <a href="/retiros" class="link-arrow">Descubrir <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <a href="<?= htmlspecialchars(ux_url('/retiros')) ?>" class="link-arrow">Descubrir <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
       </article>
     </div>
   </div>
@@ -151,19 +151,19 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
         <h2 class="section-title">Selección de la <em>Tienda Botánica</em></h2>
         <p class="lead">Formulaciones en lotes pequeños con ingredientes orgánicos certificados y envío a todo México.</p>
       </div>
-      <a href="/tienda" class="btn btn-outline">Ver toda la tienda</a>
+      <a href="<?= htmlspecialchars(ux_url('/tienda')) ?>" class="btn btn-outline">Ver toda la tienda</a>
     </div>
 
     <div class="grid-3">
       <?php foreach ($featuredProducts as $slug): $p = $UX_PRODUCTS[$slug]; ?>
       <article class="card card-interactive product-card">
-        <a href="/tienda/<?= $p['slug'] ?>" class="product-media">
+        <a href="<?= htmlspecialchars(ux_url('/tienda/' . $p['slug'])) ?>" class="product-media">
           <span class="badge <?= $p['badge_accent'] ? 'badge-accent' : '' ?>"><?= htmlspecialchars($p['badge']) ?></span>
-          <img src="<?= $p['image'] ?>" alt="<?= htmlspecialchars($p['name']) ?>">
+          <img src="<?= htmlspecialchars(ux_asset_url($p['image'])) ?>" alt="<?= htmlspecialchars($p['name']) ?>">
         </a>
         <div class="product-body">
           <div class="product-cat"><?= htmlspecialchars($p['category_label']) ?></div>
-          <h3 class="product-title"><a href="/tienda/<?= $p['slug'] ?>"><?= htmlspecialchars($p['name']) ?></a></h3>
+          <h3 class="product-title"><a href="<?= htmlspecialchars(ux_url('/tienda/' . $p['slug'])) ?>"><?= htmlspecialchars($p['name']) ?></a></h3>
           <p class="product-desc"><?= htmlspecialchars($p['short_desc']) ?></p>
           <div class="product-footer">
             <span class="product-price"><?= ux_mxn($p['price']) ?></span>
@@ -174,8 +174,8 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
               data-id="<?= $p['slug'] ?>"
               data-name="<?= htmlspecialchars($p['name']) ?>"
               data-price="<?= $p['price'] ?>"
-              data-image="<?= $p['image'] ?>"
-              data-url="/tienda/<?= $p['slug'] ?>"
+              data-image="<?= htmlspecialchars(ux_asset_url($p['image'])) ?>"
+              data-url="<?= htmlspecialchars(ux_url('/tienda/' . $p['slug'])) ?>"
             >Añadir</button>
           </div>
         </div>
@@ -190,7 +190,7 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
   <div class="container">
     <article class="card retreat-card">
       <div class="retreat-media">
-        <img src="<?= $nextRetreat['image'] ?>" alt="<?= htmlspecialchars($nextRetreat['name']) ?>">
+        <img src="<?= htmlspecialchars(ux_asset_url($nextRetreat['image'])) ?>" alt="<?= htmlspecialchars($nextRetreat['name']) ?>">
       </div>
       <div class="retreat-content">
         <span class="eyebrow">Próximo Retiro &bull; <?= htmlspecialchars($nextRetreat['dates']) ?></span>
@@ -202,8 +202,8 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
           <span class="text-accent-strong">&bull; <?= htmlspecialchars($nextRetreat['badge']) ?></span>
         </div>
         <div class="btn-group">
-          <a href="/retiros/<?= $nextRetreat['slug'] ?>" class="btn btn-primary">Ver detalles del retiro</a>
-          <a href="/reservar?servicio=<?= urlencode($nextRetreat['name']) ?>" class="btn btn-outline">Reservar plaza</a>
+          <a href="<?= htmlspecialchars(ux_url('/retiros/' . $nextRetreat['slug'])) ?>" class="btn btn-primary">Ver detalles del retiro</a>
+          <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=' . urlencode($nextRetreat['name']))) ?>" class="btn btn-outline">Reservar plaza</a>
         </div>
       </div>
     </article>
@@ -257,7 +257,7 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
       <span class="eyebrow eyebrow-center">Tu Primer Paso</span>
       <h2 class="section-title">Comienza tu proceso de <em>salud integral</em></h2>
       <p class="lead">Agenda una consulta inicial de 90 minutos ($1,950 MXN) y recibe tu mapa nutricional bio-individual.</p>
-      <a href="/reservar?servicio=Consulta+Nutricional+Inicial" class="btn btn-accent">Agendar Consulta Inicial</a>
+      <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Consulta+Nutricional+Inicial')) ?>" class="btn btn-accent">Agendar Consulta Inicial</a>
     </div>
   </div>
 </section>

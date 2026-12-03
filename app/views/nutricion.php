@@ -9,9 +9,9 @@ ux_header(
 <section class="hero section-main">
   <div class="container">
     <div class="subnav-bar" aria-label="Subsecciones de Nutrición">
-      <a href="/nutricion" class="filter-pill active">Resumen Nutrición</a>
-      <a href="/nutricion/planes" class="filter-pill">Planes 1 a 1</a>
-      <a href="/nutricion/programas" class="filter-pill">Programas Detox &amp; Ayurveda</a>
+      <a href="<?= htmlspecialchars(ux_url('/nutricion')) ?>" class="filter-pill active">Resumen Nutrición</a>
+      <a href="<?= htmlspecialchars(ux_url('/nutricion/planes')) ?>" class="filter-pill">Planes 1 a 1</a>
+      <a href="<?= htmlspecialchars(ux_url('/nutricion/programas')) ?>" class="filter-pill">Programas Detox &amp; Ayurveda</a>
     </div>
 
     <div class="hero-grid">
@@ -22,14 +22,14 @@ ux_header(
           Dejamos atrás las dietas restrictivas para enfocarnos en tu bio-individualidad, el equilibrio de tu microbiota y el poder antiinflamatorio de la cocina real y estacional.
         </p>
         <div class="hero-actions">
-          <a href="/nutricion/planes" class="btn btn-primary">Ver Planes 1 a 1</a>
-          <a href="/nutricion/programas" class="btn btn-outline">Explorar Programas Detox</a>
+          <a href="<?= htmlspecialchars(ux_url('/nutricion/planes')) ?>" class="btn btn-primary">Ver Planes 1 a 1</a>
+          <a href="<?= htmlspecialchars(ux_url('/nutricion/programas')) ?>" class="btn btn-outline">Explorar Programas Detox</a>
         </div>
       </div>
 
       <div class="hero-media">
         <div class="hero-img-frame landscape">
-          <img src="/assets/images/hero-nutricion.jpg" alt="Bowl orgánico de temporada con vegetales asados, semillas germinadas y hierbas frescas">
+          <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/hero-nutricion.jpg')) ?>" alt="Bowl orgánico de temporada con vegetales asados, semillas germinadas y hierbas frescas">
         </div>
       </div>
     </div>
@@ -84,8 +84,8 @@ ux_header(
         <h3>Planes de Alimentación y Consultas 1 a 1</h3>
         <p>Acompañamiento clínico individual en CDMX u online: desde una Consulta Nutricional Inicial ($1,950 MXN) hasta nuestro Programa Raíz de 12 Semanas ($7,800 MXN).</p>
         <div class="btn-group">
-          <a href="/nutricion/planes" class="btn btn-primary btn-sm">Ver Planes 1 a 1</a>
-          <a href="/reservar?servicio=Consulta+Nutricional+Inicial" class="btn btn-outline btn-sm">Agendar ahora</a>
+          <a href="<?= htmlspecialchars(ux_url('/nutricion/planes')) ?>" class="btn btn-primary btn-sm">Ver Planes 1 a 1</a>
+          <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Consulta+Nutricional+Inicial')) ?>" class="btn btn-outline btn-sm">Agendar ahora</a>
         </div>
       </article>
 
@@ -94,8 +94,8 @@ ux_header(
         <h3>Programas Detox y Nutrición Ayurvédica</h3>
         <p>Protocolos enfocados de 14 días a 8 semanas para desinflamar, reiniciar tu microbiota y renovar tu energía con menús de kitchari, caldos e infusiones (desde $2,950 MXN).</p>
         <div class="btn-group">
-          <a href="/nutricion/programas" class="btn btn-primary btn-sm">Ver Programas Detox</a>
-          <a href="/reservar?servicio=Reinicio+Digestivo+6+Semanas" class="btn btn-outline btn-sm">Inscribirme</a>
+          <a href="<?= htmlspecialchars(ux_url('/nutricion/programas')) ?>" class="btn btn-primary btn-sm">Ver Programas Detox</a>
+          <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Reinicio+Digestivo+6+Semanas')) ?>" class="btn btn-outline btn-sm">Inscribirme</a>
         </div>
       </article>
     </div>
@@ -117,10 +117,10 @@ ux_header(
         <span class="chip">Salud de la microbiota</span>
         <span class="chip">Alimentación consciente</span>
       </div>
-      <a href="/reservar?servicio=Consulta+Nutricional+Inicial" class="btn btn-primary">Hablar sobre mi caso</a>
+      <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Consulta+Nutricional+Inicial')) ?>" class="btn btn-primary">Hablar sobre mi caso</a>
     </div>
     <div class="hero-img-frame landscape">
-      <img src="/assets/images/consulta-nutricion.jpg" alt="Mesa de consulta holística con cuaderno de lino, taza de cerámica terracota y hierbas botánicas">
+      <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/consulta-nutricion.jpg')) ?>" alt="Mesa de consulta holística con cuaderno de lino, taza de cerámica terracota y hierbas botánicas">
     </div>
   </div>
 </section>

@@ -3,19 +3,12 @@
  * Ukux Ulew — Enrutador centralizado para el árbol completo de rutas limpias
  */
 
+require_once __DIR__ . '/url.php';
 require_once __DIR__ . '/data.php';
 require_once __DIR__ . '/middleware/intent_middleware.php';
 require_once __DIR__ . '/layout.php';
 
-$rawPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
-$path = '/' . trim($rawPath, '/');
-if ($path === '/index.php') {
-    $path = '/';
-}
-// Normalize trailing /index.php if accessed via physical directory shim
-if (str_ends_with($path, '/index.php')) {
-    $path = substr($path, 0, -10) ?: '/';
-}
+$path = ux_request_path();
 
 // Middleware de captura de intenciones (Hito de Lanzamiento Temprano)
 if (ux_mw_handle_request($path)) {
@@ -71,8 +64,8 @@ ux_header('Página no encontrada — Ukux Ulew', 'La página solicitada no exist
     <h1 class="display-title">Esta ruta no existe <em>todavía</em></h1>
     <p class="lead lead-center">Te invitamos a volver al inicio o explorar nuestras consultas de nutrición, servicios, retiros y tienda botánica.</p>
     <div class="btn-group btn-group-center">
-      <a href="/" class="btn btn-primary">Volver al Inicio</a>
-      <a href="/tienda" class="btn btn-outline">Ir a la Tienda</a>
+      <a href="<?= htmlspecialchars(ux_url('/')) ?>" class="btn btn-primary">Volver al Inicio</a>
+      <a href="<?= htmlspecialchars(ux_url('/tienda')) ?>" class="btn btn-outline">Ir a la Tienda</a>
     </div>
   </div>
 </section>

@@ -53,12 +53,6 @@ function ux_stars(int $count = 5): string {
     return $out . '</div>';
 }
 
-function ux_asset_url(string $relativePath): string {
-    $full = dirname(__DIR__) . '/public' . $relativePath;
-    $v = is_file($full) ? (string) filemtime($full) : '1';
-    return $relativePath . '?v=' . $v;
-}
-
 function ux_header(string $title, string $description, string $activeSection = ''): void {
     $isNutricion = str_starts_with($activeSection, 'nutricion');
     $isServicios = str_starts_with($activeSection, 'servicios');
@@ -68,7 +62,7 @@ function ux_header(string $title, string $description, string $activeSection = '
         : 'organico';
     ?>
 <!DOCTYPE html>
-<html lang="es-MX" data-theme="<?= htmlspecialchars($requestedTheme) ?>">
+<html lang="es-MX" data-theme="<?= htmlspecialchars($requestedTheme) ?>" data-base-path="<?= htmlspecialchars(ux_base_path()) ?>">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -94,8 +88,9 @@ function ux_header(string $title, string $description, string $activeSection = '
         try { localStorage.setItem('ukux_ulew_theme', q); } catch (e) {}
       }
       document.documentElement.setAttribute('data-theme', active);
+      var basePath = document.documentElement.getAttribute('data-base-path') || '';
       var link = document.getElementById('ux-theme-stylesheet');
-      if (link) link.href = '/assets/css/themes/' + active + '.css';
+      if (link) link.href = basePath + '/assets/css/themes/' + active + '.css';
     })();
   </script>
 </head>
@@ -104,26 +99,26 @@ function ux_header(string $title, string $description, string $activeSection = '
   <!-- Navbar Global Sticky -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="<?= UX_BRAND['name'] ?> — Inicio">
+      <a href="<?= htmlspecialchars(ux_url('/')) ?>" class="brand-logo" aria-label="<?= UX_BRAND['name'] ?> — Inicio">
         <?= ux_logo_svg() ?>
       </a>
 
       <nav class="main-nav" aria-label="Navegación principal">
         <div class="nav-dropdown">
-          <a href="/nutricion" class="nav-link nav-link-featured <?= $isNutricion ? 'active' : '' ?>">
+          <a href="<?= htmlspecialchars(ux_url('/nutricion')) ?>" class="nav-link nav-link-featured <?= $isNutricion ? 'active' : '' ?>">
             <span>Nutrición</span>
             <svg class="icon icon-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
           </a>
           <div class="nav-dropdown-menu" role="menu">
-            <a href="/nutricion" class="dropdown-item <?= $activeSection === 'nutricion' ? 'active' : '' ?>">
+            <a href="<?= htmlspecialchars(ux_url('/nutricion')) ?>" class="dropdown-item <?= $activeSection === 'nutricion' ? 'active' : '' ?>">
               Nutrición Holística
               <small>Enfoque integral y método</small>
             </a>
-            <a href="/nutricion/planes" class="dropdown-item <?= $activeSection === 'nutricion-planes' ? 'active' : '' ?>">
+            <a href="<?= htmlspecialchars(ux_url('/nutricion/planes')) ?>" class="dropdown-item <?= $activeSection === 'nutricion-planes' ? 'active' : '' ?>">
               Planes 1 a 1
               <small>Consultas y acompañamiento</small>
             </a>
-            <a href="/nutricion/programas" class="dropdown-item <?= $activeSection === 'nutricion-programas' ? 'active' : '' ?>">
+            <a href="<?= htmlspecialchars(ux_url('/nutricion/programas')) ?>" class="dropdown-item <?= $activeSection === 'nutricion-programas' ? 'active' : '' ?>">
               Programas Detox &amp; Ayurveda
               <small>Protocolos digestivos guiados</small>
             </a>
@@ -131,40 +126,40 @@ function ux_header(string $title, string $description, string $activeSection = '
         </div>
 
         <div class="nav-dropdown">
-          <a href="/servicios" class="nav-link <?= $isServicios ? 'active' : '' ?>">
+          <a href="<?= htmlspecialchars(ux_url('/servicios')) ?>" class="nav-link <?= $isServicios ? 'active' : '' ?>">
             <span>Servicios</span>
             <svg class="icon icon-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
           </a>
           <div class="nav-dropdown-menu" role="menu">
-            <a href="/servicios" class="dropdown-item <?= $activeSection === 'servicios' ? 'active' : '' ?>">
+            <a href="<?= htmlspecialchars(ux_url('/servicios')) ?>" class="dropdown-item <?= $activeSection === 'servicios' ? 'active' : '' ?>">
               Todos los Servicios
               <small>Ecosistema de salud integral</small>
             </a>
-            <a href="/servicios/ayurveda" class="dropdown-item <?= $activeSection === 'servicios-ayurveda' ? 'active' : '' ?>">
+            <a href="<?= htmlspecialchars(ux_url('/servicios/ayurveda')) ?>" class="dropdown-item <?= $activeSection === 'servicios-ayurveda' ? 'active' : '' ?>">
               Ayurveda
               <small>Consultas Dosha y terapias</small>
             </a>
-            <a href="/servicios/yoga" class="dropdown-item <?= $activeSection === 'servicios-yoga' ? 'active' : '' ?>">
+            <a href="<?= htmlspecialchars(ux_url('/servicios/yoga')) ?>" class="dropdown-item <?= $activeSection === 'servicios-yoga' ? 'active' : '' ?>">
               Yoga
               <small>Presencial, online y terapéutico</small>
             </a>
-            <a href="/servicios/habitos-rutinas" class="dropdown-item <?= $activeSection === 'servicios-habitos' ? 'active' : '' ?>">
+            <a href="<?= htmlspecialchars(ux_url('/servicios/habitos-rutinas')) ?>" class="dropdown-item <?= $activeSection === 'servicios-habitos' ? 'active' : '' ?>">
               Hábitos y Rutinas
               <small>Coaching, Dinacharya y descanso</small>
             </a>
           </div>
         </div>
 
-        <a href="/retiros" class="nav-link <?= $activeSection === 'retiros' ? 'active' : '' ?>">Retiros</a>
-        <a href="/tienda" class="nav-link <?= $activeSection === 'tienda' ? 'active' : '' ?>">Tienda</a>
-        <a href="/filosofia" class="nav-link <?= $activeSection === 'filosofia' ? 'active' : '' ?>">Filosofía</a>
-        <a href="/quienes-somos" class="nav-link <?= $activeSection === 'quienes-somos' ? 'active' : '' ?>">Quiénes Somos</a>
-        <a href="/contacto" class="nav-link <?= $activeSection === 'contacto' ? 'active' : '' ?>">Contacto</a>
+        <a href="<?= htmlspecialchars(ux_url('/retiros')) ?>" class="nav-link <?= $activeSection === 'retiros' ? 'active' : '' ?>">Retiros</a>
+        <a href="<?= htmlspecialchars(ux_url('/tienda')) ?>" class="nav-link <?= $activeSection === 'tienda' ? 'active' : '' ?>">Tienda</a>
+        <a href="<?= htmlspecialchars(ux_url('/filosofia')) ?>" class="nav-link <?= $activeSection === 'filosofia' ? 'active' : '' ?>">Filosofía</a>
+        <a href="<?= htmlspecialchars(ux_url('/quienes-somos')) ?>" class="nav-link <?= $activeSection === 'quienes-somos' ? 'active' : '' ?>">Quiénes Somos</a>
+        <a href="<?= htmlspecialchars(ux_url('/contacto')) ?>" class="nav-link <?= $activeSection === 'contacto' ? 'active' : '' ?>">Contacto</a>
       </nav>
 
       <div class="header-actions">
         <?= ux_theme_switcher_markup('theme-switcher-desktop') ?>
-        <a href="/reservar" class="btn btn-primary btn-sm header-cta-desktop">Agendar Consulta</a>
+        <a href="<?= htmlspecialchars(ux_url('/reservar')) ?>" class="btn btn-primary btn-sm header-cta-desktop">Agendar Consulta</a>
         <button type="button" class="cart-btn" data-open-cart aria-label="Abrir carrito">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 7h12l-1 13H7L6 7z" />
@@ -201,8 +196,8 @@ function ux_related_block(array $productSlugs, string $retreatSlug, string $bgCl
             <p class="lead">Extiende los beneficios de tus sesiones con fórmulas de nuestro boticario y nuestras inmersiones presenciales.</p>
           </div>
           <div class="btn-group">
-            <a href="/tienda" class="btn btn-outline btn-sm">Ir a la Tienda</a>
-            <a href="/retiros" class="btn btn-primary btn-sm">Ver Retiros</a>
+            <a href="<?= htmlspecialchars(ux_url('/tienda')) ?>" class="btn btn-outline btn-sm">Ir a la Tienda</a>
+            <a href="<?= htmlspecialchars(ux_url('/retiros')) ?>" class="btn btn-primary btn-sm">Ver Retiros</a>
           </div>
         </div>
 
@@ -212,13 +207,13 @@ function ux_related_block(array $productSlugs, string $retreatSlug, string $bgCl
             $p = $UX_PRODUCTS[$slug];
           ?>
           <article class="card card-interactive product-card">
-            <a href="/tienda/<?= $p['slug'] ?>" class="product-media">
+            <a href="<?= htmlspecialchars(ux_url('/tienda/' . $p['slug'])) ?>" class="product-media">
               <span class="badge <?= $p['badge_accent'] ? 'badge-accent' : '' ?>"><?= htmlspecialchars($p['badge']) ?></span>
-              <img src="<?= $p['image'] ?>" alt="<?= htmlspecialchars($p['name']) ?>">
+              <img src="<?= htmlspecialchars(ux_asset_url($p['image'])) ?>" alt="<?= htmlspecialchars($p['name']) ?>">
             </a>
             <div class="product-body">
               <div class="product-cat"><?= htmlspecialchars($p['category_label']) ?></div>
-              <h3 class="product-title"><a href="/tienda/<?= $p['slug'] ?>"><?= htmlspecialchars($p['name']) ?></a></h3>
+              <h3 class="product-title"><a href="<?= htmlspecialchars(ux_url('/tienda/' . $p['slug'])) ?>"><?= htmlspecialchars($p['name']) ?></a></h3>
               <p class="product-desc"><?= htmlspecialchars($p['short_desc']) ?></p>
               <div class="product-footer">
                 <span class="product-price"><?= ux_mxn($p['price']) ?></span>
@@ -229,8 +224,8 @@ function ux_related_block(array $productSlugs, string $retreatSlug, string $bgCl
                   data-id="<?= $p['slug'] ?>"
                   data-name="<?= htmlspecialchars($p['name']) ?>"
                   data-price="<?= $p['price'] ?>"
-                  data-image="<?= $p['image'] ?>"
-                  data-url="/tienda/<?= $p['slug'] ?>"
+                  data-image="<?= htmlspecialchars(ux_asset_url($p['image'])) ?>"
+                  data-url="<?= htmlspecialchars(ux_url('/tienda/' . $p['slug'])) ?>"
                 >Añadir</button>
               </div>
             </div>
@@ -238,17 +233,17 @@ function ux_related_block(array $productSlugs, string $retreatSlug, string $bgCl
           <?php endforeach; ?>
 
           <article class="card card-interactive product-card">
-            <a href="/retiros/<?= $retreat['slug'] ?>" class="product-media">
+            <a href="<?= htmlspecialchars(ux_url('/retiros/' . $retreat['slug'])) ?>" class="product-media">
               <span class="badge badge-accent">Retiro Presencial</span>
-              <img src="<?= $retreat['image'] ?>" alt="<?= htmlspecialchars($retreat['name']) ?>">
+              <img src="<?= htmlspecialchars(ux_asset_url($retreat['image'])) ?>" alt="<?= htmlspecialchars($retreat['name']) ?>">
             </a>
             <div class="product-body">
               <div class="product-cat"><?= htmlspecialchars($retreat['dates']) ?></div>
-              <h3 class="product-title"><a href="/retiros/<?= $retreat['slug'] ?>"><?= htmlspecialchars($retreat['name']) ?></a></h3>
+              <h3 class="product-title"><a href="<?= htmlspecialchars(ux_url('/retiros/' . $retreat['slug'])) ?>"><?= htmlspecialchars($retreat['name']) ?></a></h3>
               <p class="product-desc"><?= htmlspecialchars($retreat['short_desc']) ?></p>
               <div class="product-footer">
                 <span class="product-price"><?= ux_mxn($retreat['price']) ?></span>
-                <a href="/retiros/<?= $retreat['slug'] ?>" class="btn btn-outline btn-sm">Ver retiro</a>
+                <a href="<?= htmlspecialchars(ux_url('/retiros/' . $retreat['slug'])) ?>" class="btn btn-outline btn-sm">Ver retiro</a>
               </div>
             </div>
           </article>
@@ -267,14 +262,14 @@ function ux_footer(string $activeSection = ''): void {
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="/" class="footer-logo" aria-label="<?= UX_BRAND['name'] ?>">
+          <a href="<?= htmlspecialchars(ux_url('/')) ?>" class="footer-logo" aria-label="<?= UX_BRAND['name'] ?>">
             <?= ux_logo_svg() ?>
           </a>
           <p class="footer-desc">
             Nutrición holística, Ayurveda y salud integral desde el corazón de la tierra. Recibe cartas mensuales con recetas medicinales y fechas de retiros.
           </p>
           <?php if (function_exists('ux_mw_scope_enabled') && ux_mw_scope_enabled('form_newsletter')): ?>
-          <form action="<?= htmlspecialchars(ux_mw_config()['api_endpoint'] ?? '/api/intencion') ?>" method="POST" class="newsletter-form" data-mw-contact-form aria-label="Registro por teléfono celular o correo electrónico">
+          <form action="<?= htmlspecialchars(ux_url(ux_mw_config()['api_endpoint'] ?? '/api/intencion')) ?>" method="POST" class="newsletter-form" data-mw-contact-form aria-label="Registro por teléfono celular o correo electrónico">
             <input type="hidden" name="stage" value="submit_footer_contact">
             <input type="hidden" name="scope" value="form_newsletter">
             <input type="hidden" name="intent_type" value="newsletter">
@@ -297,24 +292,24 @@ function ux_footer(string $activeSection = ''): void {
         <div class="footer-col">
           <h4>Servicios y Nutrición</h4>
           <ul class="footer-links">
-            <li><a href="/nutricion">Nutrición Holística</a></li>
-            <li><a href="/nutricion/planes">Planes 1 a 1</a></li>
-            <li><a href="/nutricion/programas">Programas Detox &amp; Ayurveda</a></li>
-            <li><a href="/servicios/ayurveda">Ayurveda</a></li>
-            <li><a href="/servicios/yoga">Yoga Consciente</a></li>
-            <li><a href="/servicios/habitos-rutinas">Hábitos y Rutinas</a></li>
+            <li><a href="<?= htmlspecialchars(ux_url('/nutricion')) ?>">Nutrición Holística</a></li>
+            <li><a href="<?= htmlspecialchars(ux_url('/nutricion/planes')) ?>">Planes 1 a 1</a></li>
+            <li><a href="<?= htmlspecialchars(ux_url('/nutricion/programas')) ?>">Programas Detox &amp; Ayurveda</a></li>
+            <li><a href="<?= htmlspecialchars(ux_url('/servicios/ayurveda')) ?>">Ayurveda</a></li>
+            <li><a href="<?= htmlspecialchars(ux_url('/servicios/yoga')) ?>">Yoga Consciente</a></li>
+            <li><a href="<?= htmlspecialchars(ux_url('/servicios/habitos-rutinas')) ?>">Hábitos y Rutinas</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Retiros y Tienda</h4>
           <ul class="footer-links">
-            <li><a href="/retiros">Catálogo de Retiros</a></li>
-            <li><a href="/retiros/silencio-y-tierra-valle-de-bravo">Silencio &amp; Tierra · Valle de Bravo</a></li>
-            <li><a href="/tienda">Tienda Botánica</a></li>
-            <li><a href="/filosofia">Filosofía y Saberes</a></li>
-            <li><a href="/quienes-somos">Quiénes Somos</a></li>
-            <li><a href="/reservar">Agendar Consulta</a></li>
+            <li><a href="<?= htmlspecialchars(ux_url('/retiros')) ?>">Catálogo de Retiros</a></li>
+            <li><a href="<?= htmlspecialchars(ux_url('/retiros/silencio-y-tierra-valle-de-bravo')) ?>">Silencio &amp; Tierra · Valle de Bravo</a></li>
+            <li><a href="<?= htmlspecialchars(ux_url('/tienda')) ?>">Tienda Botánica</a></li>
+            <li><a href="<?= htmlspecialchars(ux_url('/filosofia')) ?>">Filosofía y Saberes</a></li>
+            <li><a href="<?= htmlspecialchars(ux_url('/quienes-somos')) ?>">Quiénes Somos</a></li>
+            <li><a href="<?= htmlspecialchars(ux_url('/reservar')) ?>">Agendar Consulta</a></li>
           </ul>
         </div>
 
@@ -327,8 +322,8 @@ function ux_footer(string $activeSection = ''): void {
             <li class="footer-contact-item"><?= UX_BRAND['hours'] ?></li>
           </ul>
           <div class="social-row">
-            <a href="/contacto" class="social-btn" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.5" /></svg></a>
-            <a href="/contacto" class="social-btn" aria-label="Pinterest"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M10 17l2-7" /><path d="M9.5 11.5c0-2 1.5-3.5 3.5-3.5s3 1.2 3 2.8c0 1.8-1.2 3.2-2.7 3.2-.9 0-1.6-.5-1.8-1.2" /></svg></a>
+            <a href="<?= htmlspecialchars(ux_url('/contacto')) ?>" class="social-btn" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.5" /></svg></a>
+            <a href="<?= htmlspecialchars(ux_url('/contacto')) ?>" class="social-btn" aria-label="Pinterest"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M10 17l2-7" /><path d="M9.5 11.5c0-2 1.5-3.5 3.5-3.5s3 1.2 3 2.8c0 1.8-1.2 3.2-2.7 3.2-.9 0-1.6-.5-1.8-1.2" /></svg></a>
             <a href="<?= UX_BRAND['whatsapp'] ?>" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp"><svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20.5l1.5-4.9A8.4 8.4 0 1 1 21 11.5z" /></svg></a>
           </div>
         </div>
@@ -337,9 +332,9 @@ function ux_footer(string $activeSection = ''): void {
       <div class="footer-bottom">
         <span>&copy; 2026 <?= UX_BRAND['name'] ?>. Todos los derechos reservados. Precios en pesos mexicanos (MXN).</span>
         <div class="footer-legal">
-          <a href="/contacto#privacidad">Aviso de Privacidad</a>
-          <a href="/contacto#terminos">Términos y Condiciones</a>
-          <a href="/contacto#envios">Envíos en México</a>
+          <a href="<?= htmlspecialchars(ux_url('/contacto#privacidad')) ?>">Aviso de Privacidad</a>
+          <a href="<?= htmlspecialchars(ux_url('/contacto#terminos')) ?>">Términos y Condiciones</a>
+          <a href="<?= htmlspecialchars(ux_url('/contacto#envios')) ?>">Envíos en México</a>
         </div>
       </div>
     </div>
@@ -350,7 +345,7 @@ function ux_footer(string $activeSection = ''): void {
 
   <aside id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Menú móvil">
     <div class="drawer-header">
-      <a href="/" class="brand-logo brand-logo-sm" aria-label="<?= UX_BRAND['name'] ?>"><?= ux_logo_svg() ?></a>
+      <a href="<?= htmlspecialchars(ux_url('/')) ?>" class="brand-logo brand-logo-sm" aria-label="<?= UX_BRAND['name'] ?>"><?= ux_logo_svg() ?></a>
       <button type="button" class="icon-close-btn" data-close-overlay aria-label="Cerrar menú">&times;</button>
     </div>
     <div class="mobile-theme-block">
@@ -358,21 +353,21 @@ function ux_footer(string $activeSection = ''): void {
       <?= ux_theme_switcher_markup() ?>
     </div>
     <nav class="mobile-nav-links">
-      <a href="/nutricion" class="<?= $activeSection === 'nutricion' ? 'active' : '' ?>">Nutrición Holística</a>
-      <a href="/nutricion/planes" class="sub-link <?= $activeSection === 'nutricion-planes' ? 'active' : '' ?>">Planes 1 a 1</a>
-      <a href="/nutricion/programas" class="sub-link <?= $activeSection === 'nutricion-programas' ? 'active' : '' ?>">Programas Detox &amp; Ayurveda</a>
-      <a href="/servicios" class="<?= $activeSection === 'servicios' ? 'active' : '' ?>">Servicios</a>
-      <a href="/servicios/ayurveda" class="sub-link <?= $activeSection === 'servicios-ayurveda' ? 'active' : '' ?>">Ayurveda</a>
-      <a href="/servicios/yoga" class="sub-link <?= $activeSection === 'servicios-yoga' ? 'active' : '' ?>">Yoga</a>
-      <a href="/servicios/habitos-rutinas" class="sub-link <?= $activeSection === 'servicios-habitos' ? 'active' : '' ?>">Hábitos y Rutinas</a>
-      <a href="/retiros" class="<?= $activeSection === 'retiros' ? 'active' : '' ?>">Retiros</a>
-      <a href="/tienda" class="<?= $activeSection === 'tienda' ? 'active' : '' ?>">Tienda</a>
-      <a href="/filosofia" class="<?= $activeSection === 'filosofia' ? 'active' : '' ?>">Filosofía</a>
-      <a href="/quienes-somos" class="<?= $activeSection === 'quienes-somos' ? 'active' : '' ?>">Quiénes Somos</a>
-      <a href="/contacto" class="<?= $activeSection === 'contacto' ? 'active' : '' ?>">Contacto</a>
+      <a href="<?= htmlspecialchars(ux_url('/nutricion')) ?>" class="<?= $activeSection === 'nutricion' ? 'active' : '' ?>">Nutrición Holística</a>
+      <a href="<?= htmlspecialchars(ux_url('/nutricion/planes')) ?>" class="sub-link <?= $activeSection === 'nutricion-planes' ? 'active' : '' ?>">Planes 1 a 1</a>
+      <a href="<?= htmlspecialchars(ux_url('/nutricion/programas')) ?>" class="sub-link <?= $activeSection === 'nutricion-programas' ? 'active' : '' ?>">Programas Detox &amp; Ayurveda</a>
+      <a href="<?= htmlspecialchars(ux_url('/servicios')) ?>" class="<?= $activeSection === 'servicios' ? 'active' : '' ?>">Servicios</a>
+      <a href="<?= htmlspecialchars(ux_url('/servicios/ayurveda')) ?>" class="sub-link <?= $activeSection === 'servicios-ayurveda' ? 'active' : '' ?>">Ayurveda</a>
+      <a href="<?= htmlspecialchars(ux_url('/servicios/yoga')) ?>" class="sub-link <?= $activeSection === 'servicios-yoga' ? 'active' : '' ?>">Yoga</a>
+      <a href="<?= htmlspecialchars(ux_url('/servicios/habitos-rutinas')) ?>" class="sub-link <?= $activeSection === 'servicios-habitos' ? 'active' : '' ?>">Hábitos y Rutinas</a>
+      <a href="<?= htmlspecialchars(ux_url('/retiros')) ?>" class="<?= $activeSection === 'retiros' ? 'active' : '' ?>">Retiros</a>
+      <a href="<?= htmlspecialchars(ux_url('/tienda')) ?>" class="<?= $activeSection === 'tienda' ? 'active' : '' ?>">Tienda</a>
+      <a href="<?= htmlspecialchars(ux_url('/filosofia')) ?>" class="<?= $activeSection === 'filosofia' ? 'active' : '' ?>">Filosofía</a>
+      <a href="<?= htmlspecialchars(ux_url('/quienes-somos')) ?>" class="<?= $activeSection === 'quienes-somos' ? 'active' : '' ?>">Quiénes Somos</a>
+      <a href="<?= htmlspecialchars(ux_url('/contacto')) ?>" class="<?= $activeSection === 'contacto' ? 'active' : '' ?>">Contacto</a>
     </nav>
     <div class="drawer-cta">
-      <a href="/reservar" class="btn btn-primary btn-full">Agendar Consulta</a>
+      <a href="<?= htmlspecialchars(ux_url('/reservar')) ?>" class="btn btn-primary btn-full">Agendar Consulta</a>
     </div>
   </aside>
 
@@ -386,7 +381,7 @@ function ux_footer(string $activeSection = ''): void {
       <div class="summary-row"><span class="text-secondary">Subtotal</span><strong data-cart-subtotal>$0 MXN</strong></div>
       <div class="summary-row"><span class="text-secondary">Envío (cortesía desde $1,500 MXN)</span><span data-cart-shipping>Cortesía</span></div>
       <div class="summary-row summary-total"><span>Total</span><span data-cart-total>$0 MXN</span></div>
-      <a href="/reservar?modo=pedido" class="btn btn-primary btn-full">Ir al Checkout Unificado</a>
+      <a href="<?= htmlspecialchars(ux_url('/reservar?modo=pedido')) ?>" class="btn btn-primary btn-full">Ir al Checkout Unificado</a>
     </div>
   </aside>
 

@@ -25,14 +25,14 @@ ux_header(
       </div>
 
       <div class="hero-actions">
-        <a href="/tienda" class="btn btn-primary">Explorar Tienda Botánica</a>
-        <a href="/reservar?servicio=Consulta+Nutricional+Inicial" class="btn btn-outline">Agendar Consulta</a>
+        <a href="<?= htmlspecialchars(ux_url('/tienda')) ?>" class="btn btn-primary">Explorar Tienda Botánica</a>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Consulta+Nutricional+Inicial')) ?>" class="btn btn-outline">Agendar Consulta</a>
       </div>
     </div>
 
     <div class="hero-media">
       <div class="hero-img-frame arch">
-        <img src="/assets/images/filosofia-hero.jpg" alt="Hierbas medicinales secas, cerámica artesanal, miel natural cruda y hojas de salvia sobre lino cálido">
+        <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/filosofia-hero.jpg')) ?>" alt="Hierbas medicinales secas, cerámica artesanal, miel natural cruda y hojas de salvia sobre lino cálido">
       </div>
     </div>
   </div>
@@ -165,7 +165,7 @@ ux_header(
 <section class="section section-main">
   <div class="container filosofia-honey-grid">
     <div class="hero-img-frame">
-      <img src="/assets/images/filosofia-miel.jpg" alt="Miel orgánica cruda cayendo de un cucharón de madera sobre cerámica artesanal junto a cúrcuma y manzanilla">
+      <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/filosofia-miel.jpg')) ?>" alt="Miel orgánica cruda cayendo de un cucharón de madera sobre cerámica artesanal junto a cúrcuma y manzanilla">
     </div>
 
     <div>
@@ -208,9 +208,9 @@ ux_header(
         Te acompañamos a construir tu propio esquema de armonía mediante rutinas conscientes, limpiezas ayurvédicas respetuosas y procesos suaves de desintoxicación.
       </p>
       <div class="btn-group btn-group-center">
-        <a href="/servicios/habitos-rutinas" class="btn btn-primary">Explorar Hábitos y Rutinas</a>
-        <a href="/nutricion/programas" class="btn btn-outline">Ver Programas Detox</a>
-        <a href="/reservar?servicio=Consulta+Nutricional+Inicial" class="btn btn-accent">Agendar Consulta</a>
+        <a href="<?= htmlspecialchars(ux_url('/servicios/habitos-rutinas')) ?>" class="btn btn-primary">Explorar Hábitos y Rutinas</a>
+        <a href="<?= htmlspecialchars(ux_url('/nutricion/programas')) ?>" class="btn btn-outline">Ver Programas Detox</a>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Consulta+Nutricional+Inicial')) ?>" class="btn btn-accent">Agendar Consulta</a>
       </div>
     </div>
   </div>

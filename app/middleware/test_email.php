@@ -1,7 +1,7 @@
 <?php
 /**
  * Script CLI para probar el envío real de notificaciones por correo electrónico.
- * Uso: php /var/www/framedev/app/middleware/test_email.php
+ * Uso: php app/middleware/test_email.php
  */
 
 if (PHP_SAPI !== 'cli') {

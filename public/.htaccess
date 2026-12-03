@@ -3,7 +3,6 @@ Options -Indexes
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteBase /
 
     # No reescribir archivos estáticos reales ni el propio index.php
     RewriteCond %{REQUEST_FILENAME} -f

@@ -9,7 +9,7 @@ ux_header(
 <section class="hero section-main">
   <div class="container">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
-      <a href="/">Inicio</a> <span>/</span> <a href="/servicios">Servicios</a> <span>/</span> <span>Ayurveda</span>
+      <a href="<?= htmlspecialchars(ux_url('/')) ?>">Inicio</a> <span>/</span> <a href="<?= htmlspecialchars(ux_url('/servicios')) ?>">Servicios</a> <span>/</span> <span>Ayurveda</span>
     </nav>
 
     <div class="hero-grid">
@@ -20,14 +20,14 @@ ux_header(
           Evaluamos tu naturaleza única (Prakriti) y tus desequilibrios actuales (Vikriti) para armonizar digestión, descanso y sistema nervioso con alimentación, especias y terapias tibias.
         </p>
         <div class="hero-actions">
-          <a href="/reservar?servicio=Consulta+Constitucional+Ayurv%C3%A9dica" class="btn btn-primary">Agendar Consulta Ayurvédica</a>
+          <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Consulta+Constitucional+Ayurv%C3%A9dica')) ?>" class="btn btn-primary">Agendar Consulta Ayurvédica</a>
           <a href="#doshas" class="btn btn-outline">Conocer los Doshas</a>
         </div>
       </div>
 
       <div class="hero-media">
         <div class="hero-img-frame landscape">
-          <img src="/assets/images/ayurveda-hero.jpg" alt="Especias ayurvédicas, mortero de piedra, aceites en vidrio ámbar y flores secas">
+          <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/ayurveda-hero.jpg')) ?>" alt="Especias ayurvédicas, mortero de piedra, aceites en vidrio ámbar y flores secas">
         </div>
       </div>
     </div>
@@ -96,7 +96,7 @@ ux_header(
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Guía personalizada de especias y alimentos afines</span></li>
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Fórmula de infusiones y rutina diaria sugerida</span></li>
         </ul>
-        <a href="/reservar?servicio=Consulta+Constitucional+Ayurv%C3%A9dica" class="btn btn-outline btn-full">Reservar Sesión</a>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Consulta+Constitucional+Ayurv%C3%A9dica')) ?>" class="btn btn-outline btn-full">Reservar Sesión</a>
       </article>
 
       <article class="card plan-card featured">
@@ -110,7 +110,7 @@ ux_header(
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Relajación profunda del sistema nervioso y sueño</span></li>
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Infusión Agni tibia al finalizar en sala tranquila</span></li>
         </ul>
-        <a href="/reservar?servicio=Masaje+Abhyanga+y+Shirodhara" class="btn btn-primary btn-full">Reservar Terapia</a>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Masaje+Abhyanga+y+Shirodhara')) ?>" class="btn btn-primary btn-full">Reservar Terapia</a>
       </article>
 
       <article class="card plan-card">
@@ -123,7 +123,7 @@ ux_header(
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Recetario de kitchari medicinal y caldos restaurativos</span></li>
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Guía de automasaje diario y respiración calmante</span></li>
         </ul>
-        <a href="/reservar?servicio=Protocolo+Estacional+Ritucharya" class="btn btn-outline btn-full">Reservar Protocolo</a>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Protocolo+Estacional+Ritucharya')) ?>" class="btn btn-outline btn-full">Reservar Protocolo</a>
       </article>
     </div>
   </div>

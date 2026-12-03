@@ -9,13 +9,13 @@ ux_header(
 <section class="section section-main section-pb-sm">
   <div class="container">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
-      <a href="/">Inicio</a> <span>/</span> <a href="/nutricion">Nutrición</a> <span>/</span> <span>Planes 1 a 1</span>
+      <a href="<?= htmlspecialchars(ux_url('/')) ?>">Inicio</a> <span>/</span> <a href="<?= htmlspecialchars(ux_url('/nutricion')) ?>">Nutrición</a> <span>/</span> <span>Planes 1 a 1</span>
     </nav>
 
     <div class="subnav-bar">
-      <a href="/nutricion" class="filter-pill">Resumen Nutrición</a>
-      <a href="/nutricion/planes" class="filter-pill active">Planes 1 a 1</a>
-      <a href="/nutricion/programas" class="filter-pill">Programas Detox &amp; Ayurveda</a>
+      <a href="<?= htmlspecialchars(ux_url('/nutricion')) ?>" class="filter-pill">Resumen Nutrición</a>
+      <a href="<?= htmlspecialchars(ux_url('/nutricion/planes')) ?>" class="filter-pill active">Planes 1 a 1</a>
+      <a href="<?= htmlspecialchars(ux_url('/nutricion/programas')) ?>" class="filter-pill">Programas Detox &amp; Ayurveda</a>
     </div>
 
     <div class="section-header section-header-tight">
@@ -36,7 +36,7 @@ ux_header(
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Recomendación de infusiones, especias y rutinas digestivas</span></li>
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Dossier editorial digital entregado en 48 h</span></li>
         </ul>
-        <a href="/reservar?servicio=Consulta+Nutricional+Inicial" class="btn btn-outline btn-full">Reservar Consulta</a>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Consulta+Nutricional+Inicial')) ?>" class="btn btn-outline btn-full">Reservar Consulta</a>
       </article>
 
       <article class="card plan-card featured">
@@ -51,7 +51,7 @@ ux_header(
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Acompañamiento por WhatsApp entre sesiones</span></li>
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Protocolo de sueño, hábitos y 10% en Tienda Botánica</span></li>
         </ul>
-        <a href="/reservar?servicio=Programa+Ra%C3%ADz+%E2%80%94+12+Semanas" class="btn btn-primary btn-full">Reservar Programa Raíz</a>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Programa+Ra%C3%ADz+%E2%80%94+12+Semanas')) ?>" class="btn btn-primary btn-full">Reservar Programa Raíz</a>
       </article>
 
       <article class="card plan-card">
@@ -64,7 +64,7 @@ ux_header(
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Actualización de menú de acuerdo a la temporada</span></li>
           <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Ajuste de suplementación botánica y adaptógenos</span></li>
         </ul>
-        <a href="/reservar?servicio=Consulta+de+Seguimiento+Nutricional" class="btn btn-outline btn-full">Agendar Seguimiento</a>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Consulta+de+Seguimiento+Nutricional')) ?>" class="btn btn-outline btn-full">Agendar Seguimiento</a>
       </article>
     </div>
   </div>

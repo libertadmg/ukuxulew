@@ -84,7 +84,7 @@ ux_header(
         </div>
 
         <div class="hero-img-frame landscape">
-          <img src="/assets/images/contacto-recepcion.jpg" alt="Recepción de la Casa-Estudio Ukux Ulew en Roma Norte, CDMX">
+          <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/contacto-recepcion.jpg')) ?>" alt="Recepción de la Casa-Estudio Ukux Ulew en Roma Norte, CDMX">
         </div>
       </div>
     </div>

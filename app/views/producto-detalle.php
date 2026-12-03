@@ -13,12 +13,12 @@ $otherProducts = array_slice($otherProducts, 0, 3);
 <section class="section section-main section-pb-sm">
   <div class="container">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
-      <a href="/">Inicio</a> <span>/</span> <a href="/tienda">Tienda</a> <span>/</span> <span><?= htmlspecialchars($product['name']) ?></span>
+      <a href="<?= htmlspecialchars(ux_url('/')) ?>">Inicio</a> <span>/</span> <a href="<?= htmlspecialchars(ux_url('/tienda')) ?>">Tienda</a> <span>/</span> <span><?= htmlspecialchars($product['name']) ?></span>
     </nav>
 
     <div class="hero-grid grid-align-start">
       <div class="hero-img-frame landscape">
-        <img src="<?= $product['image'] ?>" alt="<?= htmlspecialchars($product['name']) ?>">
+        <img src="<?= htmlspecialchars(ux_asset_url($product['image'])) ?>" alt="<?= htmlspecialchars($product['name']) ?>">
       </div>
 
       <div>
@@ -42,10 +42,10 @@ $otherProducts = array_slice($otherProducts, 0, 3);
             data-id="<?= $product['slug'] ?>"
             data-name="<?= htmlspecialchars($product['name']) ?>"
             data-price="<?= $product['price'] ?>"
-            data-image="<?= $product['image'] ?>"
-            data-url="/tienda/<?= $product['slug'] ?>"
+            data-image="<?= htmlspecialchars(ux_asset_url($product['image'])) ?>"
+            data-url="<?= htmlspecialchars(ux_url('/tienda/' . $product['slug'])) ?>"
           >Añadir al carrito</button>
-          <a href="/reservar?modo=pedido" class="btn btn-outline">Comprar ahora</a>
+          <a href="<?= htmlspecialchars(ux_url('/reservar?modo=pedido')) ?>" class="btn btn-outline">Comprar ahora</a>
         </div>
 
         <div class="card info-box mb-sm">
@@ -74,23 +74,23 @@ $otherProducts = array_slice($otherProducts, 0, 3);
         <span class="eyebrow">Completa Tu Ritual</span>
         <h2 class="section-title">También te puede <em>acompañar</em></h2>
       </div>
-      <a href="/tienda" class="btn btn-outline btn-sm">Ver todo el catálogo</a>
+      <a href="<?= htmlspecialchars(ux_url('/tienda')) ?>" class="btn btn-outline btn-sm">Ver todo el catálogo</a>
     </div>
 
     <div class="grid-3">
       <?php foreach ($otherProducts as $p): ?>
       <article class="card card-interactive product-card">
-        <a href="/tienda/<?= $p['slug'] ?>" class="product-media">
+        <a href="<?= htmlspecialchars(ux_url('/tienda/' . $p['slug'])) ?>" class="product-media">
           <span class="badge <?= $p['badge_accent'] ? 'badge-accent' : '' ?>"><?= htmlspecialchars($p['badge']) ?></span>
-          <img src="<?= $p['image'] ?>" alt="<?= htmlspecialchars($p['name']) ?>">
+          <img src="<?= htmlspecialchars(ux_asset_url($p['image'])) ?>" alt="<?= htmlspecialchars($p['name']) ?>">
         </a>
         <div class="product-body">
           <div class="product-cat"><?= htmlspecialchars($p['category_label']) ?></div>
-          <h3 class="product-title"><a href="/tienda/<?= $p['slug'] ?>"><?= htmlspecialchars($p['name']) ?></a></h3>
+          <h3 class="product-title"><a href="<?= htmlspecialchars(ux_url('/tienda/' . $p['slug'])) ?>"><?= htmlspecialchars($p['name']) ?></a></h3>
           <p class="product-desc"><?= htmlspecialchars($p['short_desc']) ?></p>
           <div class="product-footer">
             <span class="product-price"><?= ux_mxn($p['price']) ?></span>
-            <a href="/tienda/<?= $p['slug'] ?>" class="btn btn-outline btn-sm">Ver producto</a>
+            <a href="<?= htmlspecialchars(ux_url('/tienda/' . $p['slug'])) ?>" class="btn btn-outline btn-sm">Ver producto</a>
           </div>
         </div>
       </article>

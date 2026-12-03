@@ -40,13 +40,13 @@ global $UX_PRODUCTS;
     <div id="shop-products-grid" class="grid-3">
       <?php foreach ($UX_PRODUCTS as $p): ?>
       <article class="card card-interactive product-card" data-product-card data-category="<?= $p['category'] ?>" data-price="<?= $p['price'] ?>" data-order="<?= $p['order'] ?>">
-        <a href="/tienda/<?= $p['slug'] ?>" class="product-media">
+        <a href="<?= htmlspecialchars(ux_url('/tienda/' . $p['slug'])) ?>" class="product-media">
           <span class="badge <?= $p['badge_accent'] ? 'badge-accent' : '' ?>"><?= htmlspecialchars($p['badge']) ?></span>
-          <img src="<?= $p['image'] ?>" alt="<?= htmlspecialchars($p['name']) ?>">
+          <img src="<?= htmlspecialchars(ux_asset_url($p['image'])) ?>" alt="<?= htmlspecialchars($p['name']) ?>">
         </a>
         <div class="product-body">
           <div class="product-cat"><?= htmlspecialchars($p['category_label']) ?></div>
-          <h2 class="product-title"><a href="/tienda/<?= $p['slug'] ?>"><?= htmlspecialchars($p['name']) ?></a></h2>
+          <h2 class="product-title"><a href="<?= htmlspecialchars(ux_url('/tienda/' . $p['slug'])) ?>"><?= htmlspecialchars($p['name']) ?></a></h2>
           <p class="product-desc"><?= htmlspecialchars($p['short_desc']) ?></p>
           <div class="product-footer">
             <span class="product-price"><?= ux_mxn($p['price']) ?></span>
@@ -57,8 +57,8 @@ global $UX_PRODUCTS;
               data-id="<?= $p['slug'] ?>"
               data-name="<?= htmlspecialchars($p['name']) ?>"
               data-price="<?= $p['price'] ?>"
-              data-image="<?= $p['image'] ?>"
-              data-url="/tienda/<?= $p['slug'] ?>"
+              data-image="<?= htmlspecialchars(ux_asset_url($p['image'])) ?>"
+              data-url="<?= htmlspecialchars(ux_url('/tienda/' . $p['slug'])) ?>"
             >Añadir al carrito</button>
           </div>
         </div>
@@ -73,7 +73,7 @@ global $UX_PRODUCTS;
   <div class="container">
     <article class="card retreat-card retreat-card-flush">
       <div class="retreat-media">
-        <img src="/assets/images/tienda-ritual-mensual.jpg" alt="Ritual Mensual Ukux Ulew con tetera artesanal y guía estacional">
+        <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/tienda-ritual-mensual.jpg')) ?>" alt="Ritual Mensual Ukux Ulew con tetera artesanal y guía estacional">
       </div>
       <div class="retreat-content">
         <span class="eyebrow">Suscripción Estacional</span>
@@ -89,8 +89,8 @@ global $UX_PRODUCTS;
             data-id="ritual-mensual-ukux"
             data-name="Suscripción Ritual Mensual Ukux Ulew"
             data-price="980"
-            data-image="/assets/images/tienda-ritual-mensual.jpg"
-            data-url="/tienda"
+            data-image="<?= htmlspecialchars(ux_asset_url('/assets/images/tienda-ritual-mensual.jpg')) ?>"
+            data-url="<?= htmlspecialchars(ux_url('/tienda')) ?>"
           >Añadir Suscripción · <?= ux_mxn(980) ?>/mes</button>
           <span class="meta-note">Envío sostenible incluido</span>
         </div>
