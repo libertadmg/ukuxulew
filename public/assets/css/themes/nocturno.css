@@ -158,3 +158,17 @@
   color: #141715;
   font-weight: 600;
 }
+
+.whatsapp-float-btn {
+  color: #141715;
+  border-color: #F1EBE1;
+}
+
+.whatsapp-float-btn:hover {
+  color: #141715;
+  border-color: #FFFFFF;
+}
+
+.whatsapp-float-icon {
+  stroke: #141715;
+}

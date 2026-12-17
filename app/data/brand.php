@@ -9,7 +9,7 @@ if (!defined('UX_BRAND')) {
         'meaning' => 'Corazón de la Tierra',
         'tagline' => 'Prontuario de Salud Integral, Nutrición Consciente y Saberes Ancestrales',
         'description' => 'Biblioteca viva de consulta sobre salud circadiana, fuego digestivo, nutrición estacional, Ayurveda cotidiano y boticario informativo.',
-        'email' => 'hola@ukuxulew.mx',
+        'email' => 'ukux@ulew.mx',
         'phone' => '+52 5584628220',
         'whatsapp' => 'https://wa.me/525584628220',
         'address' => 'Calle Ramos Millán 105, Benito Juárez, CDMX',

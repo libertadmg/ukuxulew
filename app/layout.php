@@ -5,6 +5,8 @@
  * Componentes Editoriales (Breadcrumbs, Guías Relacionadas, Aviso de Salud) y Footer.
  */
 
+require_once __DIR__ . '/components/whatsapp-button.php';
+
 function ux_logo_svg(): string {
     static $cached = null;
     if ($cached !== null) {
@@ -385,6 +387,8 @@ function ux_footer(string $activeSection = ''): void {
       <div id="ux-global-search-results" class="ux-search-results" role="listbox" aria-label="Resultados de búsqueda"></div>
     </div>
   </div>
+
+  <?php ux_whatsapp_button(['aria_label' => 'Contactar por WhatsApp al 5584628220']); ?>
 
   <script src="<?= htmlspecialchars(ux_asset_url('/assets/js/app.js')) ?>"></script>
 </body>
