@@ -59,7 +59,7 @@ ux_header(
       <a href="<?= htmlspecialchars(ux_url('/acerca')) ?>" class="btn btn-outline btn-sm">Criterio editorial</a>
     </div>
 
-    <div class="grid-2">
+    <div class="grid-2" style="margin-bottom:30px">
       <article class="card card-interactive pillar-card">
         <span class="tag-soft">Digestión y Energía</span>
         <h3>Quiero mejorar mi digestión</h3>
