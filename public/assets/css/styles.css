@@ -70,6 +70,10 @@ textarea {
   font-family: var(--font-sans);
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* ==========================================================================
    Tipografía Editorial
    ========================================================================== */
@@ -2705,6 +2709,7 @@ h4 {
   gap: 16px;
   flex-wrap: wrap;
   margin-bottom: 28px;
+  scroll-margin-top: calc(var(--header-height) + 20px);
 }
 
 .ux-search-input-wrap {

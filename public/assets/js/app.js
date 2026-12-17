@@ -306,6 +306,11 @@
           }
           window.history.replaceState({}, '', url.toString());
         }
+
+        const scrollTarget = grid.closest('.section')?.querySelector('.ux-filter-toolbar') || grid;
+        if (grid.getBoundingClientRect().top > window.innerHeight - 140) {
+          scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
     });
 
