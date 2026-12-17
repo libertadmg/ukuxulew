@@ -49,6 +49,10 @@ $UX_NAV = [
         'label' => 'Glosario',
         'url' => '/glosario',
     ],
+    [
+        'label' => 'App Móvil',
+        'url' => '/aplicacion',
+    ],
 ];
 
 $UX_FOOTER_COLUMNS = [
@@ -77,6 +81,7 @@ $UX_FOOTER_COLUMNS = [
     'editorial' => [
         'title' => 'Ukux Ulew',
         'links' => [
+            ['label' => 'App Android (APK)', 'url' => '/aplicacion'],
             ['label' => 'Filosofía y Raíz', 'url' => '/filosofia'],
             ['label' => 'Quiénes Somos y Criterio Editorial', 'url' => '/acerca'],
             ['label' => 'Contacto y Comunidad', 'url' => '/contacto'],

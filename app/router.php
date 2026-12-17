@@ -48,9 +48,26 @@ if (preg_match('#^/tienda/([a-z0-9-]+)$#', $path, $m)) {
     exit;
 }
 
+// Descarga directa del APK Android desde la raíz del sitio
+if ($path === '/descargar-app' || $path === '/ukuxulew.apk') {
+    $apkFile = dirname(__DIR__) . '/ukuxulew.apk';
+    if (is_file($apkFile)) {
+        while (ob_get_level() > 0) {
+            ob_end_clean();
+        }
+        header('Content-Type: application/vnd.android.package-archive');
+        header('Content-Disposition: attachment; filename="ukuxulew.apk"');
+        header('Content-Length: ' . (string) filesize($apkFile));
+        header('Cache-Control: no-cache, must-revalidate');
+        readfile($apkFile);
+        exit;
+    }
+}
+
 // Rutas estáticas del Prontuario
 $staticRoutes = [
     '/' => 'home.php',
+    '/aplicacion' => 'aplicacion.php',
     '/filosofia' => 'filosofia.php',
     '/salud' => 'salud.php',
     '/salud/ritmo-circadiano-y-descanso' => 'salud-ritmo-circadiano.php',
