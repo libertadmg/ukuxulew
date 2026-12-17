@@ -663,4 +663,26 @@
       showToast(`${nombre}, recibimos tu mensaje editorial en Ukux Ulew.`);
     });
   }
+
+  /* ========================================================================
+     Tablas Responsivas: inyecta data-label desde <thead> para tarjetas móviles
+     ======================================================================== */
+  function initResponsiveTables() {
+    document.querySelectorAll('.ux-table').forEach((table) => {
+      const headers = Array.from(table.querySelectorAll('thead th')).map((th) =>
+        th.textContent.replace(/\s+/g, ' ').trim()
+      );
+      if (!headers.length) return;
+
+      table.querySelectorAll('tbody tr').forEach((row) => {
+        Array.from(row.children).forEach((cell, idx) => {
+          if (cell.tagName === 'TD' && headers[idx] && !cell.hasAttribute('data-label')) {
+            cell.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+  }
+
+  initResponsiveTables();
 })();
