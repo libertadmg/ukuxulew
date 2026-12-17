@@ -1,0 +1,389 @@
+[
+    {
+        "type": "guide",
+        "type_label": "Guía",
+        "title": "Filosofía y Raíz: Corazón de la Tierra",
+        "subtitle": "Raíz Editorial · 6 min de lectura",
+        "summary": "Principios éticos, linaje de medicina tradicional y puente respetuoso entre los saberes ancestrales y la evidencia actual.",
+        "url": "\/filosofia",
+        "keywords": "ética tradición naturaleza comunidad"
+    },
+    {
+        "type": "guide",
+        "type_label": "Guía",
+        "title": "Salud Integral: Equilibrio Cotidiano",
+        "subtitle": "Salud Integral · 5 min de lectura",
+        "summary": "Panorama del bienestar cuerpo-mente: ritmos biológicos, descanso reparador, escucha corporal y prevención diaria.",
+        "url": "\/salud",
+        "keywords": "prevención descanso ritmos escucha corporal"
+    },
+    {
+        "type": "guide",
+        "type_label": "Guía",
+        "title": "Ritmo Circadiano y Descanso Reparador",
+        "subtitle": "Salud Integral · 8 min de lectura",
+        "summary": "Guía práctica sobre luz natural, relojes biológicos, despertar consciente e higiene nocturna para dormir mejor.",
+        "url": "\/salud\/ritmo-circadiano-y-descanso",
+        "keywords": "sueño melatonina luz solar higiene nocturna"
+    },
+    {
+        "type": "guide",
+        "type_label": "Guía",
+        "title": "Sistema Nervioso, Estrés y Calma",
+        "subtitle": "Salud Integral · 7 min de lectura",
+        "summary": "Cómo reconocer señales de desgaste cotidiano, activar la respuesta de calma con pausas somáticas y cuidar la energía vital.",
+        "url": "\/salud\/sistema-nervioso-y-estres",
+        "keywords": "estrés nervio vago pausas somáticas regulación"
+    },
+    {
+        "type": "guide",
+        "type_label": "Guía",
+        "title": "Hábitos Sostenibles y Dinacharya",
+        "subtitle": "Salud Integral · 8 min de lectura",
+        "summary": "Construcción de rutinas realistas de mañana, mediodía y noche basadas en el ritmo ayurvédico sin rigidez ni culpa.",
+        "url": "\/salud\/habitos-cotidianos",
+        "keywords": "dinacharya mañana rutina constancia"
+    },
+    {
+        "type": "guide",
+        "type_label": "Guía",
+        "title": "Nutrición Consciente: Alimento como Medicina Viva",
+        "subtitle": "Nutrición Consciente · 6 min de lectura",
+        "summary": "Principios de alimentación real, bio-individualidad y vínculo sereno entre comida, energía y claridad mental.",
+        "url": "\/nutricion",
+        "keywords": "alimentación real bio-individualidad saciedad cocina"
+    },
+    {
+        "type": "guide",
+        "type_label": "Guía",
+        "title": "Fuego Digestivo (Agni) y Microbiota",
+        "subtitle": "Nutrición Consciente · 9 min de lectura",
+        "summary": "Cómo dialogan el concepto ayurvédico de Agni y la ciencia actual de la microbiota: señales de equilibrio, fibra, fermentados y horarios.",
+        "url": "\/nutricion\/fuego-digestivo-y-microbiota",
+        "keywords": "agni ama microbiota fermentados digestión"
+    },
+    {
+        "type": "guide",
+        "type_label": "Guía",
+        "title": "Alimentación Estacional (Ritucharya)",
+        "subtitle": "Nutrición Consciente · 8 min de lectura",
+        "summary": "Cómo adaptar ingredientes, temperaturas y cocciones a las estaciones del año y el clima local en México.",
+        "url": "\/nutricion\/alimentacion-estacional",
+        "keywords": "ritucharya estaciones temporada cocciones"
+    },
+    {
+        "type": "guide",
+        "type_label": "Guía",
+        "title": "Especias y Cocina Medicinal Cotidiana",
+        "subtitle": "Nutrición Consciente · 7 min de lectura",
+        "summary": "Guía práctica de especias esenciales (cúrcuma, jengibre, hinojo, cardamomo, comino), combinaciones digestivas y caldos base.",
+        "url": "\/nutricion\/especias-y-cocina-viva",
+        "keywords": "especias infusiones cocina medicinal biodisponibilidad"
+    },
+    {
+        "type": "guide",
+        "type_label": "Guía",
+        "title": "Sabiduría Ayurvédica Aplicada a la Vida Diaria",
+        "subtitle": "Ayurveda · 6 min de lectura",
+        "summary": "Introducción clara al Ayurveda como arte de autoconocimiento cotidiano, equilibrio de cualidades y prevención amable.",
+        "url": "\/ayurveda",
+        "keywords": "ayurveda elementos prakriti vikriti"
+    },
+    {
+        "type": "guide",
+        "type_label": "Guía",
+        "title": "Guía de los Tres Doshas: Vata, Pitta y Kapha",
+        "subtitle": "Ayurveda · 10 min de lectura",
+        "summary": "Cualidades elementales, señales de equilibrio y desequilibrio, y orientaciones prácticas de alimentación y descanso para cada Dosha.",
+        "url": "\/ayurveda\/doshas",
+        "keywords": "vata pitta kapha constitución"
+    },
+    {
+        "type": "guide",
+        "type_label": "Guía",
+        "title": "La Miel y los Elementos Vivos",
+        "subtitle": "Ayurveda · 7 min de lectura",
+        "summary": "Usos tradicionales de la miel cruda sin refinar, grasas nobles como el ghee y aceites vegetales puros en el cuidado diario.",
+        "url": "\/ayurveda\/miel-y-medicina-viva",
+        "keywords": "miel cruda ghee anupana elementos vivos"
+    },
+    {
+        "type": "guide",
+        "type_label": "Guía",
+        "title": "Movimiento Consciente, Respiración y Presencia",
+        "subtitle": "Bienestar Integral · 7 min de lectura",
+        "summary": "Secuencias suaves de movilidad, respiración reguladora (Pranayama) y pausas restaurativas para practicar en casa.",
+        "url": "\/bienestar",
+        "keywords": "pranayama yoga restaurativo movilidad silencio"
+    },
+    {
+        "type": "botanical",
+        "type_label": "Boticario",
+        "title": "Semilla de Hinojo",
+        "subtitle": "Foeniculum vulgare · Infusiones y Semillas",
+        "summary": "Semilla aromática dulce y refrescante utilizada tras las comidas para acompañar la digestión ligera.",
+        "url": "\/boticario\/hinojo",
+        "keywords": "Infusiones y Semillas"
+    },
+    {
+        "type": "botanical",
+        "type_label": "Boticario",
+        "title": "Raíz de Jengibre",
+        "subtitle": "Zingiber officinale · Raíces y Especias",
+        "summary": "Rizoma cálido y estimulante conocido como la medicina universal del Ayurveda para encender la digestión.",
+        "url": "\/boticario\/jengibre",
+        "keywords": "Raíces y Especias"
+    },
+    {
+        "type": "botanical",
+        "type_label": "Boticario",
+        "title": "Vaina de Cardamomo Verde",
+        "subtitle": "Elettaria cardamomum · Raíces y Especias",
+        "summary": "Especia aromática tridosha que armoniza infusiones, lácteos tibios y preparaciones dulces.",
+        "url": "\/boticario\/cardamomo",
+        "keywords": "Raíces y Especias"
+    },
+    {
+        "type": "botanical",
+        "type_label": "Boticario",
+        "title": "Cúrcuma y Pimienta Negra",
+        "subtitle": "Curcuma longa · Raíces y Especias",
+        "summary": "Rizoma dorado antiinflamatorio que requiere grasa saludable o piperina para mejorar su absorción.",
+        "url": "\/boticario\/curcuma",
+        "keywords": "Raíces y Especias"
+    },
+    {
+        "type": "botanical",
+        "type_label": "Boticario",
+        "title": "Raíz de Ashwagandha",
+        "subtitle": "Withania somnifera · Adaptógenos",
+        "summary": "Raíz adaptógena tradicionalmente empleada para sostener la calma nerviosa y la calidad del descanso.",
+        "url": "\/boticario\/ashwagandha",
+        "keywords": "Adaptógenos"
+    },
+    {
+        "type": "botanical",
+        "type_label": "Boticario",
+        "title": "Flor de Manzanilla",
+        "subtitle": "Matricaria chamomilla · Infusiones y Semillas",
+        "summary": "Flor suave y accesible de uso cotidiano para distender el abdomen y preparar la transición al sueño.",
+        "url": "\/boticario\/manzanilla",
+        "keywords": "Infusiones y Semillas"
+    },
+    {
+        "type": "botanical",
+        "type_label": "Boticario",
+        "title": "Aceite de Sésamo y Rosa",
+        "subtitle": "Sesamum indicum & Rosa damascena · Aceites y Cuidado Externo",
+        "summary": "Base lipídica tibia para automasaje corporal (Abhyanga) orientada a nutrir la piel y aquietar el sistema nervioso.",
+        "url": "\/boticario\/sesamo-y-rosa",
+        "keywords": "Aceites y Cuidado Externo"
+    },
+    {
+        "type": "botanical",
+        "type_label": "Boticario",
+        "title": "Ghee (Mantequilla Clarificada)",
+        "subtitle": "Ghrita · Alimentos Medicina",
+        "summary": "Grasa culinaria tradicional libre de caseína y lactosa, rica en ácido butírico y vehículo de especias.",
+        "url": "\/boticario\/ghee",
+        "keywords": "Alimentos Medicina"
+    },
+    {
+        "type": "botanical",
+        "type_label": "Boticario",
+        "title": "Miel Cruda sin Refinar",
+        "subtitle": "Madhu · Alimentos Medicina",
+        "summary": "Alimento vivo con enzimas y compuestos fenólicos; en Ayurveda nunca se calienta ni se cocina.",
+        "url": "\/boticario\/miel-cruda",
+        "keywords": "Alimentos Medicina"
+    },
+    {
+        "type": "botanical",
+        "type_label": "Boticario",
+        "title": "Cobre Puro en Higiene Matinal",
+        "subtitle": "Tamra (Jihwa Prakshalana) · Aceites y Cuidado Externo",
+        "summary": "Práctica matutina de limpieza lingual con metal noble para observar la digestión y despertar el gusto.",
+        "url": "\/boticario\/cobre-dinacharya",
+        "keywords": "Aceites y Cuidado Externo"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Abhyanga",
+        "subtitle": "Concepto · Hábitos Sostenibles (Dinacharya)",
+        "summary": "Automasaje corporal diario realizado con aceite vegetal tibio antes de la ducha para nutrir la piel, lubricar articulaciones y calmar el sistema nervioso.",
+        "url": "\/salud\/habitos-cotidianos",
+        "keywords": "A"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Adaptógeno",
+        "subtitle": "Concepto · Ficha: Ashwagandha",
+        "summary": "Planta u hongo estudiado por su capacidad de ayudar al organismo a modular la respuesta fisiológica frente al estrés físico o emocional sin sobreestimular.",
+        "url": "\/boticario\/ashwagandha",
+        "keywords": "A"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Agni",
+        "subtitle": "Concepto · Fuego Digestivo y Microbiota",
+        "summary": "En Ayurveda, el \"fuego digestivo\" o capacidad metabólica para transformar alimentos, experiencias y nutrientes en energía asimilable.",
+        "url": "\/nutricion\/fuego-digestivo-y-microbiota",
+        "keywords": "A"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Ama",
+        "subtitle": "Concepto · Fuego Digestivo y Microbiota",
+        "summary": "Residuo metabólico o sensación de pesadez y embotamiento que aparece cuando la digestión y el descanso no logran procesar completamente lo ingerido.",
+        "url": "\/nutricion\/fuego-digestivo-y-microbiota",
+        "keywords": "A"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Anupana",
+        "subtitle": "Concepto · La Miel y los Elementos Vivos",
+        "summary": "Vehículo o medio acompañante (como agua tibia, ghee o miel cruda) que facilita la absorción y dirige el efecto de una planta o alimento.",
+        "url": "\/ayurveda\/miel-y-medicina-viva",
+        "keywords": "A"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Ayurveda",
+        "subtitle": "Concepto · Sabiduría Ayurvédica",
+        "summary": "Sistema tradicional de salud originado en la India (\"ciencia de la vida\") centrado en la prevención, el equilibrio de cualidades y el autoconocimiento cotidiano.",
+        "url": "\/ayurveda",
+        "keywords": "A"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Cronobiología",
+        "subtitle": "Concepto · Ritmo Circadiano y Descanso",
+        "summary": "Rama de la biología que estudia cómo los relojes internos del cuerpo se sincronizan con ciclos de luz, oscuridad, alimentación y temperatura.",
+        "url": "\/salud\/ritmo-circadiano-y-descanso",
+        "keywords": "C"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Dinacharya",
+        "subtitle": "Concepto · Hábitos Sostenibles (Dinacharya)",
+        "summary": "Rutina diaria consciente diseñada en sintonía con los horarios del día (mañana, mediodía y noche) para sostener energía estable y descanso profundo.",
+        "url": "\/salud\/habitos-cotidianos",
+        "keywords": "D"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Dosha",
+        "subtitle": "Concepto · Guía de los Tres Doshas",
+        "summary": "Cada uno de los tres principios funcionales del Ayurveda (Vata, Pitta y Kapha) que describen combinaciones de elementos y tendencias físicas o mentales.",
+        "url": "\/ayurveda\/doshas",
+        "keywords": "D"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Gandusha",
+        "subtitle": "Concepto · Hábitos Sostenibles (Dinacharya)",
+        "summary": "Enjuague bucal suave con aceite vegetal tibio durante unos minutos por la mañana para cuidar encías, mucosa oral y frescura.",
+        "url": "\/salud\/habitos-cotidianos",
+        "keywords": "G"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Ghee",
+        "subtitle": "Concepto · Ficha: Ghee",
+        "summary": "Mantequilla clarificada a fuego lento libre de agua, lactosa y caseína; base culinaria tradicional de la cocina ayurvédica.",
+        "url": "\/boticario\/ghee",
+        "keywords": "G"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Kapha",
+        "subtitle": "Concepto · Guía de los Tres Doshas",
+        "summary": "Dosha asociado a los elementos Tierra y Agua; gobierna la estructura, estabilidad, lubricación e inmunidad. En exceso tiende a pesadez o letargo.",
+        "url": "\/ayurveda\/doshas",
+        "keywords": "K"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Microbiota",
+        "subtitle": "Concepto · Fuego Digestivo y Microbiota",
+        "summary": "Conjunto de microorganismos que habitan principalmente en el intestino y participan en la digestión, inmunidad y comunicación intestino-cerebro.",
+        "url": "\/nutricion\/fuego-digestivo-y-microbiota",
+        "keywords": "M"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Ojas",
+        "subtitle": "Concepto · Sabiduría Ayurvédica",
+        "summary": "Concepto ayurvédico que representa la reserva sutil de vitalidad, inmunidad y serenidad resultante de una buena digestión y descanso.",
+        "url": "\/ayurveda",
+        "keywords": "O"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Pitta",
+        "subtitle": "Concepto · Guía de los Tres Doshas",
+        "summary": "Dosha ligado a los elementos Fuego y Agua; rige la digestión, temperatura corporal, metabolismo y claridad mental. En exceso genera calor o irritabilidad.",
+        "url": "\/ayurveda\/doshas",
+        "keywords": "P"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Prakriti",
+        "subtitle": "Concepto · Guía de los Tres Doshas",
+        "summary": "Constitución individual de nacimiento determinada por la proporción natural de Vata, Pitta y Kapha en cada persona.",
+        "url": "\/ayurveda\/doshas",
+        "keywords": "P"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Pranayama",
+        "subtitle": "Concepto · Movimiento y Presencia",
+        "summary": "Prácticas conscientes de regulación de la respiración que ayudan a equilibrar el sistema nervioso autónomo y la atención.",
+        "url": "\/bienestar",
+        "keywords": "P"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Ritucharya",
+        "subtitle": "Concepto · Alimentación Estacional",
+        "summary": "Arte de adaptar la alimentación, cocciones y hábitos a cada estación del año para acompañar los cambios de clima y temperatura.",
+        "url": "\/nutricion\/alimentacion-estacional",
+        "keywords": "R"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Vata",
+        "subtitle": "Concepto · Guía de los Tres Doshas",
+        "summary": "Dosha formado por Aire y Éter; gobierna el movimiento, la respiración y el sistema nervioso. En desequilibrio produce sequedad, frío o dispersión.",
+        "url": "\/ayurveda\/doshas",
+        "keywords": "V"
+    },
+    {
+        "type": "glossary",
+        "type_label": "Glosario",
+        "title": "Vikriti",
+        "subtitle": "Concepto · Guía de los Tres Doshas",
+        "summary": "Estado actual de equilibrio o desequilibrio de los Doshas en un momento dado debido al clima, el estrés o los hábitos.",
+        "url": "\/ayurveda\/doshas",
+        "keywords": "V"
+    }
+]

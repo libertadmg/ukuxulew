@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ukux Ulew — Design System Editorial Orgánico (MXN)
+   Ukux Ulew — Design System Editorial Orgánico
    ========================================================================== */
 
 :root {
@@ -511,47 +511,6 @@ h4 {
   display: flex;
   align-items: center;
   gap: 12px;
-}
-
-.cart-btn {
-  position: relative;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-card);
-  color: var(--primary);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: border-color var(--transition), background-color var(--transition);
-}
-
-.cart-btn:hover {
-  border-color: var(--primary);
-  background-color: var(--bg-alt);
-}
-
-.cart-count {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 5px;
-  border-radius: var(--radius-pill);
-  background-color: var(--accent);
-  color: var(--bg-card);
-  font-size: 0.7rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cart-count.empty {
-  display: none;
 }
 
 .menu-toggle {
@@ -1593,100 +1552,8 @@ h4 {
 }
 
 /* ==========================================================================
-   Cart Drawer & Toast
+   Toast
    ========================================================================== */
-
-.cart-drawer {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: min(420px, 92vw);
-  height: 100vh;
-  background-color: var(--bg-main);
-  border-left: 1px solid var(--border-color);
-  z-index: 220;
-  padding: 24px 28px;
-  display: flex;
-  flex-direction: column;
-  transform: translateX(100%);
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.cart-drawer.open {
-  transform: translateX(0);
-}
-
-.cart-items {
-  flex: 1;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.cart-item {
-  display: grid;
-  grid-template-columns: 64px 1fr auto;
-  gap: 14px;
-  align-items: center;
-  padding: 12px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-}
-
-.cart-item img {
-  width: 64px;
-  height: 64px;
-  object-fit: cover;
-  border-radius: 10px;
-}
-
-.cart-item h5 {
-  font-family: var(--font-serif);
-  font-size: 1.12rem;
-  margin-bottom: 4px;
-}
-
-.cart-qty {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 6px;
-}
-
-.qty-btn {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: 1px solid var(--border-color);
-  background: var(--bg-main);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cart-summary {
-  padding-top: 20px;
-  border-top: 1px solid var(--border-color);
-  margin-top: 16px;
-}
-
-.summary-row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  font-size: 0.92rem;
-}
-
-.summary-total {
-  font-family: var(--font-serif);
-  font-size: 1.45rem;
-  font-weight: 600;
-  color: var(--primary);
-  margin-bottom: 18px;
-}
 
 .toast {
   position: fixed;
@@ -2293,6 +2160,7 @@ h4 {
   margin-bottom: 4px;
 }
 
+.filosofia-benefit-card h3,
 .filosofia-benefit-card h4 {
   font-size: 1.22rem;
   line-height: 1.25;
@@ -2323,5 +2191,792 @@ h4 {
 
   .filosofia-benefit-card {
     padding: 24px 22px;
+  }
+}
+
+/* ==========================================================================
+   Fase 2: Sistema Visual de Lectura y Componentes del Prontuario
+   Compatible con los 3 temas (organico, nocturno, editorial)
+   ========================================================================== */
+
+/* Migas de pan (Breadcrumbs) */
+.ux-breadcrumbs {
+  margin-bottom: 1.5rem;
+}
+
+.ux-breadcrumbs-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.ux-breadcrumbs-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ux-breadcrumbs-link {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+
+.ux-breadcrumbs-link:hover {
+  color: var(--primary);
+  text-decoration-color: var(--primary);
+}
+
+.ux-breadcrumbs-sep {
+  opacity: 0.55;
+}
+
+.ux-breadcrumbs-current {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+/* Tarjetas de Guías Relacionadas (ux_related_guides) */
+.ux-guide-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}
+
+.ux-guide-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--bg-alt);
+}
+
+.ux-guide-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.ux-guide-card:hover .ux-guide-media img {
+  transform: scale(1.03);
+}
+
+.ux-guide-media .badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+}
+
+.ux-guide-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+}
+
+.ux-guide-cat {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ux-guide-title {
+  font-size: 1.38rem;
+  line-height: 1.25;
+}
+
+.ux-guide-title a:hover {
+  color: var(--primary);
+}
+
+.ux-guide-summary {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.ux-guide-footer {
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 1px solid var(--border-color);
+}
+
+.ux-guide-link {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.ux-guide-link:hover {
+  color: var(--accent);
+}
+
+/* Aviso de Carácter Informativo (ux_health_disclaimer y Footer) */
+.ux-disclaimer-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 24px;
+  border-radius: var(--radius-card);
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--primary);
+  margin: 2rem 0;
+}
+
+.ux-disclaimer-icon {
+  flex-shrink: 0;
+  color: var(--primary);
+  margin-top: 2px;
+}
+
+.ux-disclaimer-icon .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.ux-disclaimer-title {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.ux-disclaimer-text {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.footer-disclaimer {
+  margin-top: 32px;
+  padding: 14px 18px;
+  border-radius: var(--radius-input);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.footer-disclaimer strong {
+  color: var(--text-main);
+}
+
+/* Contenedor de Lectura Cómoda y Layout con Índice Lateral */
+.ux-reading-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.ux-reading-container {
+  max-width: 72ch;
+  width: 100%;
+}
+
+.ux-reading-prose {
+  font-size: 1.04rem;
+  line-height: 1.78;
+  color: var(--text-main);
+}
+
+.ux-reading-prose h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.9rem;
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+.ux-reading-prose h3 {
+  margin-top: 1.8rem;
+  margin-bottom: 0.65rem;
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+.ux-reading-prose p + p {
+  margin-top: 1.15rem;
+}
+
+.ux-reading-prose ul,
+.ux-reading-prose ol {
+  margin: 1.1rem 0 1.35rem 1.35rem;
+  color: var(--text-main);
+}
+
+.ux-reading-prose li + li {
+  margin-top: 0.5rem;
+}
+
+.ux-reading-prose blockquote {
+  margin: 1.75rem 0;
+  padding: 1.1rem 1.5rem;
+  border-left: 3px solid var(--accent);
+  background-color: var(--bg-alt);
+  border-radius: 0 var(--radius-input) var(--radius-input) 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.28rem;
+  line-height: 1.55;
+}
+
+/* Tabla de Contenidos (Índice de esta guía) */
+.ux-toc {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  padding: 22px 20px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+}
+
+.ux-toc-title {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.ux-toc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ux-toc-link {
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  padding-left: 10px;
+  border-left: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.ux-toc-link:hover,
+.ux-toc-link.active {
+  color: var(--primary);
+  border-left-color: var(--primary);
+  font-weight: 500;
+}
+
+/* Cajas de Orientación Práctica (Callouts) */
+.ux-callout {
+  margin: 1.75rem 0;
+  padding: 22px 24px;
+  border-radius: var(--radius-card);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--primary);
+}
+
+.ux-callout--practice {
+  border-left-color: var(--primary);
+}
+
+.ux-callout--observe {
+  border-left-color: var(--turmeric);
+}
+
+.ux-callout--caution {
+  border-left-color: var(--accent);
+  background-color: var(--bg-alt);
+}
+
+.ux-callout-title {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.ux-callout p,
+.ux-callout ul {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.ux-callout ul {
+  margin: 8px 0 0 1.2rem;
+}
+
+/* Tablas Comparativas Responsivas */
+.ux-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.75rem 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  background-color: var(--bg-card);
+}
+
+.ux-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+  min-width: 540px;
+}
+
+.ux-table th,
+.ux-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: top;
+}
+
+.ux-table thead th {
+  background-color: var(--bg-alt);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.ux-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ux-table tbody tr:hover {
+  background-color: var(--bg-main);
+}
+
+/* Tarjetas de Ficha Botánica y Glosario */
+.ux-botanical-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}
+
+.ux-botanical-meta {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.ux-botanical-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.ux-botanical-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.ux-glossary-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+
+.ux-glossary-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.ux-glossary-term {
+  font-size: 1.38rem;
+  line-height: 1.25;
+}
+
+.ux-glossary-def {
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.ux-glossary-ref {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-top: 4px;
+}
+
+.ux-glossary-ref:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .ux-reading-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .ux-toc {
+    position: static;
+  }
+}
+
+/* ==========================================================================
+   Fase 5 — Interactividad Educativa, Buscador, Filtros y Progreso de Lectura
+   ========================================================================== */
+
+.header-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+}
+
+.header-icon-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.mb-xs {
+  margin-bottom: 10px;
+}
+
+/* Barra sutil de progreso de lectura */
+.ux-reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 1200;
+  background: transparent;
+  pointer-events: none;
+}
+
+.ux-reading-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.08s linear;
+}
+
+/* Barra de filtros y búsqueda en Boticario / Glosario */
+.ux-filter-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.ux-search-input-wrap {
+  position: relative;
+  flex: 1 1 320px;
+  max-width: 520px;
+}
+
+.ux-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.ux-search-input {
+  width: 100%;
+  padding: 11px 16px 11px 42px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.ux-search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 82, 73, 0.14);
+}
+
+.ux-filter-count {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.ux-empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-card);
+  background-color: var(--bg-card);
+  margin-top: 16px;
+}
+
+.ux-empty-state p {
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+/* Modal de Búsqueda Global */
+.ux-search-modal[hidden] {
+  display: none;
+}
+
+.ux-search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  background-color: rgba(20, 24, 22, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 72px 16px 24px;
+}
+
+.ux-search-dialog {
+  width: 100%;
+  max-width: 680px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-hover);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 110px);
+}
+
+.ux-search-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ux-search-header .ux-search-input-wrap {
+  max-width: none;
+}
+
+.ux-search-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 18px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  background-color: var(--bg-alt);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ux-search-results {
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ux-search-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--radius-input);
+  border: 1px solid transparent;
+  color: var(--text-main);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.ux-search-item:hover,
+.ux-search-item.active {
+  background-color: var(--bg-alt);
+  border-color: var(--border-color);
+}
+
+.ux-search-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ux-search-item-title {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.ux-search-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.ux-search-item-sub {
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.ux-search-item-summary {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.ux-search-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+/* Autoevaluación orientativa local (Portada) */
+.ux-assessment {
+  padding: 28px;
+}
+
+.ux-assessment-head h3 {
+  margin-top: 8px;
+  font-size: 1.5rem;
+}
+
+.ux-assessment-sub {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  margin-top: 4px;
+}
+
+.ux-assessment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.ux-assessment-group {
+  border: none;
+  padding: 0;
+}
+
+.ux-assessment-group legend {
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+  color: var(--text-main);
+}
+
+.ux-assessment-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ux-choice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-main);
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+}
+
+.ux-choice-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.ux-choice-pill:has(input:checked) {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--bg-card);
+}
+
+.ux-choice-pill input {
+  accent-color: var(--accent);
+}
+
+.ux-assessment-result {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-radius: var(--radius-input);
+  background-color: var(--bg-alt);
+  border-left: 4px solid var(--primary);
+}
+
+.ux-assessment-result h4 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.ux-assessment-result p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+@media (max-width: 760px) {
+  .ux-assessment-grid {
+    grid-template-columns: 1fr;
   }
 }

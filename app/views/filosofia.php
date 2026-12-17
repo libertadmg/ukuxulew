@@ -1,38 +1,41 @@
 <?php
 ux_header(
-    'Filosofía y Saberes Ancestrales — Ukux Ulew',
-    'Conoce la filosofía de Ukux Ulew — Corazón de la Tierra: saberes ancestrales, pureza botánica, linaje medicina, rutinas ayurvédicas y la miel como medicina viva.',
+    'Filosofía y Raíz: Corazón de la Tierra — Ukux Ulew',
+    'Conoce la filosofía editorial de Ukux Ulew — Corazón de la Tierra: saberes ancestrales, ética ecológica, linaje medicina y puente entre tradición y ciencia.',
     'filosofia'
 );
 ?>
 
 <!-- 1. Hero Editorial · Nosotras & Corazón de la Tierra -->
 <section class="hero section-main">
-  <div class="container hero-grid">
-    <div>
-      <span class="eyebrow">Nosotras &bull; Ukux Ulew &mdash; Corazón de la Tierra</span>
-      <h1 class="display-title">Saberes ancestrales para entretejer <em>bienestar en la vida diaria</em></h1>
-      <p class="lead">
-        En Ukux Ulew confiamos en los elementos naturales y los transformamos con respeto para cuidarnos, sanarnos y apapacharnos en la cotidianidad. Creamos preparaciones botánicas, sinergias y rutinas con ingredientes orgánicos, sin refinar y en armonía con el planeta y todos los seres vivos.
-      </p>
+  <div class="container">
+    <?php ux_breadcrumbs([['label' => 'Inicio', 'url' => '/'], ['label' => 'Filosofía y Raíz']]); ?>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Raíz Editorial &bull; Ukux Ulew &mdash; Corazón de la Tierra</span>
+        <h1 class="display-title">Saberes ancestrales para entretejer <em>bienestar en la vida diaria</em></h1>
+        <p class="lead">
+          En Ukux Ulew confiamos en los elementos naturales y en el conocimiento compartido para cuidarnos y escucharnos en la cotidianidad. Este prontuario reúne principios de salud, nutrición y tradición botánica en armonía con el planeta y todos los seres vivos.
+        </p>
 
-      <div class="chip-list">
-        <span class="chip">Productos naturales</span>
-        <span class="chip">Rutinas de bienestar</span>
-        <span class="chip">Retiros y encuentros</span>
-        <span class="chip">Talleres</span>
-        <span class="chip">Redes colaborativas</span>
+        <div class="chip-list">
+          <span class="chip">Saberes ancestrales</span>
+          <span class="chip">Rutinas cotidianas</span>
+          <span class="chip">Alimentación viva</span>
+          <span class="chip">Ética ecológica</span>
+          <span class="chip">Redes colaborativas</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="<?= htmlspecialchars(ux_url('/salud')) ?>" class="btn btn-primary">Explorar Salud Integral</a>
+          <a href="<?= htmlspecialchars(ux_url('/boticario')) ?>" class="btn btn-outline">Consultar Boticario</a>
+        </div>
       </div>
 
-      <div class="hero-actions">
-        <a href="<?= htmlspecialchars(ux_url('/tienda')) ?>" class="btn btn-primary">Explorar Tienda Botánica</a>
-        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Consulta+Nutricional+Inicial')) ?>" class="btn btn-outline">Agendar Consulta</a>
-      </div>
-    </div>
-
-    <div class="hero-media">
-      <div class="hero-img-frame arch">
-        <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/filosofia-hero.jpg')) ?>" alt="Hierbas medicinales secas, cerámica artesanal, miel natural cruda y hojas de salvia sobre lino cálido">
+      <div class="hero-media">
+        <div class="hero-img-frame arch">
+          <img src="<?= htmlspecialchars(ux_asset_url('/assets/images/filosofia-hero.jpg')) ?>" alt="Hierbas medicinales secas, cerámica artesanal, miel natural cruda y hojas de salvia sobre lino cálido">
+        </div>
       </div>
     </div>
   </div>
@@ -45,7 +48,7 @@ ux_header(
       <span class="eyebrow">01 / Comunidad y Pureza</span>
       <h2 class="section-title">Redes con <em>conciencia y corazón</em></h2>
       <p class="lead">
-        Somos una red de mujeres y hombres que desde hace más de 15 años explora con conciencia, empatía y corazón saberes ancestrales de distintas regiones y culturas para crear fórmulas naturales, rutinas, talleres y retiros que dinamizan el bienestar cotidiano.
+        Somos una red de mujeres y hombres que desde hace más de 15 años explora con conciencia, empatía y corazón saberes ancestrales de distintas regiones y culturas para compartir conocimiento práctico, rutinas y principios botánicos que dinamizan el bienestar cotidiano.
       </p>
     </div>
 
@@ -178,19 +181,19 @@ ux_header(
       <div class="filosofia-honey-cards">
         <article class="card filosofia-benefit-card">
           <svg class="icon filosofia-benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z" /></svg>
-          <h4>Potente antibacteriano</h4>
+          <h3>Potente antibacteriano</h3>
           <p>Acción antibacteriana natural a nivel interno y externo.</p>
         </article>
 
         <article class="card filosofia-benefit-card">
           <svg class="icon filosofia-benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" /></svg>
-          <h4>Cicatrizante natural</h4>
+          <h3>Cicatrizante natural</h3>
           <p>Favorece la regeneración suave de piel y mucosas.</p>
         </article>
 
         <article class="card filosofia-benefit-card">
           <svg class="icon filosofia-benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3" /></svg>
-          <h4>Aliado inmune</h4>
+          <h3>Aliado inmune</h3>
           <p>Estimulante y soporte cotidiano del sistema inmunológico.</p>
         </article>
       </div>
@@ -198,22 +201,24 @@ ux_header(
   </div>
 </section>
 
-<!-- 6. Cierre Editorial · Cerrando el Círculo hacia el Bienestar -->
+<!-- 6. Cierre Editorial · Continuar Explorando el Prontuario -->
 <section class="section section-alt">
   <div class="container">
     <div class="cta-banner">
-      <span class="eyebrow eyebrow-center">Acompañamiento Integral</span>
+      <span class="eyebrow eyebrow-center">Prontuario Ukux Ulew</span>
       <h2 class="section-title">Cerrando el círculo hacia el <em>bienestar</em></h2>
       <p class="lead">
-        Te acompañamos a construir tu propio esquema de armonía mediante rutinas conscientes, limpiezas ayurvédicas respetuosas y procesos suaves de desintoxicación.
+        Construir un esquema propio de armonía comienza con observar el descanso, la digestión y los ciclos de la naturaleza. Continúa tu lectura en las guías fundamentales del prontuario.
       </p>
       <div class="btn-group btn-group-center">
-        <a href="<?= htmlspecialchars(ux_url('/servicios/habitos-rutinas')) ?>" class="btn btn-primary">Explorar Hábitos y Rutinas</a>
-        <a href="<?= htmlspecialchars(ux_url('/nutricion/programas')) ?>" class="btn btn-outline">Ver Programas Detox</a>
-        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Consulta+Nutricional+Inicial')) ?>" class="btn btn-accent">Agendar Consulta</a>
+        <a href="<?= htmlspecialchars(ux_url('/salud/habitos-cotidianos')) ?>" class="btn btn-primary">Hábitos Sostenibles (Dinacharya)</a>
+        <a href="<?= htmlspecialchars(ux_url('/ayurveda/miel-y-medicina-viva')) ?>" class="btn btn-outline">La Miel y Elementos Vivos</a>
+        <a href="<?= htmlspecialchars(ux_url('/glosario')) ?>" class="btn btn-outline">Ir al Glosario A–Z</a>
       </div>
     </div>
   </div>
 </section>
+
+<?php ux_related_guides(['salud', 'nutricion', 'ayurveda'], 'section-main'); ?>
 
 <?php ux_footer('filosofia'); ?>

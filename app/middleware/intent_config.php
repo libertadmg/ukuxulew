@@ -12,7 +12,7 @@
 
 return [
     // Interruptor maestro global del hito
-    'enabled' => true,
+    'enabled' => false,
 
     // Rutas internas del middleware
     'confirmation_url' => '/confirmacion',
