@@ -1,19 +1,27 @@
 <?php
 ux_header(
-    'Agendar Consulta & Checkout — Ukux Ulew',
-    'Agenda tu consulta de Nutrición Holística, Ayurveda, Yoga, Retiros o finaliza tu pedido de la Tienda Botánica Ukux Ulew en MXN.',
+    'Agendar Sesión & Checkout — Ukux Ulew',
+    'Agenda tu sesión de Bienestar Integral, Ayurveda, Yoga, Retiros o finaliza tu pedido de la Tienda Botánica Ukux Ulew en MXN.',
     'reservar'
 );
 $preselected = trim($_GET['servicio'] ?? '');
-$modo = $_GET['modo'] ?? 'consulta';
+$legacyAliases = [
+    'Consulta Nutricional Inicial' => 'Sesión Inicial de Bienestar Integral',
+    'Consulta de Seguimiento Nutricional' => 'Sesión de Seguimiento en Bienestar',
+    'Consulta Constitucional Ayurvédica' => 'Sesión Constitucional Ayurvédica',
+];
+if (isset($legacyAliases[$preselected])) {
+    $preselected = $legacyAliases[$preselected];
+}
+$modo = $_GET['modo'] ?? 'sesion';
 $serviceOptions = [
-    'Consulta Nutricional Inicial' => 'Consulta Nutricional Inicial (90 min · $1,950 MXN)',
+    'Sesión Inicial de Bienestar Integral' => 'Sesión Inicial de Bienestar Integral (90 min · $1,950 MXN)',
     'Programa Raíz — 12 Semanas' => 'Programa Raíz — 12 Semanas ($7,800 MXN)',
-    'Consulta de Seguimiento Nutricional' => 'Consulta de Seguimiento Nutricional ($1,650 MXN)',
+    'Sesión de Seguimiento en Bienestar' => 'Sesión de Seguimiento en Bienestar ($1,650 MXN)',
     'Detox Ayurvédico Kitchari 14 Días' => 'Detox Ayurvédico Kitchari — 14 Días ($2,950 MXN)',
     'Reinicio Digestivo 6 Semanas' => 'Reinicio Digestivo & Microbiota — 6 Semanas ($4,800 MXN)',
     'Nutrición y Equilibrio Hormonal' => 'Nutrición & Equilibrio Hormonal — 8 Semanas ($5,600 MXN)',
-    'Consulta Constitucional Ayurvédica' => 'Consulta Constitucional Ayurvédica ($2,100 MXN)',
+    'Sesión Constitucional Ayurvédica' => 'Sesión Constitucional Ayurvédica ($2,100 MXN)',
     'Masaje Abhyanga y Shirodhara' => 'Masaje Abhyanga & Shirodhara ($1,850 MXN)',
     'Protocolo Estacional Ritucharya' => 'Protocolo Estacional Ritucharya ($3,400 MXN)',
     'Clase de Prueba de Yoga' => 'Clase de Prueba de Yoga ($380 MXN)',
@@ -43,15 +51,15 @@ if ($modo === 'pedido' && $preselected === '') {
 
     <div class="section-header section-header-tight">
       <span class="eyebrow">Agenda &amp; Checkout Unificado &bull; MXN</span>
-      <h1 class="display-title">Agenda tu consulta o <em>finaliza tu pedido</em></h1>
-      <p class="lead">Un solo espacio sereno para reservar consultas, programas, retiros y confirmar los productos de tu carrito botánico en pesos mexicanos (MXN).</p>
+      <h1 class="display-title">Agenda tu sesión o <em>finaliza tu pedido</em></h1>
+      <p class="lead">Un solo espacio sereno para reservar sesiones, programas, retiros y confirmar los productos de tu carrito botánico en pesos mexicanos (MXN).</p>
     </div>
 
     <div class="contact-grid">
       <!-- Formulario Unificado -->
       <div class="card contact-form-card">
         <?php if (function_exists('ux_mw_scope_enabled') && ux_mw_scope_enabled('form_reservar', '/reservar')):
-          $mwItemLabel = $preselected !== '' ? ($serviceOptions[$preselected] ?? $preselected) : 'Consulta, Retiro o Pedido Ukux Ulew';
+          $mwItemLabel = $preselected !== '' ? ($serviceOptions[$preselected] ?? $preselected) : 'Sesión, Retiro o Pedido Ukux Ulew';
           ux_mw_render_phone_capture_form([
               'heading'      => 'Déjanos tu teléfono celular para agendar o pedir',
               'intro'        => 'Por el momento estamos atendiendo todas las reservas y pedidos de forma directa y personalizada. Solo compártenos tu celular y uno de nuestros representantes se pondrá en contacto contigo.',
@@ -111,7 +119,7 @@ if ($modo === 'pedido' && $preselected === '') {
           </div>
 
           <div class="form-field">
-            <label for="r-notas">Comentarios, dirección de envío o motivo de consulta</label>
+            <label for="r-notas">Comentarios, dirección de envío o motivo de tu encuentro</label>
             <textarea id="r-notas" name="notas" placeholder="Comparte tu horario ideal, dirección si llevas productos o lo que deseas trabajar..."></textarea>
           </div>
 

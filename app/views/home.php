@@ -1,7 +1,7 @@
 <?php
 ux_header(
-    'Ukux Ulew — Nutrición Holística, Ayurveda y Salud Integral',
-    'Ukux Ulew es una marca mexicana de bienestar integral enfocada en Nutrición Holística, Ayurveda, Yoga, Retiros, Hábitos y Boticario Botánico.',
+    'Ukux Ulew — Hábitos de Bienestar Integral, Ayurveda y Estilo de Vida',
+    'Ukux Ulew es una marca mexicana de bienestar integral enfocada en hábitos saludables, equilibrio cotidiano, ayurveda, yoga, nutrición consciente y retiros.',
     'home'
 );
 global $UX_PRODUCTS, $UX_RETREATS;
@@ -14,26 +14,26 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
   <div class="container hero-grid">
     <div>
       <span class="eyebrow">Bienestar Integral &bull; Corazón de la Tierra</span>
-      <h1 class="display-title">Nutrición consciente para <em>volver a tu raíz</em></h1>
+      <h1 class="display-title">Hábitos de bienestar para <em>volver a tu raíz</em></h1>
       <p class="lead">
-        En Ukux Ulew acompañamos tu salud integral uniendo nutrición holística bio-individual, medicina ayurvédica, yoga consciente y rituales cotidianos diseñados para perdurar.
+        En Ukux Ulew te acompañamos a construir un estilo de vida saludable y equilibrado a través de hábitos cotidianos sostenibles. Integramos descanso, movimiento consciente, ayurveda y la nutrición como pilares complementarios para tu bienestar.
       </p>
       <div class="hero-actions">
-        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Consulta+Nutricional+Inicial')) ?>" class="btn btn-primary">Agendar Consulta</a>
-        <a href="<?= htmlspecialchars(ux_url('/nutricion')) ?>" class="btn btn-outline">Explorar Nutrición</a>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Sesi%C3%B3n+Inicial+de+Bienestar+Integral')) ?>" class="btn btn-primary">Agendar Sesión</a>
+        <a href="#servicios" class="btn btn-outline">Ver Servicios</a>
       </div>
       <div class="hero-meta">
         <div class="hero-meta-item">
-          <strong>+1,400</strong>
-          <span>Procesos acompañados</span>
+          <strong>Cercanía</strong>
+          <span>Te acompañamos en tu proceso de transformación</span>
         </div>
         <div class="hero-meta-item">
-          <strong>100%</strong>
-          <span>Enfoque bio-individual</span>
+          <strong>Integral</strong>
+          <span>Acompañamiento personalizado en cada etapa</span>
         </div>
         <div class="hero-meta-item">
           <strong>CDMX &amp; Online</strong>
-          <span>Consultas y retiros</span>
+          <span>Sesiones, programas y retiros</span>
         </div>
       </div>
     </div>
@@ -44,47 +44,47 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
       </div>
       <div class="floating-note">
         <div class="note-label">Ritual Ukux Ulew</div>
-        <p>«La digestión es la raíz silenciosa desde la que florece toda vitalidad.»</p>
+        <p>«Los hábitos cotidianos son la raíz silenciosa desde la que florece tu equilibrio.»</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 2. Pilar Principal: Nutrición Holística -->
+<!-- 2. Enfoque Integral: Hábitos y Pilares de Bienestar -->
 <section class="section section-alt">
   <div class="container">
     <div class="grid-2 mb-lg">
       <div>
-        <span class="eyebrow">Pilar Principal &bull; Nutrición</span>
-        <h2 class="section-title">Nutrición <em>Holística</em> sin rigidez ni culpa</h2>
+        <span class="eyebrow">Enfoque Integral &bull; Hábitos Sostenibles</span>
+        <h2 class="section-title">Un estilo de vida <em>equilibrado</em> sin rigidez ni culpa</h2>
       </div>
       <div>
         <p class="lead mb-md">
-          Entendemos el alimento como medicina cotidiana. Combinamos nutrición clínica integrativa con principios ayurvédicos y cocina de temporada para restaurar tu microbiota, tu energía y tu equilibrio hormonal.
+          Creemos en el bienestar construido día a día. Acompañamos la creación de rutinas realistas de descanso, manejo del estrés, movimiento y alimentación consciente, entendiendo la nutrición como una herramienta práctica dentro de tu equilibrio integral.
         </p>
         <div class="link-group">
-          <a href="<?= htmlspecialchars(ux_url('/nutricion')) ?>" class="link-arrow">Ver metodología <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-          <a href="<?= htmlspecialchars(ux_url('/nutricion/planes')) ?>" class="link-arrow">Planes 1 a 1 <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-          <a href="<?= htmlspecialchars(ux_url('/nutricion/programas')) ?>" class="link-arrow">Programas Detox <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          <a href="<?= htmlspecialchars(ux_url('/servicios/habitos-rutinas')) ?>" class="link-arrow">Hábitos y rutinas <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          <a href="<?= htmlspecialchars(ux_url('/nutricion')) ?>" class="link-arrow">Pilar nutricional <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          <a href="<?= htmlspecialchars(ux_url('/servicios')) ?>" class="link-arrow">Todos los servicios <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
         </div>
       </div>
     </div>
 
     <div class="grid-3">
       <article class="card metric-card">
-        <div class="metric-value">100%</div>
-        <h4>Mapa Bio-Individual</h4>
-        <p>Evaluamos tu historia clínica, analíticas, descanso, estrés y cultura alimentaria real en cada consulta.</p>
+        <div class="metric-value">Hábitos</div>
+        <h4>Ritmos, Descanso y Rutinas</h4>
+        <p>Evaluamos tu descanso, niveles de estrés, horarios y cultura cotidiana en cada sesión para diseñar hábitos que puedas sostener.</p>
       </article>
       <article class="card metric-card">
-        <div class="metric-value">Agni</div>
-        <h4>Salud Digestiva &amp; Microbiota</h4>
-        <p>Fortalecemos la asimilación de nutrientes y reducimos inflamación silenciosa con cocina viva y especias.</p>
+        <div class="metric-value">Pilar</div>
+        <h4>Nutrición como Herramienta</h4>
+        <p>Integramos la alimentación estacional y consciente como un apoyo práctico para tu digestión y energía, sin dietas restrictivas.</p>
       </article>
       <article class="card metric-card">
-        <div class="metric-value">Viva</div>
-        <h4>Alimentación Estacional</h4>
-        <p>Menús realistas y placenteros con ingredientes frescos de estación disponibles en mercados locales.</p>
+        <div class="metric-value">Calma</div>
+        <h4>Cuerpo, Mente y Movimiento</h4>
+        <p>Combinamos yoga consciente, respiración y principios ayurvédicos para regular tu sistema nervioso y cultivar presencia.</p>
       </article>
     </div>
   </div>
@@ -108,7 +108,7 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
           <svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3" /></svg>
         </div>
         <h3>Ayurveda</h3>
-        <p>Consultas constitucionales de Doshas, fitoterapia botánica y terapias Abhyanga para armonizar cuerpo y mente.</p>
+        <p>Sesiones constitucionales de Doshas, fitoterapia botánica y terapias Abhyanga para armonizar cuerpo y mente.</p>
         <a href="<?= htmlspecialchars(ux_url('/servicios/ayurveda')) ?>" class="link-arrow">Descubrir <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
       </article>
 
@@ -126,7 +126,7 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
           <svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
         </div>
         <h3>Hábitos y Rutinas</h3>
-        <p>Coaching de Dinacharya, higiene del sueño y micro-rituales realistas que transforman tu semana laboral.</p>
+        <p>Acompañamiento de Dinacharya, higiene del sueño y micro-rituales realistas que transforman tu semana laboral.</p>
         <a href="<?= htmlspecialchars(ux_url('/servicios/habitos-rutinas')) ?>" class="link-arrow">Descubrir <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
       </article>
 
@@ -142,8 +142,91 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
   </div>
 </section>
 
-<!-- 4. Selección de la Tienda Botánica -->
-<section class="section section-alt">
+<!-- 4. Servicios Personalizados -->
+<section id="servicios" class="section section-alt">
+  <div class="container">
+    <div class="section-header-split">
+      <div>
+        <span class="eyebrow">Acompañamiento Personalizado</span>
+        <h2 class="section-title">Nuestros <em>servicios</em></h2>
+        <p class="lead">Elige el formato de acompañamiento que mejor se adapte a tu momento. Modalidad presencial en CDMX y en línea, con procesos diseñados de forma personalizada para ti.</p>
+      </div>
+      <a href="<?= htmlspecialchars(ux_url('/reservar')) ?>" class="btn btn-primary btn-sm">Iniciar Proceso</a>
+    </div>
+
+    <div class="grid-3">
+      <article class="card plan-card">
+        <span class="plan-duration">Sesión Individual &bull; 90 min</span>
+        <h3>Sesión Inicial de Bienestar Integral</h3>
+        <p class="plan-intro">Encuentro personalizado para revisar tus hábitos de descanso, manejo del estrés, energía y alimentación, creando tu ruta práctica de bienestar.</p>
+        <ul class="plan-features">
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Diagnóstico integral de rutinas y estilo de vida</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Guía de hábitos y alimentación como pilar de apoyo</span></li>
+        </ul>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Sesi%C3%B3n+Inicial+de+Bienestar+Integral')) ?>" class="btn btn-outline btn-full">Iniciar Proceso</a>
+      </article>
+
+      <article class="card plan-card featured">
+        <span class="plan-tag">Más elegido</span>
+        <span class="plan-duration">Proceso Completo &bull; 12 Semanas</span>
+        <h3>Programa Raíz — 12 Semanas</h3>
+        <p class="plan-intro">Acompañamiento sostenido para consolidar hábitos de sueño, bienestar digestivo, movimiento y alimentación consciente en tu día a día.</p>
+        <ul class="plan-features">
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Sesión inicial + 5 encuentros quincenales de seguimiento</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Protocolo de sueño, rutinas y soporte por WhatsApp</span></li>
+        </ul>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Programa+Ra%C3%ADz+%E2%80%94+12+Semanas')) ?>" class="btn btn-primary btn-full">Iniciar Proceso</a>
+      </article>
+
+      <article class="card plan-card">
+        <span class="plan-duration">Sesión Focalizada &bull; 75 min</span>
+        <h3>Auditoría de Rutina y Sueño</h3>
+        <p class="plan-intro">Evaluación práctica de tus ritmos circadianos, descanso y organización semanal con micro-ajustes realistas y sostenibles.</p>
+        <ul class="plan-features">
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Mapa de energía y ritmos diarios personalizados</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Plan de higiene del sueño para 30 días</span></li>
+        </ul>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Auditor%C3%ADa+de+Rutina+y+Sue%C3%B1o')) ?>" class="btn btn-outline btn-full">Iniciar Proceso</a>
+      </article>
+
+      <article class="card plan-card">
+        <span class="plan-duration">Acompañamiento &bull; 3 Semanas</span>
+        <h3>Programa 21 Días Dinacharya</h3>
+        <p class="plan-intro">Proceso guiado paso a paso para transformar tus mañanas y noches con rituales serenos, respiración y hábitos saludables.</p>
+        <ul class="plan-features">
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Audios guiados de 5 min y bitácora práctica</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>2 sesiones en vivo de acompañamiento</span></li>
+        </ul>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Programa+21+D%C3%ADas+Dinacharya')) ?>" class="btn btn-outline btn-full">Iniciar Proceso</a>
+      </article>
+
+      <article class="card plan-card">
+        <span class="plan-duration">Sesión 1 a 1 &bull; 90 min</span>
+        <h3>Sesión Constitucional Ayurvédica</h3>
+        <p class="plan-intro">Lectura de tu constitución (Doshas) para alinear tus hábitos cotidianos, descanso, infusiones y alimentación estacional con tu naturaleza.</p>
+        <ul class="plan-features">
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Evaluación de Doshas y equilibrio digestivo</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Rutina diaria sugerida y fitoterapia botánica</span></li>
+        </ul>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Sesi%C3%B3n+Constitucional+Ayurv%C3%A9dica')) ?>" class="btn btn-outline btn-full">Iniciar Proceso</a>
+      </article>
+
+      <article class="card plan-card">
+        <span class="plan-duration">Movimiento &bull; Mensual</span>
+        <h3>Membresía Ukux Yoga Ilimitada</h3>
+        <p class="plan-intro">Acceso completo a prácticas presenciales y en línea para cultivar movilidad, regulación del sistema nervioso y constancia semanal.</p>
+        <ul class="plan-features">
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Clases en sala Roma Norte y en vivo online</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg><span>Biblioteca de prácticas y audios de respiración</span></li>
+        </ul>
+        <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Membres%C3%ADa+Ukux+Ilimitada')) ?>" class="btn btn-outline btn-full">Iniciar Proceso</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Selección de la Tienda Botánica -->
+<section class="section section-main">
   <div class="container">
     <div class="section-header-split">
       <div>
@@ -185,8 +268,8 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
   </div>
 </section>
 
-<!-- 5. Retiro Destacado y Reseñas con Dorado Cúrcuma (#D4A359) -->
-<section class="section section-main">
+<!-- 6. Retiro Destacado y Reseñas con Dorado Cúrcuma (#D4A359) -->
+<section class="section section-alt">
   <div class="container">
     <article class="card retreat-card">
       <div class="retreat-media">
@@ -217,7 +300,7 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
       <article class="card testimonial-card">
         <div>
           <?= ux_stars(5) ?>
-          <p class="testimonial-quote">«Por primera vez sentí que un plan nutricional se adaptaba a mi ritmo real. En seis semanas desapareció la inflamación que arrastraba desde hacía años.»</p>
+          <p class="testimonial-quote">«Por primera vez sentí que un acompañamiento de hábitos y alimentación se adaptaba a mi ritmo real. En pocas semanas mejoró mi digestión y mi descanso.»</p>
         </div>
         <div class="testimonial-author">
           <strong>Camila Mendoza</strong>
@@ -232,7 +315,7 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
         </div>
         <div class="testimonial-author">
           <strong>Javier Morales</strong>
-          <span>Consulta Nutrición &amp; Ayurveda · Guadalajara</span>
+          <span>Acompañamiento Integral &amp; Ayurveda · Guadalajara</span>
         </div>
       </article>
 
@@ -250,14 +333,14 @@ $nextRetreat = $UX_RETREATS['silencio-y-tierra-valle-de-bravo'] ?? reset($UX_RET
   </div>
 </section>
 
-<!-- 6. CTA Final -->
+<!-- 7. CTA Final -->
 <section class="section section-main section-pt-xs">
   <div class="container">
     <div class="cta-banner">
       <span class="eyebrow eyebrow-center">Tu Primer Paso</span>
-      <h2 class="section-title">Comienza tu proceso de <em>salud integral</em></h2>
-      <p class="lead">Agenda una consulta inicial de 90 minutos ($1,950 MXN) y recibe tu mapa nutricional bio-individual.</p>
-      <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Consulta+Nutricional+Inicial')) ?>" class="btn btn-accent">Agendar Consulta Inicial</a>
+      <h2 class="section-title">Te acompañamos en tu proceso de <em>transformación</em></h2>
+      <p class="lead">Agenda una sesión inicial de bienestar de 90 minutos y diseña tus nuevos hábitos con acompañamiento personalizado en cada etapa.</p>
+      <a href="<?= htmlspecialchars(ux_url('/reservar?servicio=Sesi%C3%B3n+Inicial+de+Bienestar+Integral')) ?>" class="btn btn-accent">Iniciar Proceso</a>
     </div>
   </div>
 </section>

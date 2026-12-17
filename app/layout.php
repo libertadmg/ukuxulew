@@ -116,7 +116,7 @@ function ux_header(string $title, string $description, string $activeSection = '
             </a>
             <a href="<?= htmlspecialchars(ux_url('/nutricion/planes')) ?>" class="dropdown-item <?= $activeSection === 'nutricion-planes' ? 'active' : '' ?>">
               Planes 1 a 1
-              <small>Consultas y acompañamiento</small>
+              <small>Sesiones y acompañamiento</small>
             </a>
             <a href="<?= htmlspecialchars(ux_url('/nutricion/programas')) ?>" class="dropdown-item <?= $activeSection === 'nutricion-programas' ? 'active' : '' ?>">
               Programas Detox &amp; Ayurveda
@@ -137,7 +137,7 @@ function ux_header(string $title, string $description, string $activeSection = '
             </a>
             <a href="<?= htmlspecialchars(ux_url('/servicios/ayurveda')) ?>" class="dropdown-item <?= $activeSection === 'servicios-ayurveda' ? 'active' : '' ?>">
               Ayurveda
-              <small>Consultas Dosha y terapias</small>
+              <small>Sesiones Dosha y terapias</small>
             </a>
             <a href="<?= htmlspecialchars(ux_url('/servicios/yoga')) ?>" class="dropdown-item <?= $activeSection === 'servicios-yoga' ? 'active' : '' ?>">
               Yoga
@@ -159,7 +159,7 @@ function ux_header(string $title, string $description, string $activeSection = '
 
       <div class="header-actions">
         <?= ux_theme_switcher_markup('theme-switcher-desktop') ?>
-        <a href="<?= htmlspecialchars(ux_url('/reservar')) ?>" class="btn btn-primary btn-sm header-cta-desktop">Agendar Consulta</a>
+        <a href="<?= htmlspecialchars(ux_url('/reservar')) ?>" class="btn btn-primary btn-sm header-cta-desktop">Agendar Sesión</a>
         <button type="button" class="cart-btn" data-open-cart aria-label="Abrir carrito">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 7h12l-1 13H7L6 7z" />
@@ -266,7 +266,7 @@ function ux_footer(string $activeSection = ''): void {
             <?= ux_logo_svg() ?>
           </a>
           <p class="footer-desc">
-            Nutrición holística, Ayurveda y salud integral desde el corazón de la tierra. Recibe cartas mensuales con recetas medicinales y fechas de retiros.
+            Hábitos de bienestar integral, Ayurveda y nutrición consciente desde el corazón de la tierra. Recibe cartas mensuales con rituales cotidianos y fechas de retiros.
           </p>
           <?php if (function_exists('ux_mw_scope_enabled') && ux_mw_scope_enabled('form_newsletter')): ?>
           <form action="<?= htmlspecialchars(ux_url(ux_mw_config()['api_endpoint'] ?? '/api/intencion')) ?>" method="POST" class="newsletter-form" data-mw-contact-form aria-label="Registro por teléfono celular o correo electrónico">
@@ -309,7 +309,7 @@ function ux_footer(string $activeSection = ''): void {
             <li><a href="<?= htmlspecialchars(ux_url('/tienda')) ?>">Tienda Botánica</a></li>
             <li><a href="<?= htmlspecialchars(ux_url('/filosofia')) ?>">Filosofía y Saberes</a></li>
             <li><a href="<?= htmlspecialchars(ux_url('/quienes-somos')) ?>">Quiénes Somos</a></li>
-            <li><a href="<?= htmlspecialchars(ux_url('/reservar')) ?>">Agendar Consulta</a></li>
+            <li><a href="<?= htmlspecialchars(ux_url('/reservar')) ?>">Agendar Sesión</a></li>
           </ul>
         </div>
 
@@ -330,7 +330,7 @@ function ux_footer(string $activeSection = ''): void {
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 <?= UX_BRAND['name'] ?>. Todos los derechos reservados. Precios en pesos mexicanos (MXN).</span>
+        <span>&copy; 2026 <?= UX_BRAND['name'] ?>. Todos los derechos reservados.<?= $activeSection === 'home' ? '' : ' Precios en pesos mexicanos (MXN).' ?></span>
         <div class="footer-legal">
           <a href="<?= htmlspecialchars(ux_url('/contacto#privacidad')) ?>">Aviso de Privacidad</a>
           <a href="<?= htmlspecialchars(ux_url('/contacto#terminos')) ?>">Términos y Condiciones</a>
@@ -367,7 +367,7 @@ function ux_footer(string $activeSection = ''): void {
       <a href="<?= htmlspecialchars(ux_url('/contacto')) ?>" class="<?= $activeSection === 'contacto' ? 'active' : '' ?>">Contacto</a>
     </nav>
     <div class="drawer-cta">
-      <a href="<?= htmlspecialchars(ux_url('/reservar')) ?>" class="btn btn-primary btn-full">Agendar Consulta</a>
+      <a href="<?= htmlspecialchars(ux_url('/reservar')) ?>" class="btn btn-primary btn-full">Agendar Sesión</a>
     </div>
   </aside>
 
