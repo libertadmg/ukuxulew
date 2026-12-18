@@ -82,6 +82,7 @@ $staticRoutes = [
     '/ayurveda/miel-y-medicina-viva' => 'ayurveda-miel.php',
     '/boticario' => 'boticario.php',
     '/bienestar' => 'bienestar.php',
+    '/libreria' => 'libreria.php',
     '/glosario' => 'glosario.php',
     '/acerca' => 'acerca.php',
     '/contacto' => 'contacto.php',
@@ -94,7 +95,7 @@ if (isset($staticRoutes[$path])) {
         return;
     }
 
-    // Respaldo temporal para vistas pendientes de construir en Fases 3 y 4
+    // Respaldo temporal para vistas legadas o pendientes de construir
     $guide = null;
     foreach ($UX_GUIDES as $item) {
         if ($item['route'] === $path) {
