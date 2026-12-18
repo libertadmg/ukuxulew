@@ -33,26 +33,12 @@ $UX_NAV = [
             ['label' => 'La Miel y los Elementos Vivos', 'url' => '/ayurveda/miel-y-medicina-viva'],
         ],
     ],
-    [
-        'label' => 'Boticario',
-        'url' => '/boticario',
-    ],
-    [
-        'label' => 'Bienestar',
-        'url' => '/bienestar',
-    ],
-    [
-        'label' => 'Filosofía',
-        'url' => '/filosofia',
-    ],
-    [
-        'label' => 'Glosario',
-        'url' => '/glosario',
-    ],
-    [
-        'label' => 'App Móvil',
-        'url' => '/aplicacion',
-    ],
+    ['label' => 'Boticario', 'url' => '/boticario'],
+    ['label' => 'Bienestar', 'url' => '/bienestar'],
+    ['label' => 'Librería', 'url' => '/libreria'],
+    ['label' => 'Filosofía', 'url' => '/filosofia'],
+    ['label' => 'Glosario', 'url' => '/glosario'],
+    ['label' => 'App Móvil', 'url' => '/aplicacion'],
 ];
 
 $UX_FOOTER_COLUMNS = [
@@ -75,6 +61,7 @@ $UX_FOOTER_COLUMNS = [
             ['label' => 'La Miel y los Elementos Vivos', 'url' => '/ayurveda/miel-y-medicina-viva'],
             ['label' => 'Boticario Informativo', 'url' => '/boticario'],
             ['label' => 'Movimiento y Presencia', 'url' => '/bienestar'],
+            ['label' => 'Librería', 'url' => '/libreria'],
             ['label' => 'Glosario A–Z', 'url' => '/glosario'],
         ],
     ],
