@@ -10,7 +10,7 @@ ux_header(
 <section class="hero section-main">
   <div class="container hero-grid">
     <div>
-      <span class="eyebrow">Prontuario Editorial &bull; Corazón de la Tierra.</span>
+      <span class="eyebrow">Prontuario Editorial &bull; Corazón de la Tierra</span>
       <h1 class="display-title">Conocimiento vivo para <em>volver a tu raíz</em></h1>
       <p class="lead">
         Ukux Ulew es un prontuario informativo de acceso abierto sobre salud integral, nutrición consciente y saberes ancestrales. Aquí reunimos guías claras, prácticas y sin dogmas para acompañar tu descanso, digestión, movimiento y calma cotidiana.
