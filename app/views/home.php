@@ -10,7 +10,7 @@ ux_header(
 <section class="hero section-main">
   <div class="container hero-grid">
     <div>
-      <span class="eyebrow">Bienestar natural &bull; Corazón de la Tierra</span>
+      <span class="eyebrow">Bienestar natural&bull; Corazón de la Tierra</span>
       <h1 class="display-title">Conocimiento vivo para <em>volver a tu raíz</em></h1>
       <p class="lead">
         Ukux Ulew es un sitio sobre bienestar integral, nutrición consciente y saberes ancestrales para la vida diaria. Aquí reunimos guías claras y prácticas para acompañar tu descanso, digestión, movimiento y calma cotidiana.

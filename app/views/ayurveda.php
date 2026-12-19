@@ -43,13 +43,13 @@ ux_header(
 
     <div class="grid-2">
       <article class="card pillar-card">
-        <span class="tag-soft">Prakriti &bull; Constitución Base</span>
+        <span class="tag-soft">Prakruti &bull; Constitución Base</span>
         <h3>Tu punto de equilibrio propio</h3>
         <p>Es la combinación particular de cualidades (movimiento, transformación y estructura) con la que naciste y en la que tu cuerpo funciona con mayor naturalidad y vitalidad.</p>
       </article>
 
       <article class="card pillar-card">
-        <span class="tag-soft">Vikriti &bull; Estado Actual</span>
+        <span class="tag-soft">Vikruti &bull; Estado Actual</span>
         <h3>Lo que hoy pide atención</h3>
         <p>Es el desequilibrio temporal provocado por el clima, el estrés, la falta de descanso o la alimentación. En el prontuario nos enfocamos en leer el <em>Vikriti</em> para hacer ajustes simples y amables.</p>
       </article>
